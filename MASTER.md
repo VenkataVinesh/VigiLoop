@@ -1,0 +1,287 @@
+# VigiLoop: master document
+
+Swiss {ai} Weeks Lausanne, TCS challenge "Building Switzerland's Collective Digital Defense".
+Updated Friday 4 December 2026. Backend and web UI.
+
+## 1. What it is
+
+A member submits a suspicious message and gets a verdict with the evidence behind it. If the member agrees,
+minimised indicators are shared. Related reports form a candidate campaign. A human analyst approves a
+warning. Later messages are checked against approved warnings, and reporters can see what their report led to.
+
+Verdicts are `suspicious`, `uncertain` or `no_indicators_detected`. There is no "safe" state.
+
+## How it works, explained simply
+
+1. **You paste a message** (or a screenshot, which your own device turns into text).
+2. **The server cleans it.** Names after greetings, numbers, account numbers, codes and the details inside
+   links are masked. No link is opened.
+3. **Fixed rules look for warning signs:** a request for money, sign-in details or remote access; pressure; an
+   address that is disguised or imitates a brand.
+4. **It compares with published warnings:** same web address, phone or account, or very similar wording.
+5. **If you allow it, Apertus reads the masked text** and explains in your language. It can make the system more
+   careful, never less. If it fails, the rules still answer and the screen says so.
+6. **You get a verdict,** what to do now, what was found, what could not be checked, and the steps that ran.
+7. **If you agree, a reduced report is shared:** the web address, fingerprints and the kind of request, not your
+   message.
+8. **Three related reports form a candidate.** Apertus can draft a warning; a human analyst edits and approves
+   it. Nothing is published automatically.
+9. **The next person is warned,** even if the scam returns in another language with a new address (shown as a
+   possible match). The first reporters see that their report led to a warning.
+
+**What it is not:** it does not prove a message is genuine, does not check links against a reputation
+service, and is a prototype with one shared analyst password and no rate limiting.
+
+## 2. Architecture
+
+```mermaid
+flowchart TB
+  UI[Next.js UI: member, alerts, analyst] -->|HTTP JSON| API[FastAPI: backend/main.py]
+  OCR[Screenshot text, read on the device] --> UI
+  API --> N[normalize.py: parse, redact, signals]
+  N --> V[verdict.py: evidence and policy]
+  V -->|domain consent| R[lookup.py: RDAP registration date]
+  V -->|model consent, redacted text| M[model.py: Apertus]
+  V --> AL[campaigns.py: match approved warnings]
+  API -->|report consent| C[campaigns.py: dedupe and group]
+  C --> DB[(SQLite)]
+  AL --> DB
+  AN[Analyst with token] -->|draft, approve, reject, hold| C
+  C -->|approved wording only| M
+```
+
+### Where Apertus works (each step is checked and can fail without breaking the app)
+| Job | Input | Limit on its power |
+|---|---|---|
+| Read a message and explain it in EN, DE, FR, IT | redacted text and evidence, with consent | may only add caution |
+| Recognise a published scheme in a new language or with a new address | redacted text and published warnings, with consent | shown as "possible", never as proof |
+| Draft a community warning | shared web addresses, request types, channels | an analyst edits and approves |
+| Translate an approved warning into DE, FR, IT | the public wording | labelled machine translated |
+| Translate interface and backend strings (build time) | our own strings | not native-reviewed |
+
+### Community loop
+
+```mermaid
+stateDiagram-v2
+  [*] --> Report: member consents
+  Report --> Candidate: 3 or more linked reports
+  Candidate --> Held: analyst holds
+  Held --> Approved: analyst approves
+  Held --> Rejected: analyst rejects
+  Candidate --> Approved: analyst approves (Apertus may draft)
+  Candidate --> Rejected: analyst rejects
+  Approved --> Warning: translated, matched against later checks
+  Warning --> Reporter: "your report led to a warning"
+```
+
+## 3. Stack and files
+
+Backend: Python 3.12, FastAPI, pydantic 2, SQLite and `urllib` from the standard library, pytest.
+UI: Next.js 16, React 19, Tailwind 4, tesseract.js for on-device screenshot reading (built by Ebrima).
+
+| Path | Owns |
+|---|---|
+| `backend/main.py` | Routes, error format, CORS, analyst token, pending analyses (memory, 30 min, max 1000) |
+| `backend/schemas.py` | Request and response models, size limits |
+| `backend/normalize.py` | Email parsing, Unicode cleanup, link parsing, redaction, rule signals, indicators |
+| `backend/verdict.py` | Evidence, rule verdict, how the model may change it, investigation steps |
+| `backend/model.py` | Prompts, model calls, output validation, honest failure states |
+| `backend/lookup.py` | Optional RDAP registration date |
+| `backend/campaigns.py` | Dedupe, grouping, decisions, warnings, matching, report status |
+| `backend/store.py` | SQLite schema |
+| `backend/i18n.py`, `strings_en.json`, `locales/` | Backend wording in four languages |
+| `ui/` | Web app; integration notes in `ui/INTEGRATION.md` |
+| `tests/` | API and pipeline tests |
+| `scripts/` | Smoke run, demo messages, string translation |
+| `eval/` | Synthetic benchmark, false-alarm set, grouping check, TCS sandbox scripts, count-only results |
+
+## 4. Pipeline details
+
+### Parsing and redaction
+- Email: recognised by its header block. Reads subject, text and HTML parts and link targets (at most 31
+  parts). Attachments are noted, never opened. A broken MIME file falls back to plain text.
+- Cleanup: NFKC, hidden and control characters removed, `hxxp` and `[.]` restored.
+- Redacted: link paths and queries, email addresses, IBANs, card numbers, long numbers and phones, codes,
+  and names that follow a greeting. Links become `[link: host]`. Nothing is opened or resolved.
+- Screenshots: read in the member's browser; only the text, which the member can correct, is sent.
+
+### Signals
+| Group | Signals |
+|---|---|
+| Requests | payment, credentials or code, remote access |
+| Pressure | urgency or threat, reward lure, secrecy |
+| Link, sender, account | IP address link, `user@` in link, punycode, non-ASCII host, unusual port, shortened link, brand name in unofficial domain, imitation of a brand name (swapped characters, one typo), brand and link mismatch, reply-to mismatch, recently registered domain, non-Swiss IBAN |
+
+Sentences such as "we will never ask for your password" do not count as requests.
+
+### Verdict policy
+| Condition | Verdict |
+|---|---|
+| Shares an indicator with an approved warning | `suspicious` |
+| A request together with a link signal or pressure | `suspicious` |
+| Similar to a warning, any signal, unlisted link, fewer than 3 words, or unsupported language | `uncertain` |
+| Otherwise | `no_indicators_detected` |
+
+The model can move `no_indicators_detected` to `uncertain`. It can move `uncertain` to `suspicious` only if it
+cites a rule signal **and** the message has an unverified address, phone number or account, a disguised link,
+pressure or a remote-access request. It can never lower a verdict.
+
+After that, if nothing matched by address or wording, the message asks for something and carries an
+unverified indicator, Apertus is asked whether it repeats a published scheme. A yes is shown as a
+**possible** match and raises the verdict.
+
+### Model contract
+- OpenAI-compatible `/chat/completions`, temperature 0, timeout from `APERTUS_TIMEOUT_SECONDS`.
+- The message is passed as untrusted data inside a JSON object.
+- Reply must be JSON with a verdict, a rationale (500 characters at most) and existing evidence ids.
+- Wording containing a link, a reassurance such as "safe" (four languages) or a claimed check is hidden;
+  only the verdict word is used.
+- `model_status`: `not_run`, `success`, `invalid_output`, `failed`, `timed_out`. Rules stand on any failure.
+
+### Campaigns
+- Reports link if they share an unofficial domain, phone or account fingerprint, or have word overlap of 0.5
+  or more (at least 6 words each) with the same kind of request. Thresholds are unvalidated.
+- Large providers, file hosts and shorteners never link reports.
+- 3 linked reports make a candidate. Only an approval creates a warning. An indicator must appear in 2
+  reports to enter a warning. Every decision is stored.
+- Each warning counts how many later checks it matched (a number only).
+
+### Stored data
+Reports hold a dedupe hash, indicators, fingerprints of words, request types, channel, consent text version
+and time. Campaigns, decisions and warnings (with translations) are stored. **No raw message text is
+written.** Fingerprints are hashes, not anonymisation.
+
+## 5. API and run
+
+See [`backend/README.md`](backend/README.md) for calls and settings, and [`README.md`](README.md) to start
+API and UI.
+
+## 6. Security and privacy
+- Submitted content is hostile data: parsed as text, never executed, opened or fetched.
+- Three separate consents, all off: hosted model (redacted text), domain lookup (at most two domain names),
+  report sharing (minimised indicators). Translation sends only approved public wording.
+- Error messages never echo submitted values.
+- Gaps: pattern redaction misses names and postal addresses; one shared analyst token; no rate limiting;
+  single server process; report poisoning is only stopped by analyst review.
+
+## <a id="evaluation"></a>7. Evaluation
+
+Single runs on 4 December 2026. Precision and recall count only `suspicious`.
+
+### Synthetic set: 24 scam and 24 legitimate messages, EN, DE, FR, IT
+Written by the team, frozen before the first model run. Small and easy: read it as a comparison, not as
+real-world accuracy.
+
+| Setup | Scams: suspicious / uncertain / missed | Legit: clear / uncertain / false alarm |
+|---|---|---|
+| Rules only | 6 / 14 / 4 | 16 / 8 / 0 |
+| Rules + Apertus 1.5 70B | 14 / 10 / 0 | 9 / 15 / 0 |
+| Rules + Gemma 4 31B | 14 / 10 / 0 | 16 / 8 / 0 |
+| Rules + Ministral 3 14B | 14 / 10 / 0 | 13 / 11 / 0 |
+| Rules + Mistral Small 4 | 14 / 8 / 2 | 15 / 9 / 0 |
+| Rules + Qwen 3.8 27B | 14 / 6 / 4 | 16 / 8 / 0 |
+
+| Model alone | Scams: suspicious / uncertain / missed / no verdict | Legit false alarms | F1 |
+|---|---|---|---|
+| Apertus 1.5 70B | 23 / 1 / 0 / 0 | 6 | 0.87 |
+| Gemma 4 31B | 24 / 0 / 0 / 0 | 0 | 1.00 |
+| Ministral 3 14B | 24 / 0 / 0 / 0 | 4 | 0.92 |
+| Mistral Small 4 | 19 / 2 / 3 / 0 | 2 | 0.84 |
+| Qwen 3.8 27B | 18 / 0 / 0 / 6 | 3 | 0.80 |
+
+Apertus replies and latency are from a fresh run with the current prompt (median 1.56 s, p95 2.99 s). The
+other models' saved replies were scored again with the current rules. Qwen 3.5 397B and Kimi K2.6 mostly
+timed out on the endpoint (3 and 14 usable replies of 48) and are left out.
+
+Reading: Apertus alone raises more false alarms than the best model here (Gemma 4). Inside our policy it
+causes none on this set and no scam is rated `no_indicators_detected`, but legitimate messages move to
+`uncertain` more often. Apertus stays configured because it is the Swiss open model of the event; the model
+is one setting.
+
+### Hard legitimate messages: 30 synthetic, with a parcel-scam warning already published
+Invoices, login codes, password notices, friends asking for money, real delivery notices.
+
+| Setup | Clear / uncertain / false alarm | Wrong warning match |
+|---|---|---|
+| Rules only | 17 / 13 / 0 | 0 |
+| Rules + Apertus, first policy | 12 / 11 / 7 | 1 |
+| Rules + Apertus, current policy | 13 / 16 / 1 | 1 |
+
+The remaining error is a shop notice saying a delivery fee "was already charged", with a link.
+
+### TCS samples: 50 real phishing mails
+All are scams, so only detection can be measured, not false alarms.
+
+| Setup | Suspicious | Uncertain | Missed (no indicators) |
+|---|---|---|---|
+| Rules only | 8 | 39 | 3 |
+| Rules + Apertus 1.5 70B | 34 | 15 | 1 |
+| Rules + Gemma 4 31B | 34 | 14 | 2 |
+| Rules + Mistral Small 4 | 35 | 13 | 2 |
+| Rules + Ministral 3 14B | 30 | 19 | 1 |
+| Apertus alone | 44 | 4 | 2 |
+| Gemma 4 31B alone | 45 | 1 | 4 |
+| Mistral Small 4 alone | 39 | 6 | 5 |
+| Ministral 3 14B alone | 43 | 6 | 1 |
+
+Run again with the current rules and policy. All four models returned 50 usable replies. Latency (median / p95
+seconds): Apertus 1.75 / 2.85, Gemma 4 1.72 / 2.44, Mistral Small 4 1.85 / 3.11, Ministral 1.70 / 2.89.
+With the first escalation policy, rules + Apertus marked 37 as `suspicious`; the tighter policy gives 34.
+
+Grouping on the 50 mails: 46 reports accepted, 4 duplicates, no candidate campaign.
+
+### Three scam screenshots from TCS, typed by hand (first policy)
+| Scam | Rules only | With Apertus |
+|---|---|---|
+| Instagram prize (DE) | `uncertain` | `suspicious` |
+| Free emergency kit mail (DE) | `no_indicators_detected` | `uncertain` |
+| Camping booking on WhatsApp (EN) | `suspicious` | `suspicious` |
+
+### Grouping check: 20 synthetic reports, 4 true campaigns
+4 candidates formed, 15 of 15 true pairs linked, 0 false merges. The set is easy (shared domains and phone).
+
+### What changed after seeing data
+| Seen | Change |
+|---|---|
+| Genuine post.ch message rejected or over-flagged | Prompt tightened (before the synthetic benchmark) |
+| TCS mail headers read as text; false campaigns of 11 and 8 reports | Header detection fixed, provider domains never link |
+| 25 of 50 TCS mails over the size limit | Email limit raised to 2 000 000 characters |
+| Apertus replies discarded for words such as "legitimate" | Wording hidden, verdict kept |
+| A German demo message not recognised | Added "zahlen" and "innert N Stunden" patterns |
+| 7 false alarms with Apertus on the 30 legitimate messages | Escalation now needs something unverified or pressure; scheme prompt excludes receipts |
+
+The last change cost recall: on the synthetic set, scams rated `suspicious` with Apertus went from 17 to 14
+of 24 (none became unflagged) while false alarms went from 4 to 0. Both legitimate sets are therefore no
+longer unseen data for this policy. No keyword rule was added to fit the TCS samples.
+
+## 8. TCS sample handling
+Source: <https://github.com/Swiss-ai-Weeks/tcs-2026-samples>. The material is real and may be dangerous.
+- The mail archive stayed in a Docker volume. Parsing ran with no network, no capabilities, read-only.
+- No sample code ran, no attachment was opened, no sample link was visited.
+- Only redacted text went to the hosted models on the event endpoint, including the non-Apertus ones.
+- Five screenshots were copied to a temporary folder outside the project to be read.
+- Samples, redacted text and raw replies are not in the repository. Only counts are.
+
+Reproduce (Git Bash, from the project folder; set `TCS_ZIP_PASSWORD` from the archive's `README.txt`,
+and `OUT` to a folder outside the repository):
+
+```bash
+export MSYS_NO_PATHCONV=1
+docker build -t vigiloop-box eval/tcs
+docker run --rm -v tcs-samples:/samples -v "$(pwd -W)/eval/tcs:/code:ro" vigiloop-box python -B /code/fetch.py
+docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp \
+  -e VIGILOOP_DB=/tmp/t.db -e TCS_ZIP_PASSWORD -v tcs-samples:/samples:ro \
+  -v "$(pwd -W)/eval/tcs:/code:ro" -v "$(pwd -W)/backend:/app/backend:ro" -v "$OUT:/out" \
+  vigiloop-box python -B /code/analyse.py
+.venv/Scripts/python -X utf8 -m eval.tcs_models "$OUT/tcs.json" swiss-ai/Apertus-v1.5-70B
+.venv/Scripts/python -X utf8 -m eval.rescore "$OUT/tcs.json"
+```
+
+## 9. Limits
+- Keyword rules are English with partial German, French and Italian, and easy to evade.
+- No external reputation feed. Imitation detection covers a few Swiss brand names; many `.ch` domains return
+  no registration data.
+- False alarms have not been measured on real legitimate mail.
+- German, French and Italian wording has not been checked by a native speaker.
+- The reporting address in the tip (reports@antiphishing.ch) should be confirmed before real use.
+- If one report links two existing campaigns, they are not merged.

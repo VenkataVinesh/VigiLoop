@@ -2,56 +2,125 @@
 
 > **One report. A safer community.**
 
-**Status: DESIGN / DOCUMENTATION ONLY. No application has been implemented.**
+A submission for the **TCS "Building Switzerland's Collective Digital Defense" challenge**, Swiss {ai} Weeks
+Lausanne Hackathon, 4–5 December 2026. An independent hackathon prototype, not an official TCS service.
 
-A proposed submission for the **TCS 'Building Switzerland's Collective Digital Defense' challenge**, Swiss {ai} Weeks Lausanne Hackathon, 4-5 December 2026. VigiLoop is an independent hackathon prototype, not an official TCS service.
+A member checks a suspicious email, SMS, link, screenshot or phone call and gets a cautious verdict, the
+evidence behind it and what to do next. If the member agrees, a reduced report is shared. Related reports
+form a candidate campaign, a human analyst approves a warning, and the next person is warned, even when the
+scam returns in another language with a new address.
 
-VigiLoop helps a member check a suspicious email, SMS, URL, screenshot or description of a phone call; gives a cautious evidence-backed assessment and an actionable next step; and uses privacy-conscious reports to identify candidate scam campaigns. An analyst can review and approve an early warning that subsequent investigations may consult.
+## The loop
 
-## Start here
+```mermaid
+flowchart LR
+  M[Member submits] --> N[Mask personal data] --> E[Rules and published warnings]
+  E --> A[Apertus reads masked text, with consent]
+  A --> V[Verdict, evidence, next step]
+  V -->|member consents| R[Reduced report]
+  R --> C[3 related reports: candidate campaign]
+  C --> H[Analyst approves; Apertus drafts]
+  H --> W[Warning in EN, DE, FR, IT] --> E
+```
 
-1. **`CLAUDE.md`** - essential instructions automatically loaded by Claude Code.
-2. **`PROJECT_CONTEXT.md`** - complete canonical context, assumptions, architectural decisions, team plan, deliverables and gates.
-3. **`docs/ARCHITECTURE.md`** - comprehensive system and detailed node-by-node architecture.
-4. **`docs/NORMALIZATION.md`** - complete content ingestion, parsing, normalizing and privacy process.
-5. **`docs/EVIDENCE_TOOLS.md`** - verifiable evidence adapters and bounded agent orchestration.
-6. **`docs/API_CONTRACT.md`** - frozen proposed HTTP contract for Ebrima's existing UI (coordinate changes before coding).
-7. **`docs/MILESTONES.md`** - dependencies, scope cuts, event timing and ownership.
-8. **`docs/TEAM_AND_AGENTS.md`** - human team roles, Claude subagents, worktrees, task and review loops.
-9. **`docs/SECURITY_AND_TESTS.md`** - safety, evaluation, quality gates and incident handling.
-10. **`docs/DEMO_AND_PITCH.md`** - live demonstration and judge Q&A.
-11. **`docs/SOURCES_AND_DECISIONS.md`** - provenance, verified versus provisional statements and decision log.
+## What it does
 
-The architecture diagrams are editable Mermaid files in `docs/diagrams/`. The JSON examples in `docs/contracts/` are **design contract examples, not real outputs**.
+| For members | For analysts |
+|---|---|
+| Verdict `suspicious`, `uncertain` or `no_indicators_detected`, never "safe" | Candidate campaigns with the reason they are grouped |
+| Evidence, what was not checked, and the steps that ran | Warning wording drafted by Apertus, edited by a human |
+| Screenshots read on the member's own device | Nothing is published without approval |
+| Three separate consents: AI reading, domain lookup, report sharing | Approved warnings translated into DE, FR, IT |
+| "Your reports": what your report led to | Count of later checks each warning matched |
+
+**How Apertus is used:** it reads masked text and explains it in the member's language, recognises a
+published scheme in a new language, drafts warnings and translates them. It can only make a verdict more
+cautious, under fixed conditions, and the app still answers if it is unavailable.
+
+## Quick start
+
+Needs Python 3.12 and Node 22 or newer.
+
+### API (Windows PowerShell, from the project root)
+
+```powershell
+python -m venv .venv
+```
+```powershell
+.\.venv\Scripts\python -m pip install -r requirements.txt
+```
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Set `ANALYST_TOKEN` in `.env`. For the AI features also set the model key, base URL and model name
+(settings in [`backend/README.md`](backend/README.md)). Without a key the rules still work.
+
+```powershell
+.\.venv\Scripts\python -m uvicorn backend.main:app --port 8000
+```
+
+On macOS or Linux use `.venv/bin/python`.
+
+### Web UI (second terminal)
+
+```powershell
+Set-Content -Encoding ascii ui\.env.local "NEXT_PUBLIC_API_BASE_URL=http://localhost:8000"
+```
+```powershell
+npm --prefix ui ci
+```
+```powershell
+npm --prefix ui run dev
+```
+
+Open http://localhost:3000. Without `ui/.env.local` the UI runs in a clearly labelled demo mode.
+
+### Try the loop
+
+1. On `/`, open the demo examples. Check examples 1, 2 and 3 and share each report.
+2. On `/analyst`, enter your analyst token, draft the warning, edit it and approve.
+3. Check example 4 (a French variant with a new address), then open `/alerts`.
+
+All demo messages are synthetic.
+
+### Tests
+
+```powershell
+.\.venv\Scripts\python -m pytest -q
+```
+```powershell
+npm --prefix ui run build
+```
+
+## Measured results (single runs, 4 December 2026)
+
+| Test | Result |
+|---|---|
+| 50 real phishing mails provided by TCS | Rules alone: 8 `suspicious`. Rules + Apertus: 34 `suspicious`, 15 `uncertain`, 1 with no indicators |
+| 24 scam + 24 legitimate synthetic messages, with Apertus | 14 / 10 / 0 on scams; 0 false alarms |
+| 30 hard legitimate synthetic messages | 1 false alarm, 1 wrong warning match |
+
+False alarms on real legitimate mail have **not** been measured. Method, comparison with other models, and
+what was changed after seeing results: [`MASTER.md`](MASTER.md#evaluation).
+
+## Limits
+
+A prototype: keyword rules that are easy to evade, pattern-based masking that misses names and postal
+addresses, no external reputation feed, one shared analyst token, no rate limiting, machine translations not
+reviewed by a native speaker. No submitted link is ever opened.
+
+## Repository
+
+| Path | Content |
+|---|---|
+| `backend/` | FastAPI service ([details](backend/README.md)) |
+| `ui/` | Next.js web app ([details](ui/README.md), [integration notes](ui/INTEGRATION.md)) |
+| `tests/`, `eval/`, `scripts/` | Tests, evaluation harnesses and count-only results, demo tools |
+| `MASTER.md` | Architecture, policy, evaluation, limits |
+| `PROJECT_CONTEXT.md`, `docs/` | Planning documents written before the build; where they differ, the code and `MASTER.md` are current |
 
 ## Team
 
-- **Venkat**: proposed backend / AI orchestration / integration and pitch technical defense.
-- **Ebrima**: frontend / member experience (UI work already in progress). **Do not replace or overwrite Ebrima's UI.**
-- **William**: proposed reports/campaign-matching/database/evaluation owner; confirm with William.
-
-No GitHub usernames for Ebrima or William have been confirmed. Do not invent collaborators or add users without verified handles.
-
-## Immediate action sequence
-
-- Confirm TCS requirements, scope, demo data restrictions, source licenses, submission rules, repo visibility, and whether swiyu is mandatory.
-- Exchange `docs/API_CONTRACT.md` with Ebrima **before backend implementation**; map the existing frontend to the contract.
-- Assign non-overlapping ownership to each team member. Create feature branches/worktrees and avoid simultaneous edits to shared contracts.
-- Prioritize a reliable member investigation, followed by explicit reporting, candidate campaign linking, analyst approval and fourth-message replay.
-- Record only real test results. Keep an offline demo path.
-
-## Non-goals for the first shipping slice
-
-Real WhatsApp provider integration, live voice/deepfake classification, unrestricted web browsing, claiming swiyu verifies arbitrary messages, autonomous public warnings, custom ML model training, Kubernetes, Kafka and speculative accuracy scores.
-
-## Event
-
-- Public listing: 4 Dec 2026, 10:00 to 5 Dec 2026, 18:00, Unlimitrust Campus, Prilly. Participant handoff reports a **14:00 Saturday code freeze**, **15:00 science fair** and **16:15 pitch**. Reconfirm briefing-specific times at the venue.
-
-## GitHub setup
-
-Suggested new repository: `VenkataVinesh/vigiloop`, **private until the event's publication/submission rules are confirmed**. This folder is ready for the initial documentation commit; no remote push is implied by these files.
-
-## Safety and honesty
-
-Never state a suspicious message is guaranteed safe. Use `suspicious`, `uncertain`, `no_indicators_detected`, explicitly qualify incomplete checks, never fabricate model/tool outputs or human approvals, minimize personal data, and distinguish simulated fixtures from live results.
+Venkata Vinesh Kumar Reddy Atluri (backend, AI, integration), Ebrima Tunkara (UI and member experience),
+William Dan.
