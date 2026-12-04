@@ -1,0 +1,22 @@
+{
+  "analysis_id": "example-a1",
+  "verdict": "suspicious",
+  "summary": "The message requests payment through an unverified delivery link.",
+  "next_action": "Do not open that link. Check delivery through the official carrier app.",
+  "evidence": [
+    {
+      "id": "ev-1",
+      "type": "url_observed",
+      "status": "observed",
+      "description": "Message contains parcel-check.example",
+      "source": "text_extractor",
+      "limitations": ["Domain ownership not verified"]
+    }
+  ],
+  "unverified": ["Sender identity", "Domain ownership"],
+  "model_status": "not_run",
+  "report_eligible": true,
+  "matched_approved_alert_ids": [],
+  "elapsed_ms": null,
+  "display_language": "en"
+}

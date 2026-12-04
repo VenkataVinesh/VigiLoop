@@ -1,0 +1,13 @@
+flowchart TD
+  A["Member consents to share"] --> B["Minimized report: non-private indicators"]
+  B --> C["Indicator / sanitized template comparison"]
+  C --> D{"Substantive corroboration?"}
+  D -->|No| E["Keep standalone report"]
+  D -->|Yes| F["Candidate campaign with link reasons"]
+  F --> G["Analyst reviews evidence and negative controls"]
+  G --> H{"Approve warning?"}
+  H -->|No| I["Rejected or pending"]
+  H -->|Yes| J["Approved alert index"]
+  J --> K["Future fourth submission"]
+  K --> L["Investigator queries approved alert"]
+  L --> M["Shows verified source of match and limits"]

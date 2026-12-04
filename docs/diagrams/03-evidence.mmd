@@ -1,0 +1,18 @@
+flowchart TD
+  A["Normalized sanitized submission"] --> B["Initialize evidence ledger"]
+  B --> C["Observed signals and heuristic rules"]
+  C --> D{"Has eligible domain indicator?"}
+  D -->|Yes| E["Allowlisted passive domain/reputation adapter"]
+  D -->|No| F["Record not_checked + reason"]
+  E --> G["Approved alert exact/controlled lookup"]
+  F --> G
+  G --> H{"Model enabled and time budget?"}
+  H -->|Yes| I["One structured Apertus call"]
+  H -->|No| J["Evidence-only explanation"]
+  I --> K["Validate all claims against evidence IDs"]
+  K --> L{"Output valid?"}
+  L -->|No| J
+  L -->|Yes| M["Deterministic verdict policy"]
+  J --> M
+  M --> N["Suspicious / Uncertain / No indicators detected"]
+  N --> O["Next action + unverified facts + statuses"]

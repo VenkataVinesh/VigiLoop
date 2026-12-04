@@ -1,0 +1,5 @@
+{
+  "channel": "sms",
+  "text": "Your delivery is held. Pay CHF 2.90 at parcel-check.example",
+  "response_language": "en"
+}
