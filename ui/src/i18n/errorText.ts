@@ -11,6 +11,7 @@ const KEY: Record<Exclude<ApiErrorCode, "http">, MessageKey> = {
   campaign_not_found: "apiError.campaignNotFound",
   already_decided: "apiError.alreadyDecided",
   approval_fields_required: "analyst.required",
+  analyst_token: "apiError.analystToken",
 };
 
 /**

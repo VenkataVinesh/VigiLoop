@@ -1,16 +1,30 @@
 "use client";
 
-import { BellRing, Globe, Tag, TriangleAlert, Users } from "lucide-react";
+import { useCallback, useState } from "react";
+import { BellRing, Check, Globe, Share2, ShieldCheck, Tag, TriangleAlert, Users } from "lucide-react";
 import { api } from "@/lib/api/client";
 import { formatDateTime, useApiData } from "@/lib/useApiData";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useErrorText } from "@/i18n/errorText";
+import { MyReports } from "./MyReports";
 import { Badge, Button, Card, IconCircle, Notice } from "./ui";
 
 export function AlertsFeed() {
   const { t, lang } = useI18n();
   const errorText = useErrorText();
-  const { state, reload } = useApiData(api.alerts);
+  const { state, reload } = useApiData(useCallback(() => api.alerts(lang), [lang]));
+  const [shared, setShared] = useState("");
+
+  /** Passing a warning on is how the community defence spreads. Nothing personal is included. */
+  async function warnSomeone(id: string, text: string) {
+    try {
+      if (navigator.share) await navigator.share({ text });
+      else await navigator.clipboard.writeText(text);
+      setShared(id);
+    } catch {
+      /* the member closed the share sheet, or the browser refused: nothing to report */
+    }
+  }
 
   return (
     <>
@@ -26,6 +40,7 @@ export function AlertsFeed() {
       </section>
 
       <div className="mx-auto flex max-w-4xl flex-col gap-5 px-5 py-8" aria-live="polite">
+        <MyReports />
         {state.status === "loading" && <p className="text-grey-600">{t("common.loading")}</p>}
 
         {state.status === "error" && (
@@ -73,7 +88,22 @@ export function AlertsFeed() {
                       {t("alerts.reports", { count: a.report_count })}
                     </span>
                     <span>{t("alerts.approvedBy", { who: a.approved_by })}</span>
+                    {!!a.checks_warned && (
+                      <span className="inline-flex items-center gap-1">
+                        <ShieldCheck aria-hidden className="size-4" />
+                        {t("alerts.checksWarned", { count: a.checks_warned })}
+                      </span>
+                    )}
                   </p>
+                  {a.machine_translated && <p className="mt-1 text-sm text-grey-600">{t("result.translatedBy")}</p>}
+                  <Button
+                    variant="secondary"
+                    className="mt-4"
+                    icon={shared === a.alert_id ? Check : Share2}
+                    onClick={() => warnSomeone(a.alert_id, `${a.title}\n${a.advice}`)}
+                  >
+                    {shared === a.alert_id ? t("alerts.shared") : t("alerts.share")}
+                  </Button>
                 </div>
               </div>
             </Card>

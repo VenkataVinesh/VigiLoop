@@ -51,6 +51,35 @@ export interface MatchedAlert {
   title: string;
   /** Why this message matches the approved warning. */
   reasons: string[];
+  /** Only the AI model judged a resemblance; no web address or wording repeated. */
+  possible?: boolean;
+}
+
+/** One stage of the investigation with its measured duration (backend mode). */
+export interface Step {
+  id: string;
+  label: string;
+  status: "done" | "skipped" | "failed";
+  ms: number;
+}
+
+// ---------- GET /api/v1/reports/{id} ----------
+
+export interface ReportStatus {
+  report_id: string;
+  status: "waiting" | "under_review" | "warning_published" | "not_published";
+  related_report_count: number;
+  alert: { id: string; title: string } | null;
+  /** Observed count of later checks that matched the published warning. */
+  checks_warned: number;
+}
+
+// ---------- POST /api/v1/campaigns/{id}/draft ----------
+
+export interface WarningDraft {
+  title: string;
+  advice: string;
+  source: "apertus" | "template";
 }
 
 export interface TranslationInfo {
@@ -87,6 +116,12 @@ export interface AnalysisRequest {
   has_screenshot?: boolean;
   /** Present when has_screenshot is true and on-device text recognition was attempted. */
   screenshot_ocr?: ScreenshotOcr;
+  /** Member's consent to let Apertus read a masked copy. Separate from sharing a report. */
+  allow_ai?: boolean;
+  /** Member's consent to send link domains to the public registration directory. */
+  allow_domain_lookup?: boolean;
+  /** The same message explained again (language switch): not counted twice. */
+  repeat?: boolean;
 }
 
 export interface AnalysisResponse {
@@ -102,6 +137,8 @@ export interface AnalysisResponse {
   /** Minimized indicators that WOULD be shared if the member opts in to a report. */
   shareable_indicators: Indicator[];
   matched_alert: MatchedAlert | null;
+  tip?: string | null;
+  steps?: Step[];
   /** Language the reasons/next_action are written in. */
   language: LanguageCode;
   translation: TranslationInfo;
@@ -181,6 +218,8 @@ export interface Alert {
   /** In the hackathon this is a demo analyst, not an authenticated TCS user. */
   approved_by: string;
   report_count: number;
+  machine_translated?: boolean;
+  checks_warned?: number;
 }
 
 // ---------- GET /health ----------

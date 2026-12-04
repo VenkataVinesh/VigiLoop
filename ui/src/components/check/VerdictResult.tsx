@@ -85,10 +85,15 @@ export function VerdictResult({ result, focusKey }: { result: AnalysisResponse; 
           {t("result.nextAction")}
         </p>
         <p className="mt-2 text-xl font-bold leading-snug text-grey-900">{result.next_action}</p>
+        {result.tip && <p className="mt-2 break-words text-[0.95rem] text-grey-700">{result.tip}</p>}
       </Card>
 
       {result.matched_alert && (
-        <Notice tone="danger" icon={BellRing} title={`${t("result.matchedAlert")}: ${result.matched_alert.title}`}>
+        <Notice
+          tone="danger"
+          icon={BellRing}
+          title={`${t(result.matched_alert.possible ? "result.possibleAlert" : "result.matchedAlert")}: ${result.matched_alert.title}`}
+        >
           <ul className="mt-1 list-disc pl-5">
             {result.matched_alert.reasons.map((r) => (
               <li key={r}>{r}</li>
@@ -136,6 +141,22 @@ export function VerdictResult({ result, focusKey }: { result: AnalysisResponse; 
             </ul>
           )}
         </Card>
+      )}
+
+      {result.steps && (
+        <details className="rounded-tcs-lg border border-grey-200 bg-white p-4">
+          <summary className="cursor-pointer font-bold">{t("result.steps")}</summary>
+          <ol className="mt-3 flex list-decimal flex-col gap-1.5 pl-6 text-[0.95rem]">
+            {result.steps.map((s) => (
+              <li key={s.id}>
+                {s.label}
+                <span className="ml-2 text-grey-600">
+                  {s.status === "done" ? `${s.ms} ms` : t(s.status === "failed" ? "status.failed" : "status.not_checked")}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </details>
       )}
 
       <div className="flex flex-col gap-2 text-sm text-grey-600">

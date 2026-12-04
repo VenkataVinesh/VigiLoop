@@ -10,12 +10,13 @@ import {
   Network,
   RefreshCw,
   ShieldUser,
+  Sparkles,
   Tag,
   Trash2,
   TriangleAlert,
   X,
 } from "lucide-react";
-import { ApiError, api, apiMode, resetDemoData } from "@/lib/api/client";
+import { ApiError, api, apiMode, dataChanged, draftWarning, getAnalystToken, resetDemoData, setAnalystToken } from "@/lib/api/client";
 import type { Campaign, CampaignStatus } from "@/lib/api/types";
 import { formatDateTime, useApiData } from "@/lib/useApiData";
 import { useI18n, type MessageKey } from "@/i18n/I18nProvider";
@@ -33,9 +34,26 @@ function CampaignCard({ c }: { c: Campaign }) {
   const [advice, setAdvice] = useState(c.draft_alert.advice);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
+  const [draftSource, setDraftSource] = useState<"apertus" | "template" | null>(null);
   const errorText = useErrorText();
   const [error, setError] = useState<unknown>(null);
   const ids = { title: useId(), advice: useId(), note: useId() };
+
+  /** Apertus proposes the wording; only the analyst's approval publishes anything. */
+  async function draft() {
+    setBusy(true);
+    setError(null);
+    try {
+      const d = await draftWarning(c.campaign_id);
+      setTitle(d.title);
+      setAdvice(d.advice);
+      setDraftSource(d.source);
+    } catch (e) {
+      setError(e);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function decide(decision: "approve" | "reject") {
     if (decision === "approve" && (!title.trim() || !advice.trim())) {
@@ -50,7 +68,8 @@ function CampaignCard({ c }: { c: Campaign }) {
         analyst_note: note.trim() || undefined,
         alert: decision === "approve" ? { title, advice } : undefined,
       });
-      // The list reloads through onDataChange; nothing else to do here.
+      // The list reloads through onDataChange.
+      dataChanged();
     } catch (e) {
       setError(e);
     } finally {
@@ -106,6 +125,16 @@ function CampaignCard({ c }: { c: Campaign }) {
       {c.status === "candidate" ? (
         <div className="flex flex-col gap-3 rounded-tcs-lg bg-beige-1 p-4">
           <h3 className="font-sans text-base font-bold">{t("analyst.draft")}</h3>
+          {apiMode === "backend" && (
+            <div className="flex flex-wrap items-center gap-3">
+              <Button variant="secondary" icon={Sparkles} disabled={busy} onClick={draft}>
+                {busy ? t("common.loading") : t("analyst.aiDraft")}
+              </Button>
+              <span aria-live="polite" className="text-sm text-grey-700">
+                {draftSource && t(draftSource === "apertus" ? "analyst.aiDraftDone" : "analyst.aiDraftFallback")}
+              </span>
+            </div>
+          )}
           <label htmlFor={ids.title} className="text-sm font-bold">
             {t("analyst.draftTitle")}
           </label>
@@ -165,6 +194,23 @@ export function AnalystReview() {
         <Notice tone="warning" icon={ShieldUser}>
           {t("analyst.demoAuth")}
         </Notice>
+
+        {apiMode === "backend" && (
+          <form
+            className="flex flex-wrap items-end gap-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              setAnalystToken(String(new FormData(e.currentTarget).get("token") ?? "").trim());
+              reload();
+            }}
+          >
+            <label className="flex min-w-64 flex-col gap-1 text-sm font-bold">
+              {t("analyst.token")}
+              <input name="token" type="password" autoComplete="off" defaultValue={getAnalystToken()} className={inputClass} />
+            </label>
+            <Button type="submit">{t("analyst.signIn")}</Button>
+          </form>
+        )}
 
         <div className="flex flex-wrap gap-3">
           <Button variant="secondary" icon={RefreshCw} onClick={reload}>

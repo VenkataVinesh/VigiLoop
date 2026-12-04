@@ -10,7 +10,8 @@ export type ApiErrorCode =
   | "check_expired" // the analysis to report is no longer known (e.g. after a reload)
   | "campaign_not_found"
   | "already_decided"
-  | "approval_fields_required";
+  | "approval_fields_required"
+  | "analyst_token"; // backend mode: missing or wrong analyst token
 
 export class ApiError extends Error {
   constructor(

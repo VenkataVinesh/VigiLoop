@@ -31,8 +31,11 @@ export function CheckFlow() {
   // Bumping the key remounts the form, which clears the text the member pasted.
   const [formKey, setFormKey] = useState(0);
 
-  const analyze = (v: CheckFormValue, language: LanguageCode) =>
+  const analyze = (v: CheckFormValue, language: LanguageCode, repeat = false) =>
     api.analyze({
+      allow_ai: v.allowAi,
+      allow_domain_lookup: v.allowLookup,
+      repeat,
       submission_type: v.type,
       content: v.content,
       language,
@@ -56,7 +59,7 @@ export function CheckFlow() {
   useEffect(() => {
     if (!staleResult) return;
     let cancelled = false;
-    analyze(staleResult.input, lang).then(
+    analyze(staleResult.input, lang, true).then(
       (result) => !cancelled && setState({ ...staleResult, result, lang }),
       // Keep the earlier result; it is still correct, only in the earlier language.
       () => !cancelled && setState({ ...staleResult, lang }),

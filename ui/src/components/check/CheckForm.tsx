@@ -40,6 +40,8 @@ export interface CheckFormValue {
   hasScreenshot: boolean;
   /** How the screenshot's text was obtained (on-device OCR). */
   ocr?: ScreenshotOcr;
+  allowAi: boolean;
+  allowLookup: boolean;
 }
 
 export function CheckForm({
@@ -54,6 +56,8 @@ export function CheckForm({
   const [content, setContent] = useState("");
   const [showEmptyError, setShowEmptyError] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [allowAi, setAllowAi] = useState(false);
+  const [allowLookup, setAllowLookup] = useState(false);
   const shot = useScreenshotOcr();
   /** Text last filled in from a screenshot, so a new screenshot replaces it instead of piling up. */
   const lastOcrText = useRef("");
@@ -110,7 +114,7 @@ export function CheckForm({
       return;
     }
     const withShot = type === "screenshot" && shot.hasImage;
-    onSubmit({ type, content, hasScreenshot: withShot, ocr: withShot ? shot.info(content) : undefined });
+    onSubmit({ type, content, hasScreenshot: withShot, ocr: withShot ? shot.info(content) : undefined, allowAi, allowLookup });
   }
 
   return (
@@ -270,14 +274,26 @@ export function CheckForm({
         </div>
       </div>
 
+      {apiMode === "backend" && (
+        <fieldset className="-mt-3 flex flex-col gap-3">
+          <legend className="mb-2 font-bold">{t("consent.title")}</legend>
+          <ConsentBox checked={allowAi} onChange={setAllowAi} label={t("consent.ai")} hint={t("consent.aiHint")} />
+          <ConsentBox
+            checked={allowLookup}
+            onChange={setAllowLookup}
+            label={t("consent.lookup")}
+            hint={t("consent.lookupHint")}
+          />
+        </fieldset>
+      )}
+
       <div>
         <Button type="submit" size="lg" icon={Search} disabled={busy || reading} className="w-full sm:w-auto">
           {busy ? t("check.submitting") : reading ? t("check.waitForScreenshot") : t("check.submit")}
         </Button>
       </div>
 
-      {apiMode === "mock" && (
-        <details className="rounded-tcs-lg border border-grey-200 bg-beige-1 p-4">
+      <details className="rounded-tcs-lg border border-grey-200 bg-beige-1 p-4">
           <summary className="cursor-pointer font-bold">{t("examples.title")}</summary>
           <p className="mt-2 text-sm text-grey-700">{t("examples.hint")}</p>
           <ul className="mt-3 flex flex-col gap-2">
@@ -295,7 +311,6 @@ export function CheckForm({
             ))}
           </ul>
         </details>
-      )}
     </form>
   );
 }
@@ -354,5 +369,32 @@ function ScreenshotStatus({ state }: { state: ReturnType<typeof useScreenshotOcr
     <div aria-live="polite" className="flex flex-col gap-2 text-[0.95rem]">
       {body}
     </div>
+  );
+}
+
+function ConsentBox({
+  checked,
+  onChange,
+  label,
+  hint,
+}: {
+  checked: boolean;
+  onChange: (value: boolean) => void;
+  label: string;
+  hint: string;
+}) {
+  return (
+    <label className="flex cursor-pointer items-start gap-3 rounded-tcs-md border border-grey-300 bg-white p-4">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        className="mt-1 size-5 shrink-0 accent-dark-blue"
+      />
+      <span>
+        <span className="block font-bold">{label}</span>
+        <span className="block text-sm text-grey-700">{hint}</span>
+      </span>
+    </label>
   );
 }

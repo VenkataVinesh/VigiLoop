@@ -151,5 +151,29 @@
   "apiError.alreadyDecided": "This campaign has already been decided.",
   "apiError.unexpected": "Something unexpected went wrong. Please try again.",
 
-  "footer.disclaimer": "Hackathon prototype for the TCS challenge at Swiss {ai} Weeks Lausanne 2026. Not an official TCS service."
+  "footer.disclaimer": "Hackathon prototype for the TCS challenge at Swiss {ai} Weeks Lausanne 2026. Not an official TCS service.",
+
+  "consent.title": "Optional extra checks",
+  "consent.ai": "Let Apertus, a Swiss AI model, read a masked copy",
+  "consent.aiHint": "Names after greetings, numbers, addresses and link details are masked first, but masking is not perfect. Without this, only fixed rules are used.",
+  "consent.lookup": "Look up how old the web address is",
+  "consent.lookupHint": "Only the domain name is sent to a public registration directory. The link is never opened.",
+  "result.possibleAlert": "Looks like a TCS warning",
+  "result.steps": "How we investigated",
+  "report.follow": "See what happens with your report",
+  "alerts.share": "Warn someone",
+  "alerts.shared": "Warning ready to pass on",
+  "alerts.checksWarned": "Later checks that matched: {count}",
+  "mine.title": "Your reports",
+  "mine.waiting": "Waiting for similar reports",
+  "mine.under_review": "A TCS analyst is reviewing this wave",
+  "mine.warning_published": "A warning was published. Thank you.",
+  "mine.not_published": "Reviewed: no warning was published",
+  "mine.related": "Reports in this group: {count}",
+  "analyst.token": "Analyst token",
+  "analyst.signIn": "Use token",
+  "analyst.aiDraft": "Draft wording with Apertus",
+  "analyst.aiDraftDone": "Drafted by Apertus. Check and edit before approving.",
+  "analyst.aiDraftFallback": "The AI gave no usable draft. Standard wording shown.",
+  "apiError.analystToken": "Enter the analyst token to use this page."
 }

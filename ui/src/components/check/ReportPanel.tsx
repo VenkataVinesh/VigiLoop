@@ -1,8 +1,10 @@
 "use client";
 
 import { useId, useState } from "react";
+import Link from "next/link";
 import { Ban, CircleCheck, Globe, Languages, Megaphone, Tag, Users, type LucideIcon } from "lucide-react";
-import { api } from "@/lib/api/client";
+import { api, apiMode } from "@/lib/api/client";
+import { rememberReport } from "@/lib/myReports";
 import type { AnalysisResponse, IndicatorType, ReportResponse, SubmissionType } from "@/lib/api/types";
 import { useI18n, type MessageKey } from "@/i18n/I18nProvider";
 import { useErrorText } from "@/i18n/errorText";
@@ -39,6 +41,7 @@ export function ReportPanel({ result, submissionType }: { result: AnalysisRespon
         analysis_id: result.analysis_id,
         consent: { share_minimized_report: true, consent_text_version: CONSENT_TEXT_VERSION },
       });
+      if (apiMode === "backend") rememberReport(res.report_id);
       setState({ kind: "shared", res });
     } catch (e) {
       setState({ kind: "error", error: e });
@@ -59,6 +62,13 @@ export function ReportPanel({ result, submissionType }: { result: AnalysisRespon
       <Notice tone="success" icon={CircleCheck} title={t("report.thanks")}>
         <p>{n && n > 1 ? t("report.related", { count: n }) : t("report.unrelated")}</p>
         {result.matched_alert && <p className="mt-1">{t("report.alreadyWarned")}</p>}
+        {apiMode === "backend" && (
+          <p className="mt-2">
+            <Link href="/alerts" className="font-bold text-dark-blue underline">
+              {t("report.follow")}
+            </Link>
+          </p>
+        )}
       </Notice>
     );
   }
