@@ -92,6 +92,12 @@ export interface AnalysisRequest {
 export interface AnalysisResponse {
   analysis_id: string;
   verdict: Verdict;
+  /**
+   * PROPOSED (new, not yet agreed with the backend): position of the needle on the TCS scam meter,
+   * 0–100. Must agree with `verdict`: no_indicators_detected < 30, suspicious ≥ 30, uncertain → null
+   * ("can't judge yet": the meter shows no needle). Absent or null = the engine gives no number.
+   */
+  scam_score?: number | null;
   /** Why the verdict was reached — short, plain-language sentences. */
   reasons: string[];
   /** Exactly one practical next action. */

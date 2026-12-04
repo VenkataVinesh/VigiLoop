@@ -216,6 +216,24 @@ export async function analyze(req: AnalysisRequest): Promise<AnalysisResponse> {
   }
   if (verdict === "no_indicators_detected") reasons.push(T.t("reason.none"));
 
+  // ---- scam meter (PROPOSED field): a transparent sum of the same observed signals ----
+  const signalPoints =
+    (matched ? 45 : 0) +
+    (has("credentials") ? 25 : 0) +
+    (has("payment") ? 20 : 0) +
+    (has("urgency") ? 10 : 0) +
+    (has("prize") ? 10 : 0) +
+    (has("authority") ? 5 : 0) +
+    Math.min(riskyUrls.length * 10, 20) +
+    (asksMoneyOrSecrets && hasContact ? 10 : 0);
+  const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
+  const scam_score =
+    verdict === "uncertain"
+      ? null // "can't judge yet": no needle
+      : verdict === "suspicious"
+        ? clamp(signalPoints, 31, 97)
+        : clamp(5 + signalPoints + (hasLink ? 10 : 0) + (has("delivery") ? 5 : 0), 3, 29);
+
   const next_action =
     verdict === "suspicious" && has("credentials")
       ? T.t("next.credentials")
@@ -310,6 +328,7 @@ export async function analyze(req: AnalysisRequest): Promise<AnalysisResponse> {
   return {
     analysis_id,
     verdict,
+    scam_score,
     reasons,
     next_action,
     limitations,
