@@ -50,6 +50,8 @@ export interface Extraction {
   categories: Category[];
   /** Long digit sequences (phone, tracking or account numbers) that would be masked. */
   longNumbersMasked: number;
+  /** Phone numbers found in the text, E.164 (e.g. +41800140140). Shared only if the member chooses to. */
+  phones: string[];
   emailsMasked: number;
   ibansMasked: number;
   languageHint: "en" | "de" | "fr" | "it" | "unknown";
@@ -95,6 +97,60 @@ function detectLanguage(text: string): Extraction["languageHint"] {
   return best;
 }
 
+// ---------------------------------------------------------------- phone numbers
+
+// Swiss (+41 / 0041 / 0 + exactly 9 digits) or other international (+ or 00) numbers. One space, line
+// break (screenshots wrap lines), dash, dot or slash is allowed between digits.
+const SEP = "[\\s\\-./]?";
+const CH_INTL_PHONE_RE = new RegExp(`(?:\\+|00)41(?:${SEP}\\d){9}`, "g");
+const INTL_PHONE_RE = new RegExp(`(?:\\+|00)(?!41)[1-9](?:${SEP}\\d){7,13}`, "g");
+const CH_PHONE_RE = new RegExp(`0[1-9](?:${SEP}\\d){8}`, "g");
+
+export interface FoundPhone {
+  start: number;
+  end: number;
+  e164: string;
+}
+
+/** Plausible phone numbers in `text`. Skips numbers glued to other digits, letters or dots (tracking numbers, IDs). */
+export function findPhones(text: string): FoundPhone[] {
+  const found: FoundPhone[] = [];
+  for (const re of [CH_INTL_PHONE_RE, INTL_PHONE_RE, CH_PHONE_RE]) {
+    for (const m of text.matchAll(new RegExp(re.source, "g"))) {
+      const start = m.index;
+      const end = start + m[0].length;
+      const before = text[start - 1] ?? " ";
+      const after = text[end] ?? " ";
+      if (/[\w.+/-]/.test(before) || /\d/.test(after) || (/[.\-/]/.test(after) && /\d/.test(text[end + 1] ?? ""))) continue;
+      if (found.some((f) => start < f.end && end > f.start)) continue;
+      const digits = m[0].replace(/\D/g, "");
+      const e164 = m[0].startsWith("+")
+        ? `+${digits}`
+        : m[0].startsWith("00")
+          ? `+${digits.slice(2)}`
+          : `+41${digits.slice(1)}`;
+      if (e164.startsWith("+41") && e164.length !== 12) continue; // Swiss numbers: +41 and 9 digits
+      if (e164.length < 9 || e164.length > 16) continue;
+      found.push({ start, end, e164 });
+    }
+  }
+  return found.sort((a, b) => a.start - b.start);
+}
+
+/** Readable form of an E.164 number: +41 800 140 140, +41 58 827 27 27, +44 7700 900412. */
+export function formatPhone(e164: string): string {
+  if (e164.startsWith("+41") && e164.length === 12) {
+    const n = e164.slice(3);
+    return /^[89]/.test(n)
+      ? `+41 ${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}`
+      : `+41 ${n.slice(0, 2)} ${n.slice(2, 5)} ${n.slice(5, 7)} ${n.slice(7)}`;
+  }
+  if (e164.startsWith("+44") && e164.length === 13) return `+44 ${e164.slice(3, 7)} ${e164.slice(7)}`;
+  const cc = ["1", "7"].includes(e164[1]) ? 1 : 2;
+  const rest = e164.slice(1 + cc).match(/\d{1,3}/g) ?? [];
+  return `${e164.slice(0, 1 + cc)} ${rest.join(" ")}`;
+}
+
 export function extract(content: string): Extraction {
   const text = content.normalize("NFC");
   const emails = text.match(EMAIL_RE) ?? [];
@@ -128,6 +184,7 @@ export function extract(content: string): Extraction {
     urls,
     categories,
     longNumbersMasked: phones.length,
+    phones: [...new Set(findPhones(text).map((p) => p.e164))],
     emailsMasked: emails.length,
     ibansMasked: ibans.length,
     languageHint: detectLanguage(text),
@@ -146,7 +203,7 @@ export function domainsOf(ex: Extraction): string[] {
 
 // ---------------------------------------------------------------- highlighting
 
-export type FlagKind = Category | "link" | "riskyLink";
+export type FlagKind = Category | "link" | "riskyLink" | "phone" | "official";
 
 export interface FlagSpan {
   start: number;
@@ -156,25 +213,35 @@ export interface FlagSpan {
 
 /**
  * Where the warning signs are in `text`, using the same rules as `extract()`, so the member can see
- * exactly which words and links were flagged. Runs on the member's own text, in the browser only.
+ * exactly which words, links and numbers were flagged. Links and numbers whose key id is in
+ * `officialKeys` (e.g. "domain:tcs.ch") are marked "official" instead. Runs in the browser only.
  */
-export function flagSpans(text: string): FlagSpan[] {
+export function flagSpans(text: string, officialKeys: ReadonlySet<string> = new Set()): FlagSpan[] {
   const spans: FlagSpan[] = [];
   const emails = [...text.matchAll(new RegExp(EMAIL_RE.source, "gi"))].map((m) => [m.index, m.index + m[0].length]);
-  const inEmail = (s: number, e: number) => emails.some(([a, b]) => s < b && e > a);
+  const free = (s: number, e: number) => !emails.some(([a, b]) => s < b && e > a) && !spans.some((x) => s < x.end && e > x.start);
 
+  for (const p of findPhones(text)) {
+    if (!free(p.start, p.end)) continue;
+    spans.push({ start: p.start, end: p.end, kind: officialKeys.has(`phone:${p.e164}`) ? "official" : "phone" });
+  }
   for (const m of text.matchAll(new RegExp(URL_RE.source, "gi"))) {
     const start = m.index;
     const end = start + m[0].length;
-    if (inEmail(start, end)) continue;
-    spans.push({ start, end, kind: urlRisks(m[0], m[1].toLowerCase()).length ? "riskyLink" : "link" });
+    if (!free(start, end)) continue;
+    const host = m[1].toLowerCase();
+    spans.push({
+      start,
+      end,
+      kind: officialKeys.has(`domain:${registeredDomain(host)}`) ? "official" : urlRisks(m[0], host).length ? "riskyLink" : "link",
+    });
   }
   for (const c of Object.keys(KEYWORDS) as Category[]) {
     if (c === "delivery") continue; // context, not a warning sign on its own
     for (const m of text.matchAll(new RegExp(KEYWORDS[c].source, "gi"))) {
       const start = m.index;
       const end = start + m[0].length;
-      if (!m[0].trim() || spans.some((s) => start < s.end && end > s.start)) continue;
+      if (!m[0].trim() || !free(start, end)) continue;
       spans.push({ start, end, kind: c });
     }
   }

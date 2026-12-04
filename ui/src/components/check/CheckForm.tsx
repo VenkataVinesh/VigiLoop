@@ -62,7 +62,7 @@ export function CheckForm({ busy, onSubmit }: { busy: boolean; onSubmit: (v: Che
     setType(CHANNELS.some((c) => c.type === ex.type) ? ex.type : "sms");
     setContent("");
     lastOcrText.current = "";
-    void renderSyntheticScreenshot(ex.content, ex.asScreenshot?.sender ?? "Unknown").then(addScreenshot);
+    void renderSyntheticScreenshot(ex.content, ex.asScreenshot?.sender ?? ex.sender ?? "Unknown").then(addScreenshot);
   }
 
   function submit(e: React.FormEvent) {

@@ -197,3 +197,55 @@ export interface HealthResponse {
   /** Optional per-dependency status, e.g. { apertus: "not_checked" }. */
   dependencies?: Record<string, EvidenceStatus | "ok">;
 }
+
+// ---------- GET /api/v1/key-info  ·  POST /api/v1/key-info/{id}/decisions ----------
+// PROPOSED (new, staff portal). Not yet agreed with the backend.
+// Key information = concrete identifiers only (link domains, phone numbers), never wording or patterns,
+// and never message text. The database holds positive samples (official TCS contacts, from TCS's own
+// pages) and negative samples (scam entries added by analysts).
+
+export type KeyInfoType = "domain" | "phone";
+/** official = positive sample (verified TCS contact) · scam = negative sample. */
+export type KeyInfoLabel = "official" | "scam";
+
+export interface KeyInfoReport {
+  report_id: string;
+  submission_type: SubmissionType;
+  /** Detected language of the reported message, or "unknown". */
+  language: string;
+  created_at: string;
+  /** The other key information shared in the same report. */
+  other_indicators: Indicator[];
+}
+
+export interface KeyInfo {
+  /** "domain:tcs.ch", "phone:+41800140140" */
+  key_id: string;
+  type: KeyInfoType;
+  /** Display form (phone numbers grouped for reading). */
+  value: string;
+  /** null = not in the database. */
+  label: KeyInfoLabel | null;
+  /** Official entries: what it is, and the TCS page it was taken from. */
+  description?: string;
+  source_url?: string;
+  /** Scam entries: when an analyst added it, and their note. */
+  added_at?: string;
+  analyst_note?: string;
+  report_count: number;
+  last_seen?: string;
+  channels: SubmissionType[];
+  languages: string[];
+  /** Member reports that contain it, newest first. */
+  reports: KeyInfoReport[];
+}
+
+export interface KeyInfoListResponse {
+  items: KeyInfo[];
+}
+
+export interface KeyInfoDecisionRequest {
+  /** Add to the database as a negative sample: later checks that contain it are flagged. */
+  decision: "add_scam";
+  analyst_note?: string;
+}

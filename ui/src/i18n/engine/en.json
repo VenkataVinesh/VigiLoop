@@ -61,5 +61,8 @@
   "match.domain": "Links to the same website as the warning: {domains}",
   "match.pattern": "Same kind of request as the warning: {pattern}",
   "share.pattern": "Mentions {categories}",
-  "translation.demo": "Demo mode: these sentences were translated in advance by Apertus, with some corrections. Your message itself was not sent to Apertus."
+  "translation.demo": "Demo mode: these sentences were translated in advance by Apertus, with some corrections. Your message itself was not sent to Apertus.",
+  "reason.knownScam": "It contains something TCS analysts have confirmed as a scam: “{title}”.",
+  "match.knownDomain": "Links to a website in the TCS scam database: {domains}",
+  "match.knownPhone": "Contains a phone number in the TCS scam database: {phone}"
 }

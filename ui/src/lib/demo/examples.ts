@@ -10,6 +10,9 @@
  *   6    a separate bank-login phish → shows link warning signs
  *   7    a parcel-fee SMS as a SCREENSHOT: the image is drawn in the browser from this text
  *        (src/lib/demo/syntheticScreenshot.ts) and then read by on-device OCR like any screenshot
+ *   8–9  fake TCS messages with a call-back number. Scam numbers use the UK Ofcom range
+ *        07700 900000–900999, reserved for drama, so they belong to nobody. Example 9 also quotes
+ *        the real TCS patrol number (0800 140 140), which the database knows as official.
  */
 import type { SubmissionType } from "@/lib/api/types";
 
@@ -21,6 +24,8 @@ export interface DemoExample {
   afterApproval?: boolean;
   /** Render `content` as a synthetic phone screenshot and read it with OCR, instead of filling the text box. */
   asScreenshot?: { sender: string };
+  /** Sender shown at the top of the synthetic screenshot. */
+  sender?: string;
 }
 
 export const DEMO_EXAMPLES: DemoExample[] = [
@@ -74,5 +79,21 @@ export const DEMO_EXAMPLES: DemoExample[] = [
     content:
       "Paketdienst: Ihre Sendung konnte nicht zugestellt werden. Bitte bezahlen Sie heute CHF 2.95: https://parcel-redelivery-ch.example/neu",
     asScreenshot: { sender: "Paketdienst" },
+  },
+  {
+    id: "tcs-renewal-sms-de",
+    label: "8 · Fake TCS renewal · SMS · DE",
+    type: "sms",
+    sender: "+44 7700 900412",
+    content:
+      "TCS: Ihre Mitgliedschaft läuft heute ab. Bezahlen Sie CHF 89 hier: https://tcs-mitglied.example/zahlen oder rufen Sie +44 7700 900412 an.",
+  },
+  {
+    id: "tcs-patrol-call-en",
+    label: "9 · Fake TCS patrol caller · Phone call · EN",
+    type: "call_description",
+    sender: "Call log",
+    content:
+      "A man said he was from the TCS patrol and asked for my card details to pay a towing fee. His number: +44 7700 900731. He said the TCS number 0800 140 140 was busy.",
   },
 ];

@@ -3,17 +3,22 @@
 import { Fragment, useMemo } from "react";
 import type { Verdict } from "@/lib/api/types";
 import { flagSpans, type FlagKind } from "@/lib/mock/analyzer";
+import { TCS_OFFICIAL_KEYS } from "@/lib/reference/tcsOfficial";
 import { useI18n, type MessageKey } from "@/i18n/I18nProvider";
 
 /**
- * The member's own message (text read from their screenshot), with the warning signs in red.
+ * The member's own message (text read from their screenshot), with the warning signs in red and
+ * official TCS contacts (from tcs.ch) in green. Green marks one link or number, never the whole message.
  * Shown only in this browser; never stored or sent anywhere by this component.
  */
 export function MessageEvidence({ text, verdict }: { text: string; verdict: Verdict }) {
   const { t } = useI18n();
   const spans = useMemo(
-    // A plain link is only a problem when the message also shows warning signs.
-    () => flagSpans(text).filter((s) => s.kind !== "link" || verdict !== "no_indicators_detected"),
+    // A plain link or number is only a problem when the message also shows warning signs.
+    () =>
+      flagSpans(text, TCS_OFFICIAL_KEYS).filter(
+        (s) => (s.kind !== "link" && s.kind !== "phone") || verdict !== "no_indicators_detected",
+      ),
     [text, verdict],
   );
 
@@ -37,7 +42,11 @@ export function MessageEvidence({ text, verdict }: { text: string; verdict: Verd
             <mark
               key={i}
               title={t(`flag.${p.kind}` as MessageKey)}
-              className="rounded-sm bg-danger-bg px-0.5 font-bold text-red underline decoration-red/50 underline-offset-2"
+              className={
+                p.kind === "official"
+                  ? "rounded-sm bg-success-bg px-0.5 font-bold text-dark-green underline decoration-dark-green/50 underline-offset-2"
+                  : "rounded-sm bg-danger-bg px-0.5 font-bold text-red underline decoration-red/50 underline-offset-2"
+              }
             >
               {p.text}
               <span className="sr-only"> ({t(`flag.${p.kind}` as MessageKey)})</span>
@@ -47,7 +56,12 @@ export function MessageEvidence({ text, verdict }: { text: string; verdict: Verd
           ),
         )}
       </p>
-      {spans.length > 0 && <p className="text-xs text-grey-600">{t("evidence.legend")}</p>}
+      {spans.length > 0 && (
+        <p className="text-xs text-grey-600">
+          {spans.some((s) => s.kind !== "official") && t("evidence.legend")}{" "}
+          {spans.some((s) => s.kind === "official") && t("evidence.legendOfficial")}
+        </p>
+      )}
     </section>
   );
 }

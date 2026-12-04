@@ -17,6 +17,9 @@ import type {
   CampaignDecisionResponse,
   CampaignListResponse,
   HealthResponse,
+  KeyInfo,
+  KeyInfoDecisionRequest,
+  KeyInfoListResponse,
   ReportRequest,
   ReportResponse,
 } from "./types";
@@ -76,6 +79,16 @@ export const api = {
   alerts(): Promise<Alert[]> {
     return apiMode === "mock" ? mock.listAlerts() : http("/api/v1/alerts");
   },
+  /** PROPOSED (staff portal). */
+  keyInfo(): Promise<KeyInfoListResponse> {
+    return apiMode === "mock" ? mock.listKeyInfo() : http("/api/v1/key-info");
+  },
+  /** PROPOSED (staff portal). */
+  decideKeyInfo(keyId: string, req: KeyInfoDecisionRequest): Promise<KeyInfo> {
+    return apiMode === "mock"
+      ? mock.decideKeyInfo(keyId, req)
+      : post(`/api/v1/key-info/${encodeURIComponent(keyId)}/decisions`, req);
+  },
   health(): Promise<HealthResponse> {
     return apiMode === "mock" ? mock.health() : http("/health");
   },
@@ -85,6 +98,13 @@ export const api = {
 export function onDataChange(cb: () => void): () => void {
   return apiMode === "mock" ? mock.onDemoDataChange(cb) : () => {};
 }
+
+/** Demo only: report the synthetic examples (except those meant for after a decision). */
+export const seedDemoData = async () => {
+  if (apiMode !== "mock") return;
+  const { DEMO_EXAMPLES } = await import("@/lib/demo/examples");
+  await mock.seedDemoReports(DEMO_EXAMPLES.filter((e) => !e.afterApproval && !e.asScreenshot));
+};
 
 export const resetDemoData = () => {
   if (apiMode === "mock") mock.resetDemoData();
