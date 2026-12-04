@@ -168,7 +168,7 @@ export interface ReportResponse {
 
 // ---------- GET /api/v1/campaigns ----------
 
-export type CampaignStatus = "candidate" | "approved" | "rejected";
+export type CampaignStatus = "candidate" | "held" | "approved" | "rejected";
 
 export interface Campaign {
   campaign_id: string;
@@ -195,7 +195,7 @@ export interface CampaignListResponse {
 // ---------- POST /api/v1/campaigns/{id}/decisions ----------
 
 export interface CampaignDecisionRequest {
-  decision: "approve" | "reject";
+  decision: "approve" | "reject" | "hold";
   analyst_note?: string;
   /** Required when approving: the member-facing warning text. */
   alert?: { title: string; advice: string };

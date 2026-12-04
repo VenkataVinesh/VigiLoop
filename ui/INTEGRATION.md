@@ -41,9 +41,23 @@ Changed: `src/lib/api/client.ts`, `types.ts`, `errors.ts`, `src/i18n/errorText.t
 `src/components/AlertsFeed.tsx`, `AnalystReview.tsx`, `check/CheckForm.tsx`, `check/CheckFlow.tsx`,
 `check/ReportPanel.tsx`, `check/VerdictResult.tsx`.
 
+## Combined with the minimal check screen (`feat/minimal-check-ui`)
+
+Kept from it: the single narrow check screen, type chips, screenshot drop, the scam meter, one dark
+"what to do now" box with sharing inside it, and warning signs marked in the member's own message.
+
+Changed while combining, and why:
+
+- Text can be pasted again; a screenshot fills the same box (phone calls and links have nothing to photograph).
+- The meter shows no percentage. The engine computes none, so the needle has fixed positions.
+- The list of what gets shared sits above an "Agree and share" button.
+- "What we could not check" and the Apertus consent box are back.
+- The Warnings page stays in a two-item menu; the analyst page is linked in the footer and gained "Hold".
+- Added: read aloud, "ask someone I trust", "already clicked or paid?", latest warning on the start page.
+
 ## Visible additions
 
-- Consent checkboxes for Apertus and for the domain lookup (backend mode only).
+- Consent checkboxes for Apertus (visible) and for the domain lookup (under "More optional checks"), backend mode only.
 - "How we investigated": the steps that ran, with measured milliseconds.
 - "Your reports": what happened to what the member shared, and how many later checks matched the warning.
 - "Warn someone": shares the approved warning text with the device share sheet or clipboard.

@@ -27,8 +27,11 @@ flowchart LR
 
 | For members | For analysts |
 |---|---|
-| Verdict `suspicious`, `uncertain` or `no_indicators_detected`, never "safe" | Candidate campaigns with the reason they are grouped |
-| Evidence, what was not checked, and the steps that ran | Warning wording drafted by Apertus, edited by a human |
+| One screen: paste a message or add a screenshot; a scam meter and one next step | Candidate campaigns with the reason they are grouped |
+| Verdict `suspicious`, `uncertain` or `no_indicators_detected`, never "safe"; no invented percentage | Approve, hold for more reports, or reject |
+| Warning signs marked in their own message; what could not be checked; the steps that ran | Warning wording drafted by Apertus, edited by a human |
+| Read the result aloud, or send it (not the message) to someone they trust | Reports grouped only on evidence they share |
+| "Already clicked or paid?" steps, and the latest approved warning on the start page | Count of reports behind each warning |
 | Screenshots read on the member's own device | Nothing is published without approval |
 | Three separate consents: AI reading, domain lookup, report sharing | Approved warnings translated into DE, FR, IT |
 | "Your reports": what your report led to | Count of later checks each warning matched |
@@ -78,8 +81,8 @@ Open http://localhost:3000. Without `ui/.env.local` the UI runs in a clearly lab
 
 ### Try the loop
 
-1. On `/`, open the demo examples. Check examples 1, 2 and 3 and share each report.
-2. On `/analyst`, enter your analyst token, draft the warning, edit it and approve.
+1. On `/`, open the demo examples. Check examples 1, 2 and 3 and share each report. Tick the Apertus box for the AI reading.
+2. On `/analyst` (linked in the page footer), enter your analyst token, draft the warning, edit it and approve.
 3. Check example 4 (a French variant with a new address), then open `/alerts`.
 
 All demo messages are synthetic.

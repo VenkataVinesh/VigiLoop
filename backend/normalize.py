@@ -71,6 +71,7 @@ CARD_RE = re.compile(r"\b(?:\d[ -]?){13,19}\b")
 PHONE_RE = re.compile(r"(?<![\w.])\+?\(?\d(?:[\d ()/.-]{6,}\d)")
 DATE_RE = re.compile(r"\(?(?:\d{4}[./-]\d{1,2}[./-]\d{1,2}|\d{1,2}[./-]\d{1,2}[./-]\d{2,4})(?!\d)")
 CODE_RE = re.compile(r"\b((?:code|otp|pin|passcode|password)\b\W{0,3}(?:is\W{0,3})?)([A-Za-z]*\d[\w!@#$%]{2,})", re.I)
+LONG_NUMBER_RE = re.compile(r"(\[link: [^\]]*\])|\d{7,}")
 NAME_RE = re.compile(r"\b((?i:dear|hello|hi|bonjour|hallo|ciao)\s+(?:(?i:mr|mrs|ms|herr|frau)\.?\s+)?)"
                      r"(?!Customer|Member|Sir|Madam)([A-ZÀ-Ü][\w'-]+(?:[ \t]+[A-ZÀ-Ü][\w'-]+)?)")
 
@@ -277,6 +278,8 @@ def normalize(channel: str, text: str) -> Normalized:
     redacted = PHONE_RE.sub(replace_phone, redacted)
     redacted = CODE_RE.sub(lambda m: (redactions.add("code"), m[1] + "[code]")[1], redacted)
     redacted = NAME_RE.sub(lambda m: (redactions.add("name"), m[1] + "[name]")[1], redacted)
+    # Reference, customer or account numbers glued to letters ("AB123456789") are not phone-shaped.
+    redacted = LONG_NUMBER_RE.sub(lambda m: m[1] or mask("phone")(m), redacted)
     redacted = re.sub(r"[ \t]+", " ", redacted).strip()
 
     prose = re.sub(r"\[[^\]]*\]", " ", redacted).lower()

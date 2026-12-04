@@ -53,13 +53,13 @@ def test_protective_wording_is_not_a_credential_request(client):
 
 def test_pii_is_redacted_and_never_stored(client):
     secret = ("Dear Alice Martin, pay now at https://bad.example/x?token=SECRET123 or call +41 79 123 45 67, "
-              "mail alice@mail.example, IBAN CH93 0076 2011 6238 5295 7, your code is 884213. Urgent.")
+              "mail alice@mail.example, IBAN CH93 0076 2011 6238 5295 7, your code is 884213. Ref XK998877665. Urgent.")
     analysis = analyse(client, secret)
-    assert not [s for s in ["Alice", "SECRET123", "123 45 67", "alice@", "0076 2011", "884213"] if s in str(analysis)]
+    assert not [s for s in ["Alice", "SECRET123", "123 45 67", "alice@", "0076 2011", "884213", "998877665"] if s in str(analysis)]
     client.post("/api/v1/reports", json={"analysis_id": analysis["analysis_id"], "consent": True})
     assert len(rows("reports")) == 1
     stored = str(rows("reports")).lower()
-    assert not [s for s in ["alice", "secret123", "791234567", "884213"] if s in stored]
+    assert not [s for s in ["alice", "secret123", "791234567", "884213", "998877665"] if s in stored]
 
 
 def test_dates_and_reference_numbers_are_not_phone_indicators():
