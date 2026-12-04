@@ -4,11 +4,12 @@ import { useEffect, useState } from "react";
 import { RotateCcw, TriangleAlert } from "lucide-react";
 import { api } from "@/lib/api/client";
 import type { AnalysisResponse, LanguageCode } from "@/lib/api/types";
-import { useI18n, type MessageKey } from "@/i18n/I18nProvider";
+import { useI18n } from "@/i18n/I18nProvider";
 import { useErrorText } from "@/i18n/errorText";
-import { Button, Card, Notice } from "../ui";
+import { Button, Notice } from "../ui";
 import { CheckForm, type CheckFormValue } from "./CheckForm";
-import { ReportPanel } from "./ReportPanel";
+import { LatestWarning } from "./LatestWarning";
+import { ShareButton } from "./ReportPanel";
 import { VerdictResult } from "./VerdictResult";
 
 type State =
@@ -76,49 +77,36 @@ export function CheckFlow() {
   }
 
   return (
-    <>
-      <section className="bg-tcs-yellow">
-        <div className="mx-auto max-w-3xl px-5 py-10 sm:py-14">
-          <p className="text-sm font-bold uppercase tracking-wider text-[#6b5f00]">{t("check.eyebrow")}</p>
-          <h1 className="mt-2 text-4xl text-grey-900 sm:text-5xl">{t("check.title")}</h1>
-          <p className="mt-3 max-w-2xl text-xl text-grey-900">{t("check.subtitle")}</p>
-        </div>
-      </section>
-
-      <div className="mx-auto flex max-w-3xl flex-col gap-6 px-5 py-8">
-        {state.kind === "form" ? (
-          <>
-            {state.error != null && (
-              <Notice tone="danger" icon={TriangleAlert} title={t("error.title")}>
-                <p>{t("error.body")}</p>
-                <p className="mt-1 text-sm text-grey-700">{errorText(state.error)}</p>
-              </Notice>
-            )}
-            {/* Keep the form mounted while busy so the member's text survives an error. */}
-            <Card className="p-6 sm:p-8">
-              <CheckForm key={formKey} busy={state.busy} onSubmit={run} />
-            </Card>
-          </>
-        ) : (
-          <>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-grey-700">
-                {t("check.youChecked", { type: t(`type.${state.input.type}` as MessageKey) })}
-              </p>
-              <Button variant="secondary" icon={RotateCcw} onClick={reset}>
-                {t("check.again")}
-              </Button>
-            </div>
-            <VerdictResult result={state.result} focusKey={state.checkId} />
-            <ReportPanel key={state.checkId} result={state.result} submissionType={state.input.type} />
-            <div>
-              <Button variant="secondary" size="lg" icon={RotateCcw} onClick={reset}>
-                {t("check.again")}
-              </Button>
-            </div>
-          </>
-        )}
-      </div>
-    </>
+    <div className="mx-auto flex max-w-xl flex-col gap-8 px-5 py-10 sm:py-14">
+      {state.kind === "form" ? (
+        <>
+          <header>
+            <h1 className="text-3xl text-grey-900 sm:text-4xl">{t("check.title")}</h1>
+            <p className="mt-1 text-grey-600">{t("check.subtitle")}</p>
+          </header>
+          {state.error != null && (
+            <Notice tone="danger" icon={TriangleAlert} title={t("error.title")}>
+              <p>{t("error.body")}</p>
+              <p className="mt-1 text-sm text-grey-700">{errorText(state.error)}</p>
+            </Notice>
+          )}
+          {/* Keep the form mounted while busy so the member's text survives an error. */}
+          <CheckForm key={formKey} busy={state.busy} onSubmit={run} />
+          <LatestWarning />
+        </>
+      ) : (
+        <>
+          <VerdictResult
+            result={state.result}
+            message={state.input.content}
+            focusKey={state.checkId}
+            action={<ShareButton key={state.checkId} result={state.result} submissionType={state.input.type} />}
+          />
+          <Button variant="secondary" size="lg" icon={RotateCcw} onClick={reset} className="w-full">
+            {t("check.again")}
+          </Button>
+        </>
+      )}
+    </div>
   );
 }

@@ -8,6 +8,7 @@ import {
   Globe,
   Info,
   Network,
+  Pause,
   RefreshCw,
   ShieldUser,
   Sparkles,
@@ -23,7 +24,7 @@ import { useI18n, type MessageKey } from "@/i18n/I18nProvider";
 import { useErrorText } from "@/i18n/errorText";
 import { Badge, Button, Card, IconCircle, Notice, type Tone } from "./ui";
 
-const STATUS_TONE: Record<CampaignStatus, Tone> = { candidate: "orange", approved: "green", rejected: "neutral" };
+const STATUS_TONE: Record<CampaignStatus, Tone> = { candidate: "orange", held: "blue", approved: "green", rejected: "neutral" };
 
 const inputClass =
   "w-full rounded-tcs-md border border-grey-300 bg-white px-3 py-2 text-base font-light focus:border-dark-blue focus:outline-none focus:ring-3 focus:ring-[rgba(32,99,166,0.4)]";
@@ -55,7 +56,7 @@ function CampaignCard({ c }: { c: Campaign }) {
     }
   }
 
-  async function decide(decision: "approve" | "reject") {
+  async function decide(decision: "approve" | "reject" | "hold") {
     if (decision === "approve" && (!title.trim() || !advice.trim())) {
       setError(new ApiError("approval_fields_required", "Title and advice are required."));
       return;
@@ -122,7 +123,7 @@ function CampaignCard({ c }: { c: Campaign }) {
         </ul>
       </div>
 
-      {c.status === "candidate" ? (
+      {c.status === "candidate" || c.status === "held" ? (
         <div className="flex flex-col gap-3 rounded-tcs-lg bg-beige-1 p-4">
           <h3 className="font-sans text-base font-bold">{t("analyst.draft")}</h3>
           {apiMode === "backend" && (
@@ -156,6 +157,11 @@ function CampaignCard({ c }: { c: Campaign }) {
             <Button icon={Check} disabled={busy} onClick={() => decide("approve")}>
               {t("analyst.approve")}
             </Button>
+            {c.status === "candidate" && (
+              <Button variant="secondary" icon={Pause} disabled={busy} onClick={() => decide("hold")}>
+                {t("analyst.hold")}
+              </Button>
+            )}
             <Button variant="secondary" icon={X} disabled={busy} onClick={() => decide("reject")}>
               {t("analyst.reject")}
             </Button>

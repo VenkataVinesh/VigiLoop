@@ -143,3 +143,40 @@ export function corePattern(categories: Category[]): Category[] {
 export function domainsOf(ex: Extraction): string[] {
   return [...new Set(ex.urls.map((u) => u.registeredDomain))];
 }
+
+// ---------------------------------------------------------------- highlighting
+
+export type FlagKind = Category | "link" | "riskyLink";
+
+export interface FlagSpan {
+  start: number;
+  end: number;
+  kind: FlagKind;
+}
+
+/**
+ * Where the warning signs are in `text`, using the same rules as `extract()`, so the member can see
+ * exactly which words and links were flagged. Runs on the member's own text, in the browser only.
+ */
+export function flagSpans(text: string): FlagSpan[] {
+  const spans: FlagSpan[] = [];
+  const emails = [...text.matchAll(new RegExp(EMAIL_RE.source, "gi"))].map((m) => [m.index, m.index + m[0].length]);
+  const inEmail = (s: number, e: number) => emails.some(([a, b]) => s < b && e > a);
+
+  for (const m of text.matchAll(new RegExp(URL_RE.source, "gi"))) {
+    const start = m.index;
+    const end = start + m[0].length;
+    if (inEmail(start, end)) continue;
+    spans.push({ start, end, kind: urlRisks(m[0], m[1].toLowerCase()).length ? "riskyLink" : "link" });
+  }
+  for (const c of Object.keys(KEYWORDS) as Category[]) {
+    if (c === "delivery") continue; // context, not a warning sign on its own
+    for (const m of text.matchAll(new RegExp(KEYWORDS[c].source, "gi"))) {
+      const start = m.index;
+      const end = start + m[0].length;
+      if (!m[0].trim() || spans.some((s) => start < s.end && end > s.start)) continue;
+      spans.push({ start, end, kind: c });
+    }
+  }
+  return spans.sort((a, b) => a.start - b.start);
+}

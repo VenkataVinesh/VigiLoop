@@ -145,7 +145,7 @@ export async function campaigns(): Promise<CampaignListResponse> {
     campaigns: wire.campaigns.map(({ id, status, ...rest }) => ({
       ...rest,
       campaign_id: id,
-      status: status === "held" ? "candidate" : status,
+      status,
       languages: [],
     })),
   };

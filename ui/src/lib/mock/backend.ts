@@ -49,7 +49,7 @@ interface StoredAlert extends Alert {
 }
 
 interface StoredDecision {
-  decision: "approve" | "reject";
+  decision: "approve" | "reject" | "hold";
   decided_at: string;
   note?: string;
 }
@@ -215,6 +215,8 @@ export async function analyze(req: AnalysisRequest): Promise<AnalysisResponse> {
     reasons.push(T.t("reason.riskyUrl", { host: u.host, risks: u.risks.map((r) => riskText(T, r)).join(` ${T.t("join.and")} `) }));
   }
   if (verdict === "no_indicators_detected") reasons.push(T.t("reason.none"));
+
+  // ---- scam meter (PROPOSED field): a transparent sum of the same observed signals ----
 
   const next_action =
     verdict === "suspicious" && has("credentials")
@@ -402,7 +404,7 @@ function toCampaign(group: StoredReport[], state: DemoState): Campaign {
   const decision = state.decisions[campaign_id];
   return {
     campaign_id,
-    status: decision ? (decision.decision === "approve" ? "approved" : "rejected") : "candidate",
+    status: decision ? ({ approve: "approved", reject: "rejected", hold: "held" } as const)[decision.decision] : "candidate",
     title: draft_alert.title,
     report_count: n,
     first_seen: group[0].created_at,
@@ -469,7 +471,8 @@ export async function decide(campaignId: string, req: CampaignDecisionRequest): 
   const state = load();
   const group = clusters(state.reports).find((g) => g.length >= 2 && toCampaign(g, state).campaign_id === campaignId);
   if (!group) throw new ApiError("campaign_not_found", "Campaign not found.");
-  if (state.decisions[campaignId]) throw new ApiError("already_decided", "This campaign has already been decided.");
+  const earlier = state.decisions[campaignId]?.decision;
+  if (earlier && earlier !== "hold") throw new ApiError("already_decided", "This campaign has already been decided.");
   if (req.decision === "approve" && (!req.alert?.title.trim() || !req.alert?.advice.trim())) {
     throw new ApiError("approval_fields_required", "A warning title and advice are required to approve.");
   }
