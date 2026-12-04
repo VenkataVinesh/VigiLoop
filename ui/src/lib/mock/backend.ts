@@ -196,7 +196,8 @@ export async function analyze(req: AnalysisRequest): Promise<AnalysisResponse> {
     verdict = "suspicious";
   } else if (has("urgency") && asksMoneyOrSecrets) {
     verdict = "suspicious";
-  } else if (riskyUrls.length > 0 || asksMoneyOrSecrets || has("prize") || (has("authority") && hasContact)) {
+  } else if (hasLink || asksMoneyOrSecrets || has("prize") || (has("authority") && hasContact)) {
+    // Demo mode cannot check where a link leads, so a message with a link is never reported as showing nothing.
     verdict = "uncertain";
   } else if (ex.charCount < 15) {
     verdict = "uncertain";

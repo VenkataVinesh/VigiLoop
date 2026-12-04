@@ -16,15 +16,15 @@ export type UrlRisk =
 // Small EN/DE/FR/IT keyword lists. Deliberately simple and visible.
 const KEYWORDS: Record<Category, RegExp> = {
   payment:
-    /\b(pay|paying|payment|fee|fees|charge|chf|eur|card details|credit card|twint|zahlen|bezahlen|zahlung|gebühr|gebühren|payer|paiement|frais|réglez|régler|pagare|pagamento|tassa|spese)\b|€/i,
+    /\b(pay|paying|payment|fee|fees|charge|chf|eur|card details|credit card|twint|zahlen|bezahlen|zahlung|gebühr|gebühren|payer|paiement|frais|réglez|régler|pagare|pagamento|tassa|spese|send (me )?(some )?money|geld (schicken|senden|überweisen)|de l'argent|soldi)\b|€/i,
   credentials:
     /\b(password|passcode|pin|log ?in|sign ?in|verify your (account|identity)|one-time code|otp|security code|passwort|kennwort|anmelden|mot de passe|identifiant|connectez-vous|codice|accedi)\b/i,
   delivery:
     /\b(parcel|package|delivery|deliver|shipment|courier|tracking|paket|sendung|zustellung|zustellgebühr|lieferung|colis|livraison|envoi|pacco|consegna|spedizione)\b/i,
   urgency:
-    /\b(urgent|urgently|immediately|today|within 24 ?h(ours)?|last chance|final notice|expires?|suspended|blocked|sofort|dringend|heute|innert|letzte|immédiatement|dernier délai|subito|urgente|oggi|entro)\b/i,
+    /\b(urgent|urgently|immediately|today|within 24 ?h(ours)?|last chance|final notice|expires?|suspended|blocked|sofort|dringend|heute|innert|letzte|immédiatement|dernier délai|subito|urgente|oggi|entro|my new (phone )?number|neue (handy)?nummer|nouveau numéro|nuovo numero)\b/i,
   prize:
-    /\b(won|winner|prize|lottery|reward|gift card|crypto|bitcoin|investment|guaranteed return|gewonnen|gewinn|gagné|gagnant|vinto|premio)\b/i,
+    /\b(won|winner|prize|lottery|reward|gift card|crypto|bitcoin|investment|guaranteed return|free gift|kostenlos|gratis|cadeau|regalo|in omaggio|gewonnen|gewinn|gagné|gagnant|vinto|premio)\b/i,
   authority:
     /\b(police|customs|tax office|bank|court|polizei|zoll|steueramt|douane|dédouanement|gendarmerie|banque|polizia|dogana|banca)\b/i,
 };

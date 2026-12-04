@@ -5,7 +5,7 @@
   "nav.analyst": "Analyst (demo)",
   "nav.menu": "Main navigation",
   "lang.label": "Language",
-  "demo.banner": "Demo mode: simple rules in your browser. No AI model or reputation check is used.",
+  "demo.banner": "Demo mode: only a few word rules in your browser, so results are much weaker than the real service. No AI model or address check is used.",
   "i18n.notTranslated": "This page is not translated into {language} yet. Showing English.",
   "i18n.machineTranslated": "Interface translated by Apertus (machine translation, not yet reviewed).",
 
@@ -44,11 +44,15 @@
   "privacy.mock": "Demo mode: your message never leaves this browser.",
   "privacy.backend": "Your text is sent to VigiLoop to be checked. Nothing is shared with other members unless you choose to.",
 
-  "consent.title": "More optional checks",
+  "consent.title": "Optional checks",
   "consent.ai": "Let Apertus, a Swiss AI model, read a masked copy",
   "consent.aiHint": "Catches more scams. Names after greetings, numbers, addresses and link details are masked first, but masking is not perfect.",
-  "consent.lookup": "Look up how old the web address is",
-  "consent.lookupHint": "Only the domain name is sent to a public registration directory. The link is never opened.",
+  "consent.lookup": "Check the web addresses",
+  "consent.lookupHint": "Only the domain name is sent: to a public registration directory for its age, and to Cloudflare's security service for known harmful sites. The link is never opened.",
+
+  "deeper.hint": "A deeper check sends a masked copy to Apertus, a Swiss AI model, and only domain names to a registration directory and Cloudflare's security service. The link is never opened.",
+  "deeper.button": "Run a deeper check",
+  "deeper.failed": "The deeper check did not work. The result above is unchanged.",
 
   "examples.title": "Demo examples",
   "examples.hint": "Made-up messages for the demo. The links lead nowhere.",

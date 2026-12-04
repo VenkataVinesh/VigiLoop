@@ -82,13 +82,21 @@ async function normalise(image: Blob): Promise<Blob> {
   }
 }
 
-/** Tidy Tesseract output: trim lines, drop empty runs, keep line breaks. */
+/**
+ * Tidy Tesseract output: trim lines, drop empty runs, keep line breaks, and repair web addresses the
+ * reader broke ("hups://" for "https://", or a long link wrapped after "//" or a hyphen).
+ * backend/normalize.py applies the same two repairs.
+ */
 function tidy(text: string): string {
   return text
     .split("\n")
     .map((l) => l.replace(/\s+/g, " ").trim())
     .join("\n")
     .replace(/\n{3,}/g, "\n\n")
+    .replace(/\b(h[a-z]{2,5}|ttps?|nttps?)\s?[:;]\s?\/\s?\/[ \t]?/gi, (_, scheme: string) =>
+      scheme.toLowerCase() === "http" ? "http://" : "https://",
+    )
+    .replace(/(https?:\/\/(?:[^\s<>"']*-)?)\n(?=\w)/gi, "$1")
     .trim();
 }
 

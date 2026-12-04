@@ -9,6 +9,7 @@ os.environ["ANALYST_TOKEN"] = "test-analyst-token"
 
 from fastapi.testclient import TestClient  # noqa: E402
 
+from backend import lookup  # noqa: E402
 from backend.main import app, pending  # noqa: E402
 
 
@@ -17,6 +18,11 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setenv("VIGILOOP_DB", str(tmp_path / "test.db"))
     monkeypatch.setenv("PUBLICAI_API_KEY", "")
     pending.clear()
+
+    def offline(server, domain):
+        raise OSError("tests never query DNS")
+
+    monkeypatch.setattr(lookup, "_resolve", offline)
     with TestClient(app) as test_client:
         yield test_client
 

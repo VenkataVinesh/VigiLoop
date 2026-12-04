@@ -57,7 +57,10 @@ Changed while combining, and why:
 
 ## Visible additions
 
-- Consent checkboxes for Apertus (visible) and for the domain lookup (under "More optional checks"), backend mode only.
+- Two visible consent checkboxes, for Apertus and for the web address check, backend mode only.
+- "Run a deeper check" on a result without warning signs when a check was left off; the text above the button
+  says what is sent, and pressing it allows both.
+- Web addresses broken by screenshot reading (for example "hups://") are repaired before the member sees the text.
 - "How we investigated": the steps that ran, with measured milliseconds.
 - "Your reports": what happened to what the member shared, and how many later checks matched the warning.
 - "Warn someone": shares the approved warning text with the device share sheet or clipboard.
