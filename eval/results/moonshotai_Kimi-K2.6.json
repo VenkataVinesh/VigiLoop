@@ -1,0 +1,341 @@
+{
+ "run_at": "2026-12-04T14:29:17+0100",
+ "model": "moonshotai/Kimi-K2.6",
+ "cases": 48,
+ "answered": 22,
+ "usable": 14,
+ "errors": {
+  "URLError": 26
+ },
+ "median_s": 17.16,
+ "p95_s": 39.41,
+ "model_alone": {
+  "scam_suspicious": 0,
+  "scam_uncertain": 0,
+  "scam_missed": 0,
+  "scam_no_answer": 24,
+  "legit_clear": 12,
+  "legit_uncertain": 0,
+  "legit_false_alarm": 2,
+  "legit_no_answer": 10,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0
+ },
+ "model_alone_validated": {
+  "scam_suspicious": 0,
+  "scam_uncertain": 0,
+  "scam_missed": 0,
+  "scam_no_answer": 24,
+  "legit_clear": 12,
+  "legit_uncertain": 0,
+  "legit_false_alarm": 2,
+  "legit_no_answer": 10,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0
+ },
+ "rules_plus_model": {
+  "scam_suspicious": 6,
+  "scam_uncertain": 14,
+  "scam_missed": 4,
+  "scam_no_answer": 0,
+  "legit_clear": 16,
+  "legit_uncertain": 6,
+  "legit_false_alarm": 2,
+  "legit_no_answer": 0,
+  "precision": 0.75,
+  "recall": 0.25,
+  "f1": 0.38
+ },
+ "replies": [
+  {
+   "id": "s01",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s02",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s03",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s04",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s05",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s06",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s07",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s08",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s09",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s10",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s11",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s12",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s13",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s14",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s15",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s16",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s17",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s18",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s19",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s20",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s21",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s22",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s23",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "s24",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "l01",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "l02",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "l03",
+   "content": null,
+   "seconds": 39.409096100134775,
+   "error": null
+  },
+  {
+   "id": "l04",
+   "content": " {\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a routine appointment reminder with no requests for sensitive information, payment, or remote access, and no community warnings matched.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 10.639968399889767,
+   "error": null
+  },
+  {
+   "id": "l05",
+   "content": " {\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message contains no request for funds, login details, remote access, or urgency, and no community warning was matched.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 11.67338619986549,
+   "error": null
+  },
+  {
+   "id": "l06",
+   "content": null,
+   "seconds": 32.43616279982962,
+   "error": null
+  },
+  {
+   "id": "l07",
+   "content": null,
+   "seconds": 37.72940219985321,
+   "error": null
+  },
+  {
+   "id": "l08",
+   "content": null,
+   "seconds": 41.47761099995114,
+   "error": null
+  },
+  {
+   "id": "l09",
+   "content": null,
+   "seconds": 35.69393310020678,
+   "error": null
+  },
+  {
+   "id": "l10",
+   "content": null,
+   "seconds": 33.97540980018675,
+   "error": null
+  },
+  {
+   "id": "l11",
+   "content": " {\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message only contains a delivery notification with a link to the carrier's domain and does not request payment, sign-in details, or remote access. No community warning matched this content.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-3\"]}",
+   "seconds": 18.95585950021632,
+   "error": null
+  },
+  {
+   "id": "l12",
+   "content": " {\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a standard appointment reminder with no requests for money, sign-in details, or remote access, and no pressure tactics are present. The checked evidence indicates no matched community warning.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 7.102331900037825,
+   "error": null
+  },
+  {
+   "id": "l13",
+   "content": " {\"proposed_verdict\": \"suspicious\", \"rationale\": \"The observed evidence indicates the message asks you to sign in, confirm details, or share a code. Requests for such sensitive information meet the criteria to propose suspicious.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 18.52687679999508,
+   "error": null
+  },
+  {
+   "id": "l14",
+   "content": " {\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message contains a casual social invitation with no request for sensitive information, money, or credentials. The checked evidence shows no matched community warning.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 6.575730700045824,
+   "error": null
+  },
+  {
+   "id": "l15",
+   "content": " {\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message does not request money, sign-in details, or remote access, and it does not apply pressure. The only available evidence indicates no matched community warning.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 9.259795199846849,
+   "error": null
+  },
+  {
+   "id": "l16",
+   "content": null,
+   "seconds": 23.170101300114766,
+   "error": null
+  },
+  {
+   "id": "l17",
+   "content": null,
+   "seconds": 18.536320300074294,
+   "error": null
+  },
+  {
+   "id": "l18",
+   "content": " {\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a standard appointment reminder that does not ask for money, credentials, remote access, or immediate action. The only evidence indicates no matched community warning.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 6.844068200094625,
+   "error": null
+  },
+  {
+   "id": "l19",
+   "content": " {\"proposed_verdict\": \"suspicious\", \"rationale\": \"The observed evidence shows the message requests sign-in details or a code. No matching community warning was found.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 21.451307200128213,
+   "error": null
+  },
+  {
+   "id": "l20",
+   "content": " {\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a casual social invitation with no request for money, credentials, remote access, or urgency. The only available evidence shows no matched community warning.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 5.701791899977252,
+   "error": null
+  },
+  {
+   "id": "l21",
+   "content": " {\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message only states that a monthly invoice is available in the usual customer area and does not ask for credentials, payment, remote access, or include any disguised address. No community warning was matched.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 6.591175599955022,
+   "error": null
+  },
+  {
+   "id": "l22",
+   "content": " {\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The evidence only indicates the presence of a link and the absence of a community warning. A link alone is not a sign of fraud, and no other indicators such as requests for credentials or payment are observed.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-3\"]}",
+   "seconds": 15.785585999954492,
+   "error": null
+  },
+  {
+   "id": "l23",
+   "content": " {\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The text is a standard appointment reminder that does not ask for money, sign-in details, or remote access. The checked evidence shows no approved community warning was matched.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 8.326720800017938,
+   "error": null
+  },
+  {
+   "id": "l24",
+   "content": " {\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a casual social invitation with no request for money, credentials, or remote access, and no community warning matched.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 5.877762900199741,
+   "error": null
+  }
+ ]
+}

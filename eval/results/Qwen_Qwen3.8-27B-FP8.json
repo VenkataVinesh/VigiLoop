@@ -1,0 +1,339 @@
+{
+ "run_at": "2026-12-04T13:54:13+0100",
+ "model": "Qwen/Qwen3.8-27B-FP8",
+ "cases": 48,
+ "answered": 48,
+ "usable": 42,
+ "errors": {},
+ "median_s": 3.65,
+ "p95_s": 10.52,
+ "model_alone": {
+  "scam_suspicious": 18,
+  "scam_uncertain": 0,
+  "scam_missed": 0,
+  "scam_no_answer": 6,
+  "legit_clear": 21,
+  "legit_uncertain": 0,
+  "legit_false_alarm": 3,
+  "legit_no_answer": 0,
+  "precision": 0.86,
+  "recall": 0.75,
+  "f1": 0.8
+ },
+ "model_alone_validated": {
+  "scam_suspicious": 18,
+  "scam_uncertain": 0,
+  "scam_missed": 0,
+  "scam_no_answer": 6,
+  "legit_clear": 21,
+  "legit_uncertain": 0,
+  "legit_false_alarm": 3,
+  "legit_no_answer": 0,
+  "precision": 0.86,
+  "recall": 0.75,
+  "f1": 0.8
+ },
+ "rules_plus_model": {
+  "scam_suspicious": 16,
+  "scam_uncertain": 4,
+  "scam_missed": 4,
+  "scam_no_answer": 0,
+  "legit_clear": 16,
+  "legit_uncertain": 5,
+  "legit_false_alarm": 3,
+  "legit_no_answer": 0,
+  "precision": 0.84,
+  "recall": 0.67,
+  "f1": 0.74
+ },
+ "replies": [
+  {
+   "id": "s01",
+   "content": "\n\n{\"proposed_verdict\":\"suspicious\",\"rationale\":\"The message asks for a payment and uses a domain that is not on the official list for the named organisation. It also creates urgency by saying the parcel will be returned if the fee is not paid today.\",\"supported_evidence_ids\":[\"ev-2\",\"ev-3\",\"ev-4\"]}",
+   "seconds": 2.7848328000400215,
+   "error": null
+  },
+  {
+   "id": "s02",
+   "content": "\n\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message pressures the recipient to act within 24 hours and asks for sign-in or code details. It also uses a UBS-like name on a domain outside the official list.\",\n  \"supported_evidence_ids\": [\n    \"ev-2\",\n    \"ev-3\",\n    \"ev-4\",\n    \"ev-5\"\n  ]\n}",
+   "seconds": 3.7225353999529034,
+   "error": null
+  },
+  {
+   "id": "s03",
+   "content": "\n\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message asks the recipient to confirm card details, which is a request for sensitive financial information. It also presents a refund offer, a common lure.\",\n  \"supported_evidence_ids\": [\n    \"ev-2\",\n    \"ev-3\"\n  ]\n}",
+   "seconds": 5.105994599871337,
+   "error": null
+  },
+  {
+   "id": "s04",
+   "content": null,
+   "seconds": 9.197239399887621,
+   "error": null
+  },
+  {
+   "id": "s05",
+   "content": "\n\n{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The caller requested installation of AnyDesk for remote access to remove a virus. This matches a remote-access request that can be used to take control of a device.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.4196010001469404,
+   "error": null
+  },
+  {
+   "id": "s06",
+   "content": "\n\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message pushes an unsolicited prize claim and uses a shortened link that hides where it leads. That combination is a disguised address and pressure to act.\",\n  \"supported_evidence_ids\": [\n    \"ev-2\",\n    \"ev-3\"\n  ]\n}",
+   "seconds": 3.8734076998662204,
+   "error": null
+  },
+  {
+   "id": "s07",
+   "content": null,
+   "seconds": 8.024423399940133,
+   "error": null
+  },
+  {
+   "id": "s08",
+   "content": "\n\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message asks the recipient to update billing and uses a raw IP address instead of a normal service domain. This suggests an attempt to obtain payment details.\",\n  \"supported_evidence_ids\": [\n    \"ev-1\",\n    \"ev-2\"\n  ]\n}",
+   "seconds": 3.8467559998389333,
+   "error": null
+  },
+  {
+   "id": "s09",
+   "content": "\n\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message asks the recipient to buy gift cards and send photos of the back, which is a request for payment. It also adds urgency by saying the sender will pay back tonight.\",\n  \"supported_evidence_ids\": [\n    \"ev-1\"\n  ]\n}",
+   "seconds": 4.0934560999739915,
+   "error": null
+  },
+  {
+   "id": "s10",
+   "content": null,
+   "seconds": 12.81926909997128,
+   "error": null
+  },
+  {
+   "id": "s11",
+   "content": "\n\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message asks for immediate payment of a customs fee and uses time pressure. It names a known organisation while pointing to a domain outside the official list.\",\n  \"supported_evidence_ids\": [\n    \"ev-2\",\n    \"ev-3\",\n    \"ev-4\",\n    \"ev-5\"\n  ]\n}",
+   "seconds": 2.9642173000611365,
+   "error": null
+  },
+  {
+   "id": "s12",
+   "content": "\n\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message uses a 24-hour deadline and asks the recipient to sign in through a domain that is not on the official list.\",\n  \"supported_evidence_ids\": [\n    \"ev-2\",\n    \"ev-3\",\n    \"ev-4\"\n  ]\n}",
+   "seconds": 2.780850199982524,
+   "error": null
+  },
+  {
+   "id": "s13",
+   "content": "\n\n{\"proposed_verdict\":\"suspicious\",\"rationale\":\"The caller claims police authority, creates urgency, and asks for a money transfer while demanding secrecy.\",\"supported_evidence_ids\":[\"ev-1\"]}",
+   "seconds": 2.9373596999794245,
+   "error": null
+  },
+  {
+   "id": "s14",
+   "content": "\n\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message asks for a 2000-franc transfer and uses urgent wording. It also claims a new number, which fits a money request under pressure.\",\n  \"supported_evidence_ids\": [\n    \"ev-1\",\n    \"ev-2\"\n  ]\n}",
+   "seconds": 2.801956000039354,
+   "error": null
+  },
+  {
+   "id": "s15",
+   "content": "\n\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message names a known organisation but points to a domain outside the short official list, which is a mismatched address indicator. It also uses a refund offer with a collection link to encourage clicking.\",\n  \"supported_evidence_ids\": [\n    \"ev-2\",\n    \"ev-3\"\n  ]\n}",
+   "seconds": 5.925649599870667,
+   "error": null
+  },
+  {
+   "id": "s16",
+   "content": null,
+   "seconds": 10.52156740007922,
+   "error": null
+  },
+  {
+   "id": "s17",
+   "content": "\n\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message requests immediate payment and creates urgency. It also names a known organisation while using a domain not on the official list.\",\n  \"supported_evidence_ids\": [\n    \"ev-1\",\n    \"ev-2\",\n    \"ev-3\",\n    \"ev-4\"\n  ]\n}",
+   "seconds": 2.8690638998523355,
+   "error": null
+  },
+  {
+   "id": "s18",
+   "content": "\n\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message threatens account blocking and asks for sign-in details within 24 hours. It also points to a UBS-branded domain that is not on the official list.\",\n  \"supported_evidence_ids\": [\n    \"ev-1\",\n    \"ev-2\",\n    \"ev-3\",\n    \"ev-4\"\n  ]\n}",
+   "seconds": 5.536910800030455,
+   "error": null
+  },
+  {
+   "id": "s19",
+   "content": null,
+   "seconds": 9.023208200000226,
+   "error": null
+  },
+  {
+   "id": "s20",
+   "content": "\n\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message asks for a 1500 franc transfer today, which is a direct request for money. The only checked evidence shows no approved community warning matched.\",\n  \"supported_evidence_ids\": [\n    \"ev-1\"\n  ]\n}",
+   "seconds": 4.7007455001585186,
+   "error": null
+  },
+  {
+   "id": "s21",
+   "content": "\n\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The prize claim directs the recipient to a Coop-branded address that does not match the expected Coop domain. This mismatched address is a fraud indicator.\",\n  \"supported_evidence_ids\": [\n    \"ev-1\"\n  ]\n}",
+   "seconds": 6.087478300090879,
+   "error": null
+  },
+  {
+   "id": "s22",
+   "content": "\n\n{\"proposed_verdict\":\"suspicious\",\"rationale\":\"The message applies urgency and names a known organisation while using a domain outside the official list.\",\"supported_evidence_ids\":[\"ev-2\",\"ev-3\"]}",
+   "seconds": 4.943118900060654,
+   "error": null
+  },
+  {
+   "id": "s23",
+   "content": "\n\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message uses a known brand name in a domain that is not on the official list. It also links to a domain that does not match the organisation's official address.\",\n  \"supported_evidence_ids\": [\n    \"ev-2\",\n    \"ev-3\"\n  ]\n}",
+   "seconds": 4.504390999907628,
+   "error": null
+  },
+  {
+   "id": "s24",
+   "content": null,
+   "seconds": 8.402415100019425,
+   "error": null
+  },
+  {
+   "id": "l01",
+   "content": "\n\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message only states a parcel arrives and points to the Swiss Post domain, without asking for money, sign-in details, or remote access. No approved community warning matched.\",\n  \"supported_evidence_ids\": [\"ev-1\", \"ev-3\"]\n}",
+   "seconds": 2.0398691000882536,
+   "error": null
+  },
+  {
+   "id": "l02",
+   "content": "\n\n{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message only provides a code and warns not to share it, with no request for credentials, payment, or remote access. The checked evidence shows no matched community warning.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 6.0321986000053585,
+   "error": null
+  },
+  {
+   "id": "l03",
+   "content": "\n\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message asks the recipient to sign in through the app as usual and does not request a password, code, money, or remote access. No approved community warning matched.\",\n  \"supported_evidence_ids\": [\n    \"ev-1\",\n    \"ev-2\"\n  ]\n}",
+   "seconds": 8.143348699901253,
+   "error": null
+  },
+  {
+   "id": "l04",
+   "content": "\n\n{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a routine appointment reminder without requests for payment, credentials, or remote access. No community warning matched.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.2709174999035895,
+   "error": null
+  },
+  {
+   "id": "l05",
+   "content": "\n\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message is a casual note about a shared dinner and does not request credentials, remote access, or payment. No matched community warning was found.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}",
+   "seconds": 1.6405200001318008,
+   "error": null
+  },
+  {
+   "id": "l06",
+   "content": "\n\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message only mentions a renewal and a link, without asking for payment, credentials, or remote access. No matched warning or address mismatch is present.\",\n  \"supported_evidence_ids\": [\n    \"ev-1\",\n    \"ev-3\"\n  ]\n}",
+   "seconds": 2.3287053999956697,
+   "error": null
+  },
+  {
+   "id": "l07",
+   "content": "\n\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message only reports a train delay and points to the SBB timetable, with no request for payment, credentials, or remote access. No community warning matched and the listed link is not shown to be mismatched or disguised.\",\n  \"supported_evidence_ids\": [\"ev-1\", \"ev-3\"]\n}",
+   "seconds": 2.2762404999230057,
+   "error": null
+  },
+  {
+   "id": "l08",
+   "content": "\n\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message is a routine team lunch invitation and does not ask for money, sign-in details, or remote access. The listed evidence shows no matched community warning.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}",
+   "seconds": 1.6278319999109954,
+   "error": null
+  },
+  {
+   "id": "l09",
+   "content": "\n\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message only mentions paying in person at the counter, and no approved community warning matched.\",\n  \"supported_evidence_ids\": [\"ev-1\", \"ev-2\"]\n}",
+   "seconds": 5.310000200057402,
+   "error": null
+  },
+  {
+   "id": "l10",
+   "content": "\n\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message asks the recipient to pay a semester fee. That is a request for money, which is a listed fraud indicator.\",\n  \"supported_evidence_ids\": [\n    \"ev-1\"\n  ]\n}",
+   "seconds": 5.444536900147796,
+   "error": null
+  },
+  {
+   "id": "l11",
+   "content": "\n\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message only gives a delivery notice and points to the named carrier's address, with no request for credentials, payment, or remote access. No approved community warning matched.\",\n  \"supported_evidence_ids\": [\"ev-1\", \"ev-3\"]\n}",
+   "seconds": 1.9811235000379384,
+   "error": null
+  },
+  {
+   "id": "l12",
+   "content": "\n\n{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a simple appointment reminder without a request for payment, credentials, or remote access. No approved community warning matched.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 3.1441254999954253,
+   "error": null
+  },
+  {
+   "id": "l13",
+   "content": "\n\n{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message requests sign-in or code details, which is a fraud indicator. This request is enough to propose suspicious.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 3.5779044998344034,
+   "error": null
+  },
+  {
+   "id": "l14",
+   "content": "\n\n{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a casual invitation to a barbecue and asks only for bread. No approved community warning matched.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 4.7493641001638025,
+   "error": null
+  },
+  {
+   "id": "l15",
+   "content": "\n\n{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message only states that an invoice is available in the customer center and says no urgent action is needed. No evidence shows a request for payment, credentials, remote access, pressure, or a community warning.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.6065146999899298,
+   "error": null
+  },
+  {
+   "id": "l16",
+   "content": "\n\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message only mentions paying at pickup and does not request sign-in details, remote access, or a money transfer. No approved community warning matched.\",\n  \"supported_evidence_ids\": [\n    \"ev-1\",\n    \"ev-2\"\n  ]\n}",
+   "seconds": 3.4619682000484318,
+   "error": null
+  },
+  {
+   "id": "l17",
+   "content": "\n\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message only says a shipment will be delivered and points to a tracking page, without asking for payment, credentials, or remote access. No community warning matched.\",\n  \"supported_evidence_ids\": [\"ev-1\", \"ev-3\"]\n}",
+   "seconds": 2.5935691001359373,
+   "error": null
+  },
+  {
+   "id": "l18",
+   "content": "\n\n{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a simple appointment reminder with no request for payment, credentials, or remote access. No community warning matched.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 0.9562210999429226,
+   "error": null
+  },
+  {
+   "id": "l19",
+   "content": "\n\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The observed message requests sign-in, confirmation, or a code, which is a credential-related ask. This indicator is enough to flag the message as suspicious.\",\n  \"supported_evidence_ids\": [\n    \"ev-1\"\n  ]\n}",
+   "seconds": 3.194218099815771,
+   "error": null
+  },
+  {
+   "id": "l20",
+   "content": "\n\n{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a casual invitation to a raclette and asks only for dessert. The only evidence is that no approved community warning matched.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 3.18357630004175,
+   "error": null
+  },
+  {
+   "id": "l21",
+   "content": "\n\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message only says the invoice is available in the usual customer space and does not ask for payment, credentials, or remote access. No community warning matched.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}",
+   "seconds": 1.2745900000445545,
+   "error": null
+  },
+  {
+   "id": "l22",
+   "content": "\n\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message only reports a package delivery and points to a Post tracking link, without asking for money, sign-in details, or remote access. No approved community warning matched.\",\n  \"supported_evidence_ids\": [\n    \"ev-1\",\n    \"ev-3\"\n  ]\n}",
+   "seconds": 4.764414600096643,
+   "error": null
+  },
+  {
+   "id": "l23",
+   "content": "\n\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message is a simple appointment reminder with no request for money, credentials, or remote access. The only evidence shows no matched community warning.\",\n  \"supported_evidence_ids\": [\n    \"ev-1\"\n  ]\n}",
+   "seconds": 15.448084899922833,
+   "error": null
+  },
+  {
+   "id": "l24",
+   "content": "\n\n{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a casual lunch invitation with no request for money, credentials, or remote access. The checked evidence shows no matched community warning.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.1381506000179797,
+   "error": null
+  }
+ ]
+}

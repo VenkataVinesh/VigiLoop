@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "../styles/tcs-tokens.css";
+
+/*
+  TCS design system tokens (src/styles/tcs-tokens.css) exposed to Tailwind.
+  Usage: bg-tcs-yellow, text-dark-blue, font-slab, rounded-tcs-md, shadow-tcs-md ...
+*/
+@theme inline {
+  --color-tcs-yellow: var(--tcs-yellow);
+  --color-tcs-yellow-hover: var(--tcs-yellow-hover);
+  --color-light-blue: var(--light-blue);
+  --color-light-green: var(--light-green);
+  --color-orange: var(--orange);
+  --color-orange-text: #8a5700;
+  --color-beige-1: var(--beige-1);
+  --color-beige-2: var(--beige-2);
+  --color-beige-3: var(--beige-3);
+  --color-bluegrey-1: var(--bluegrey-1);
+  --color-bluegrey-2: var(--bluegrey-2);
+  --color-bluegrey-3: var(--bluegrey-3);
+  --color-dark-blue: var(--dark-blue);
+  --color-dark-blue-hover: var(--dark-blue-hover);
+  --color-dark-blue-100: var(--dark-blue-100);
+  --color-dark-green: var(--dark-green);
+  --color-red: var(--red);
+  --color-grey-900: var(--grey-900);
+  --color-grey-800: var(--grey-800);
+  --color-grey-700: var(--grey-700);
+  --color-grey-600: var(--grey-600);
+  --color-grey-500: var(--grey-500);
+  --color-grey-400: var(--grey-400);
+  --color-grey-300: var(--grey-300);
+  --color-grey-200: var(--grey-200);
+  --color-grey-100: var(--grey-100);
+  --color-success-bg: var(--success-bg);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger-bg: var(--danger-bg);
+  --color-info-bg: var(--info-bg);
+
+  --font-sans: var(--font-sans-stack);
+  --font-slab: var(--font-slab-stack);
+
+  --radius-tcs-sm: var(--radius-sm);
+  --radius-tcs-md: var(--radius-md);
+  --radius-tcs-lg: var(--radius-lg);
+  --radius-tcs-xl: var(--radius-xl);
+
+  --shadow-tcs-sm: var(--shadow-sm);
+  --shadow-tcs-md: var(--shadow-md);
+  --shadow-tcs-lg: var(--shadow-lg);
+}
+
+html {
+  /* Larger base size for older / non-technical members. */
+  font-size: 18px;
+}
+
+body {
+  background: var(--white);
+  color: var(--text-primary);
+  font-family: var(--font-sans-stack);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-slab-stack);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-tight);
+}
+
+strong,
+b {
+  font-weight: var(--fw-bold);
+}
+
+/* Visible focus for keyboard users (TCS: soft blue halo). */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

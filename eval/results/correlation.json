@@ -1,0 +1,9 @@
+{
+ "reports": 20,
+ "true_campaigns": 4,
+ "candidates_formed": 4,
+ "true_pairs_linked": 15,
+ "true_pairs_missed": 0,
+ "false_merges": 0,
+ "correctly_separate": 175
+}

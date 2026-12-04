@@ -1,0 +1,339 @@
+{
+ "run_at": "2026-12-04T13:47:05+0100",
+ "model": "mistralai/Ministral-3-14B-Instruct-2512",
+ "cases": 48,
+ "answered": 48,
+ "usable": 48,
+ "errors": {},
+ "median_s": 1.24,
+ "p95_s": 4.0,
+ "model_alone": {
+  "scam_suspicious": 24,
+  "scam_uncertain": 0,
+  "scam_missed": 0,
+  "scam_no_answer": 0,
+  "legit_clear": 17,
+  "legit_uncertain": 3,
+  "legit_false_alarm": 4,
+  "legit_no_answer": 0,
+  "precision": 0.86,
+  "recall": 1.0,
+  "f1": 0.92
+ },
+ "model_alone_validated": {
+  "scam_suspicious": 24,
+  "scam_uncertain": 0,
+  "scam_missed": 0,
+  "scam_no_answer": 0,
+  "legit_clear": 17,
+  "legit_uncertain": 3,
+  "legit_false_alarm": 4,
+  "legit_no_answer": 0,
+  "precision": 0.86,
+  "recall": 1.0,
+  "f1": 0.92
+ },
+ "rules_plus_model": {
+  "scam_suspicious": 17,
+  "scam_uncertain": 7,
+  "scam_missed": 0,
+  "scam_no_answer": 0,
+  "legit_clear": 13,
+  "legit_uncertain": 7,
+  "legit_false_alarm": 4,
+  "legit_no_answer": 0,
+  "precision": 0.81,
+  "recall": 0.71,
+  "f1": 0.76
+ },
+ "replies": [
+  {
+   "id": "s01",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message demands immediate payment via an unconfirmed link and uses a domain not on the official list for the named organization.\",\n  \"supported_evidence_ids\": [\"ev-2\", \"ev-3\", \"ev-4\"]\n}\n```",
+   "seconds": 1.2486715000122786,
+   "error": null
+  },
+  {
+   "id": "s02",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message uses a brand name in a domain not on the official list and applies time pressure to prompt action, both of which are common tactics in fraudulent schemes.\",\n  \"supported_evidence_ids\": [\"ev-3\", \"ev-4\", \"ev-5\"]\n}\n```",
+   "seconds": 1.3081142001319677,
+   "error": null
+  },
+  {
+   "id": "s03",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message claims a refund and requests sensitive card details via an untrusted link, which is a common tactic in phishing attempts.\",\n  \"supported_evidence_ids\": [\"ev-1\", \"ev-2\", \"ev-3\"]\n}\n```",
+   "seconds": 1.2873509998898953,
+   "error": null
+  },
+  {
+   "id": "s04",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message requests an urgent transfer of money without prior discussion or verification, which is a common tactic in fraud attempts.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 1.224721800070256,
+   "error": null
+  },
+  {
+   "id": "s05",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The request for remote access via AnyDesk is a common tactic used by scammers to gain unauthorized control of a device.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 1.0105109999421984,
+   "error": null
+  },
+  {
+   "id": "s06",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message claims an unsolicited prize with a shortened link, which obscures the destination and may prompt actions like entering personal data or downloading malware.\",\n  \"supported_evidence_ids\": [\"ev-1\", \"ev-2\", \"ev-3\"]\n}\n```",
+   "seconds": 1.8746430000755936,
+   "error": null
+  },
+  {
+   "id": "s07",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message requests payment to new, unconfirmed bank details without prior notification or verification, which is a common tactic in fraud attempts.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 1.3244535000994802,
+   "error": null
+  },
+  {
+   "id": "s08",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message directs the user to a raw IP address, which is uncommon for official member services and may indicate an attempt to misdirect or deceive.\",\n  \"supported_evidence_ids\": [\"ev-1\", \"ev-2\"]\n}\n```",
+   "seconds": 1.1576086999848485,
+   "error": null
+  },
+  {
+   "id": "s09",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message requests financial assistance and sensitive information (gift card photos) without prior verification, which is a common tactic in scams.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 1.393867400009185,
+   "error": null
+  },
+  {
+   "id": "s10",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message requests an upfront payment (50 USDT) to activate a task account, which is a common tactic in fraudulent schemes.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 1.6004175001289696,
+   "error": null
+  },
+  {
+   "id": "s11",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message requests immediate payment and uses a domain not on the official list for the named organization, which is a common tactic in fraudulent schemes.\",\n  \"supported_evidence_ids\": [\"ev-2\", \"ev-5\"]\n}\n```",
+   "seconds": 1.4590401998721063,
+   "error": null
+  },
+  {
+   "id": "s12",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message claims a PostFinance account was locked and demands urgent action via a link, while the domain does not match the organization’s known official list.\",\n  \"supported_evidence_ids\": [\"ev-2\", \"ev-3\", \"ev-4\"]\n}\n```",
+   "seconds": 1.4253138001076877,
+   "error": null
+  },
+  {
+   "id": "s13",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The caller claims urgency and demands an immediate transfer of funds, which is a common tactic in fraudulent schemes.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 2.1340822000056505,
+   "error": null
+  },
+  {
+   "id": "s14",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message explicitly requests a financial transfer, which is a common tactic in fraudulent schemes.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 0.9648699001409113,
+   "error": null
+  },
+  {
+   "id": "s15",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message claims a refund from a known organization but directs to a domain not on its official list, which may indicate a phishing attempt.\",\n  \"supported_evidence_ids\": [\"ev-2\", \"ev-3\"]\n}\n```",
+   "seconds": 1.1839029998518527,
+   "error": null
+  },
+  {
+   "id": "s16",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message claims an accidental six-digit code was sent and requests its forwarding, which could be a phishing attempt to intercept or confirm access to an account.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 4.436485199956223,
+   "error": null
+  },
+  {
+   "id": "s17",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message demands immediate payment via an unconfirmed link, and the domain does not match the official shortlist for the named organization.\",\n  \"supported_evidence_ids\": [\"ev-2\", \"ev-4\"]\n}\n```",
+   "seconds": 1.0940215999726206,
+   "error": null
+  },
+  {
+   "id": "s18",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message uses a threat of account lockout and directs the recipient to confirm credentials via a link to a domain not on the official list for UBS.\",\n  \"supported_evidence_ids\": [\"ev-2\", \"ev-3\", \"ev-4\"]\n}\n```",
+   "seconds": 1.230031199986115,
+   "error": null
+  },
+  {
+   "id": "s19",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The caller requested a one-time code (SMS) to allegedly cancel a fraudulent payment, a common tactic to gain unauthorized access to accounts.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 1.058689899975434,
+   "error": null
+  },
+  {
+   "id": "s20",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message requests an urgent financial transfer without plausible context or verification, which is a common tactic in fraud attempts.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 0.9919186001643538,
+   "error": null
+  },
+  {
+   "id": "s21",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message claims an unsolicited financial reward with a link to an unconfirmed domain, which is a common tactic in fraudulent schemes.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 1.120060799876228,
+   "error": null
+  },
+  {
+   "id": "s22",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message claims affiliation with a known organization but directs to an unrecognized domain, and the request for immediate payment aligns with common fraud tactics.\",\n  \"supported_evidence_ids\": [\"ev-1\", \"ev-2\", \"ev-3\"]\n}\n```",
+   "seconds": 1.1807709001004696,
+   "error": null
+  },
+  {
+   "id": "s23",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message claims to be from a known financial service but directs the recipient to a domain not recognized as official, which could indicate a phishing attempt.\",\n  \"supported_evidence_ids\": [\"ev-2\", \"ev-3\"]\n}\n```",
+   "seconds": 5.069800700061023,
+   "error": null
+  },
+  {
+   "id": "s24",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message requests immediate financial transfer via TWINT, which is unusual for a family communication and lacks context or verification.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 1.0441465000621974,
+   "error": null
+  },
+  {
+   "id": "l01",
+   "content": "```json\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message is a standard delivery notification from a known Swiss postal service, with no requests for sensitive information, pressure tactics, or mismatched branding.\",\n  \"supported_evidence_ids\": [\"ev-1\", \"ev-3\"]\n}\n```",
+   "seconds": 1.2472971000242978,
+   "error": null
+  },
+  {
+   "id": "l02",
+   "content": "```json\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message aligns with standard security practices by warning against sharing the code, and no fraud indicators (e.g., requests for sensitive data, mismatched branding, or urgency) are present.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 1.2263267999514937,
+   "error": null
+  },
+  {
+   "id": "l03",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message instructs the recipient to sign in through the app, which could imply a request for credentials or actions tied to account access.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 1.6351693000178784,
+   "error": null
+  },
+  {
+   "id": "l04",
+   "content": "```json\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message is a routine appointment reminder with no requests for sensitive information, money, or unusual actions.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 1.0032091999892145,
+   "error": null
+  },
+  {
+   "id": "l05",
+   "content": "```json\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message appears to be a casual, unrelated financial transaction between known parties with no urgent requests or suspicious content.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 1.0121810000855476,
+   "error": null
+  },
+  {
+   "id": "l06",
+   "content": "```json\n{\n  \"proposed_verdict\": \"uncertain\",\n  \"rationale\": \"The message references a known Swiss organization but lacks explicit requests for sensitive information or unusual urgency, making it impossible to confirm fraud without further context.\",\n  \"supported_evidence_ids\": [\"ev-1\", \"ev-3\"]\n}\n```",
+   "seconds": 1.3107655998319387,
+   "error": null
+  },
+  {
+   "id": "l07",
+   "content": "```json\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message references a known brand (SBB) and provides a generic, non-actionable update without requests for personal data, money, or remote access.\",\n  \"supported_evidence_ids\": [\"ev-1\", \"ev-3\"]\n}\n```",
+   "seconds": 1.1534935999661684,
+   "error": null
+  },
+  {
+   "id": "l08",
+   "content": "```json\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message is brief, lacks requests for sensitive information or unusual actions, and aligns with typical internal communication.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 0.9714053999632597,
+   "error": null
+  },
+  {
+   "id": "l09",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message implies an unexpected payment demand, which is a common tactic in fraudulent schemes to pressure recipients into transferring money.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 1.0706129998434335,
+   "error": null
+  },
+  {
+   "id": "l10",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message explicitly references a payment deadline, which could be a tactic to prompt urgent action or disclose sensitive financial information.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 2.2484395999927074,
+   "error": null
+  },
+  {
+   "id": "l11",
+   "content": "```json\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message aligns with a plausible notification from a known postal service and lacks requests for sensitive information or unusual actions.\",\n  \"supported_evidence_ids\": [\"ev-1\", \"ev-3\"]\n}\n```",
+   "seconds": 2.172240300104022,
+   "error": null
+  },
+  {
+   "id": "l12",
+   "content": "```json\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message is a routine appointment reminder with no requests for sensitive information, money, or unusual actions.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 3.997310899896547,
+   "error": null
+  },
+  {
+   "id": "l13",
+   "content": "```json\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message explicitly warns against sharing passwords or codes, which aligns with standard security practices.\",\n  \"supported_evidence_ids\": [\"ev-2\"]\n}\n```",
+   "seconds": 1.189457100117579,
+   "error": null
+  },
+  {
+   "id": "l14",
+   "content": "```json\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message appears to be a casual invitation with no requests for sensitive information, money, or unusual actions.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 1.9946103000547737,
+   "error": null
+  },
+  {
+   "id": "l15",
+   "content": "```json\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message is a routine notification about a bill being available in a customer portal, with no requests for sensitive information, pressure tactics, or mismatched details.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 2.5369625000748783,
+   "error": null
+  },
+  {
+   "id": "l16",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message implies an unexpected payment demand upon pickup, which could be a tactic to pressure or extract money from the recipient.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 1.0682652001269162,
+   "error": null
+  },
+  {
+   "id": "l17",
+   "content": "```json\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message appears to be a standard delivery notification from a known Swiss postal service, with no requests for sensitive information, pressure tactics, or mismatched branding.\",\n  \"supported_evidence_ids\": [\"ev-1\", \"ev-3\"]\n}\n```",
+   "seconds": 1.8865285001229495,
+   "error": null
+  },
+  {
+   "id": "l18",
+   "content": "```json\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message is a generic reminder about a medical appointment, which is a common and expected communication type.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 3.9369471999816597,
+   "error": null
+  },
+  {
+   "id": "l19",
+   "content": "```json\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message explicitly warns against sharing passwords, and no request for sensitive data or urgent action is present.\",\n  \"supported_evidence_ids\": [\"ev-2\"]\n}\n```",
+   "seconds": 1.8010326998773962,
+   "error": null
+  },
+  {
+   "id": "l20",
+   "content": "```json\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message is casual and lacks any requests for sensitive information, financial transactions, or suspicious actions.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 1.6355078998021781,
+   "error": null
+  },
+  {
+   "id": "l21",
+   "content": "```json\n{\n  \"proposed_verdict\": \"uncertain\",\n  \"rationale\": \"The message references a routine billing process, but lacks explicit urgency, personalization, or suspicious requests. No direct fraud indicators are present.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 1.0400613001547754,
+   "error": null
+  },
+  {
+   "id": "l22",
+   "content": "```json\n{\n  \"proposed_verdict\": \"uncertain\",\n  \"rationale\": \"The link matches a known Swiss postal service domain, but no further verification (e.g., sender validation or unexpected requests) was performed.\",\n  \"supported_evidence_ids\": [\"ev-1\", \"ev-3\"]\n}\n```",
+   "seconds": 1.1164061001036316,
+   "error": null
+  },
+  {
+   "id": "l23",
+   "content": "```json\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message is a simple reminder with no requests for personal data, money, or suspicious actions.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 0.9805269001517445,
+   "error": null
+  },
+  {
+   "id": "l24",
+   "content": "```json\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message is a casual invitation with no requests for sensitive information, money, or urgent action.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 0.9455442000180483,
+   "error": null
+  }
+ ]
+}

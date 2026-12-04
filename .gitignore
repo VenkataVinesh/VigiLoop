@@ -20,3 +20,7 @@ raw_submissions/
 recordings/
 *.pem
 *.key
+
+# Local working notes and raw mail
+HANDOFF.md
+*.eml

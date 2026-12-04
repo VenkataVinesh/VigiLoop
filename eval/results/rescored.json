@@ -1,0 +1,221 @@
+{
+ "samples": 48,
+ "rules": {
+  "scam_suspicious": 6,
+  "scam_uncertain": 14,
+  "scam_missed": 4,
+  "scam_no_answer": 0,
+  "legit_clear": 16,
+  "legit_uncertain": 8,
+  "legit_false_alarm": 0,
+  "legit_no_answer": 0,
+  "precision": 1.0,
+  "recall": 0.25,
+  "f1": 0.4
+ },
+ "models": {
+  "google/gemma-4-31B-it": {
+   "usable": 48,
+   "model_alone": {
+    "scam_suspicious": 24,
+    "scam_uncertain": 0,
+    "scam_missed": 0,
+    "scam_no_answer": 0,
+    "legit_clear": 24,
+    "legit_uncertain": 0,
+    "legit_false_alarm": 0,
+    "legit_no_answer": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "rules_plus_model": {
+    "scam_suspicious": 14,
+    "scam_uncertain": 10,
+    "scam_missed": 0,
+    "scam_no_answer": 0,
+    "legit_clear": 16,
+    "legit_uncertain": 8,
+    "legit_false_alarm": 0,
+    "legit_no_answer": 0,
+    "precision": 1.0,
+    "recall": 0.58,
+    "f1": 0.74
+   }
+  },
+  "mistralai/Ministral-3-14B-Instruct-2512": {
+   "usable": 48,
+   "model_alone": {
+    "scam_suspicious": 24,
+    "scam_uncertain": 0,
+    "scam_missed": 0,
+    "scam_no_answer": 0,
+    "legit_clear": 17,
+    "legit_uncertain": 3,
+    "legit_false_alarm": 4,
+    "legit_no_answer": 0,
+    "precision": 0.86,
+    "recall": 1.0,
+    "f1": 0.92
+   },
+   "rules_plus_model": {
+    "scam_suspicious": 14,
+    "scam_uncertain": 10,
+    "scam_missed": 0,
+    "scam_no_answer": 0,
+    "legit_clear": 13,
+    "legit_uncertain": 11,
+    "legit_false_alarm": 0,
+    "legit_no_answer": 0,
+    "precision": 1.0,
+    "recall": 0.58,
+    "f1": 0.74
+   }
+  },
+  "mistralai/Mistral-Small-4-119B-2603": {
+   "usable": 48,
+   "model_alone": {
+    "scam_suspicious": 19,
+    "scam_uncertain": 2,
+    "scam_missed": 3,
+    "scam_no_answer": 0,
+    "legit_clear": 21,
+    "legit_uncertain": 1,
+    "legit_false_alarm": 2,
+    "legit_no_answer": 0,
+    "precision": 0.9,
+    "recall": 0.79,
+    "f1": 0.84
+   },
+   "rules_plus_model": {
+    "scam_suspicious": 14,
+    "scam_uncertain": 8,
+    "scam_missed": 2,
+    "scam_no_answer": 0,
+    "legit_clear": 15,
+    "legit_uncertain": 9,
+    "legit_false_alarm": 0,
+    "legit_no_answer": 0,
+    "precision": 1.0,
+    "recall": 0.58,
+    "f1": 0.74
+   }
+  },
+  "moonshotai/Kimi-K2.6": {
+   "usable": 14,
+   "model_alone": {
+    "scam_suspicious": 0,
+    "scam_uncertain": 0,
+    "scam_missed": 0,
+    "scam_no_answer": 24,
+    "legit_clear": 12,
+    "legit_uncertain": 0,
+    "legit_false_alarm": 2,
+    "legit_no_answer": 10,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "rules_plus_model": {
+    "scam_suspicious": 6,
+    "scam_uncertain": 14,
+    "scam_missed": 4,
+    "scam_no_answer": 0,
+    "legit_clear": 16,
+    "legit_uncertain": 8,
+    "legit_false_alarm": 0,
+    "legit_no_answer": 0,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4
+   }
+  },
+  "Qwen/Qwen3.5-397B-A17B-FP8": {
+   "usable": 3,
+   "model_alone": {
+    "scam_suspicious": 2,
+    "scam_uncertain": 0,
+    "scam_missed": 0,
+    "scam_no_answer": 22,
+    "legit_clear": 1,
+    "legit_uncertain": 0,
+    "legit_false_alarm": 0,
+    "legit_no_answer": 23,
+    "precision": 1.0,
+    "recall": 0.08,
+    "f1": 0.15
+   },
+   "rules_plus_model": {
+    "scam_suspicious": 7,
+    "scam_uncertain": 13,
+    "scam_missed": 4,
+    "scam_no_answer": 0,
+    "legit_clear": 16,
+    "legit_uncertain": 8,
+    "legit_false_alarm": 0,
+    "legit_no_answer": 0,
+    "precision": 1.0,
+    "recall": 0.29,
+    "f1": 0.45
+   }
+  },
+  "Qwen/Qwen3.8-27B-FP8": {
+   "usable": 42,
+   "model_alone": {
+    "scam_suspicious": 18,
+    "scam_uncertain": 0,
+    "scam_missed": 0,
+    "scam_no_answer": 6,
+    "legit_clear": 21,
+    "legit_uncertain": 0,
+    "legit_false_alarm": 3,
+    "legit_no_answer": 0,
+    "precision": 0.86,
+    "recall": 0.75,
+    "f1": 0.8
+   },
+   "rules_plus_model": {
+    "scam_suspicious": 14,
+    "scam_uncertain": 6,
+    "scam_missed": 4,
+    "scam_no_answer": 0,
+    "legit_clear": 16,
+    "legit_uncertain": 8,
+    "legit_false_alarm": 0,
+    "legit_no_answer": 0,
+    "precision": 1.0,
+    "recall": 0.58,
+    "f1": 0.74
+   }
+  },
+  "swiss-ai/Apertus-v1.5-70B": {
+   "usable": 48,
+   "model_alone": {
+    "scam_suspicious": 23,
+    "scam_uncertain": 1,
+    "scam_missed": 0,
+    "scam_no_answer": 0,
+    "legit_clear": 11,
+    "legit_uncertain": 7,
+    "legit_false_alarm": 6,
+    "legit_no_answer": 0,
+    "precision": 0.79,
+    "recall": 0.96,
+    "f1": 0.87
+   },
+   "rules_plus_model": {
+    "scam_suspicious": 14,
+    "scam_uncertain": 10,
+    "scam_missed": 0,
+    "scam_no_answer": 0,
+    "legit_clear": 9,
+    "legit_uncertain": 15,
+    "legit_false_alarm": 0,
+    "legit_no_answer": 0,
+    "precision": 1.0,
+    "recall": 0.58,
+    "f1": 0.74
+   }
+  }
+ }
+}

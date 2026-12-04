@@ -1,0 +1,11 @@
+{
+  "mode": "rules",
+  "messages": 30,
+  "no_indicators_detected": 17,
+  "uncertain": 13,
+  "suspicious_false_alarms": 0,
+  "false_warning_matches": 0,
+  "model_status": {
+    "not_run": 30
+  }
+}

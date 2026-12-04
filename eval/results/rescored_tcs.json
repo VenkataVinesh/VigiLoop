@@ -1,0 +1,71 @@
+{
+ "samples": 50,
+ "rules": {
+  "suspicious": 8,
+  "uncertain": 39,
+  "missed": 3,
+  "no_answer": 0
+ },
+ "models": {
+  "google_gemma-4-31B-it": {
+   "usable": 50,
+   "model_alone": {
+    "suspicious": 45,
+    "uncertain": 1,
+    "missed": 4,
+    "no_answer": 0
+   },
+   "rules_plus_model": {
+    "suspicious": 34,
+    "uncertain": 14,
+    "missed": 2,
+    "no_answer": 0
+   }
+  },
+  "mistralai_Ministral-3-14B-Instruct-2512": {
+   "usable": 50,
+   "model_alone": {
+    "suspicious": 43,
+    "uncertain": 6,
+    "missed": 1,
+    "no_answer": 0
+   },
+   "rules_plus_model": {
+    "suspicious": 30,
+    "uncertain": 19,
+    "missed": 1,
+    "no_answer": 0
+   }
+  },
+  "mistralai_Mistral-Small-4-119B-2603": {
+   "usable": 50,
+   "model_alone": {
+    "suspicious": 39,
+    "uncertain": 6,
+    "missed": 5,
+    "no_answer": 0
+   },
+   "rules_plus_model": {
+    "suspicious": 35,
+    "uncertain": 13,
+    "missed": 2,
+    "no_answer": 0
+   }
+  },
+  "swiss-ai_Apertus-v1.5-70B": {
+   "usable": 50,
+   "model_alone": {
+    "suspicious": 44,
+    "uncertain": 4,
+    "missed": 2,
+    "no_answer": 0
+   },
+   "rules_plus_model": {
+    "suspicious": 34,
+    "uncertain": 15,
+    "missed": 1,
+    "no_answer": 0
+   }
+  }
+ }
+}
