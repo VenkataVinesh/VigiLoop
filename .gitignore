@@ -1,0 +1,22 @@
+# Keep all real credentials, private submissions, and runtime artifacts out of git
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+.next/
+dist/
+build/
+coverage/
+.DS_Store
+*.log
+private_samples/
+raw_submissions/
+recordings/
+*.pem
+*.key
