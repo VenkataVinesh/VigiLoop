@@ -40,7 +40,7 @@ flowchart TB
   OCR[Screenshot text, read on the device] --> UI
   API --> N[normalize.py: parse, redact, signals]
   N --> V[verdict.py: evidence and policy]
-  V -->|domain consent| R[lookup.py: RDAP registration date]
+  V -->|domain consent| R[lookup.py: registration date and DNS block list]
   V -->|model consent, redacted text| M[model.py: Apertus]
   V --> AL[campaigns.py: match approved warnings]
   API -->|report consent| C[campaigns.py: dedupe and group]
@@ -86,7 +86,7 @@ UI: Next.js 16, React 19, Tailwind 4, tesseract.js for on-device screenshot read
 | `backend/normalize.py` | Email parsing, Unicode cleanup, link parsing, redaction, rule signals, indicators |
 | `backend/verdict.py` | Evidence, rule verdict, how the model may change it, investigation steps |
 | `backend/model.py` | Prompts, model calls, output validation, honest failure states |
-| `backend/lookup.py` | Optional RDAP registration date |
+| `backend/lookup.py` | Optional RDAP registration date and Cloudflare malware/phishing DNS block list |
 | `backend/campaigns.py` | Dedupe, grouping, decisions, warnings, matching, report status |
 | `backend/store.py` | SQLite schema |
 | `backend/i18n.py`, `strings_en.json`, `locales/` | Backend wording in four languages |
@@ -158,7 +158,7 @@ API and UI.
 
 ## 6. Security and privacy
 - Submitted content is hostile data: parsed as text, never executed, opened or fetched.
-- Three separate consents, all off: hosted model (redacted text), domain lookup (at most two domain names),
+- Three separate consents, all off: hosted model (redacted text), web address check (at most two domain names, to RDAP and Cloudflare's security DNS),
   report sharing (minimised indicators). Translation sends only approved public wording.
 - Error messages never echo submitted values.
 - Gaps: pattern redaction misses names and postal addresses; one shared analyst token; no rate limiting;
@@ -252,7 +252,21 @@ Grouping on the 50 mails: 46 reports accepted, 4 duplicates, no candidate campai
 
 The last change cost recall: on the synthetic set, scams rated `suspicious` with Apertus went from 17 to 14
 of 24 (none became unflagged) while false alarms went from 4 to 0. Both legitimate sets are therefore no
-longer unseen data for this policy. No keyword rule was added to fit the TCS samples.
+longer unseen data for this policy.
+
+### Screenshot fix (Friday afternoon)
+A teammate's friend got "can't tell yet" on scam screenshots. Reproduced on the five TCS screenshots with the
+app's own text reader: no web address was recognised (it read "https://" as "hups://"). Added: repair of
+broken and wrapped addresses, gift-lure plus claim wording, a sender name that does not match its address,
+the DNS block list, visible consent and the deeper check.
+
+| Five TCS screenshots, marked `suspicious` | Before | After |
+|---|---|---|
+| Rules only | 1 | 4 |
+| Rules + Apertus | 3 | 5 |
+
+These rules were written after looking at the TCS screenshots and the rules also changed the 50-mail counts, so
+the TCS results are not unseen data. On the legitimate synthetic sets the false-alarm counts did not change.
 
 ## 8. TCS sample handling
 Source: <https://github.com/Swiss-ai-Weeks/tcs-2026-samples>. The material is real and may be dangerous.
@@ -279,8 +293,8 @@ docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges -
 
 ## 9. Limits
 - Keyword rules are English with partial German, French and Italian, and easy to evade.
-- No external reputation feed. Imitation detection covers a few Swiss brand names; many `.ch` domains return
-  no registration data.
+- Reputation comes from one DNS block list, which new scam domains often are not on yet. Imitation detection
+  covers a few Swiss brand names; many `.ch` domains return no registration data.
 - False alarms have not been measured on real legitimate mail.
 - German, French and Italian wording has not been checked by a native speaker.
 - The reporting address in the tip (reports@antiphishing.ch) should be confirmed before real use.

@@ -10,14 +10,14 @@ import { Card, IconCircle } from "./ui";
 
 /** What became of the reports shared from this browser: the reason to report again. */
 export function MyReports() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [reports, setReports] = useState<ReportStatus[]>([]);
 
   useEffect(() => {
     if (apiMode !== "backend") return;
     let cancelled = false;
     // A report the service no longer knows (e.g. after a reset) is simply not listed.
-    Promise.allSettled(myReportIds().map(reportStatus)).then((results) => {
+    Promise.allSettled(myReportIds().map((id) => reportStatus(id, lang))).then((results) => {
       if (cancelled) return;
       const found = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
       // Several reports in one published wave are shown once.
@@ -26,7 +26,7 @@ export function MyReports() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [lang]);
 
   if (!reports.length) return null;
   return (

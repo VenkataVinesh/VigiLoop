@@ -145,6 +145,8 @@ export interface AnalysisResponse {
   created_at: string;
   /** "mock" = synthetic in-browser demo; "backend" = real API. */
   engine: "mock" | "backend";
+  /** The AI reading was allowed but gave no usable answer (backend mode). */
+  model_unanswered?: boolean;
 }
 
 // ---------- POST /api/v1/reports ----------

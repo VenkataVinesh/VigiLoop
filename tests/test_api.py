@@ -1,5 +1,8 @@
+import io
 import json
-from datetime import datetime, timezone
+import time
+import urllib.error
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
@@ -282,6 +285,17 @@ def test_full_loop_draft_approval_impact_and_languages(client, monkeypatch):
     assert impact["status"] == "warning_published" and impact["checks_warned"] == 1
 
 
+def test_report_status_speaks_the_members_language(client, monkeypatch):
+    shared = [report(client, text) for text in REPORTS]
+    monkeypatch.setenv("PUBLICAI_API_KEY", "test-key")
+    monkeypatch.setattr(model, "complete", lambda system, user, **o: json.dumps({"title": "Paketwarnung", "advice": "Nichts bezahlen."}))
+    client.post(f"/api/v1/campaigns/{shared[-1]['candidate_campaign_ids'][0]}/decisions", headers=AUTH,
+                json={"decision": "approve"})
+    url = f"/api/v1/reports/{shared[0]['report_id']}"
+    assert client.get(url + "?language=de").json()["alert"]["title"] == "Paketwarnung"
+    assert client.get(url).json()["alert"]["title"] != "Paketwarnung"
+
+
 def test_stored_words_are_fingerprints(client):
     report(client, REPORTS[0])
     assert "parcel" not in rows("reports")[0]["tokens"]
@@ -303,7 +317,7 @@ def test_scheme_match_across_languages_needs_consent(client, monkeypatch, answer
         return '{"proposed_verdict":"uncertain","rationale":"A fee is requested.","supported_evidence_ids":[]}'
 
     monkeypatch.setattr(model, "complete", fake)
-    french = "Douane : des frais de colis sont en attente. Payer ici : https://colis-neuf.example/regler"
+    french = "Vignette : des frais sont en attente pour votre véhicule. Payer ici : https://vignette-neuf.example/regler"
     assert analyse(client, french)["matched_alerts"] == [] and asked == []
     result = analyse(client, french, allow_external_model=True)
     assert result["verdict"] == verdict and len(result["matched_alerts"]) == count and asked
@@ -333,3 +347,141 @@ def test_model_needs_something_unverified_to_call_a_request_suspicious(client, m
         "proposed_verdict": "suspicious", "rationale": "It asks for money.",
         "supported_evidence_ids": [e["id"] for e in payload["evidence"]]}))
     assert analyse(client, text, allow_external_model=True)["verdict"] == expected
+
+
+def test_misread_screenshot_links_are_still_found():
+    for text in ("confirm: hups://regveu.example/NDov XIA", "confirm: https : //regveu.example/a",
+                 "confirm: https://\nregveu.example/a"):
+        assert [u.host for u in normalize("screenshot", text).urls] == ["regveu.example"], text
+
+
+def test_gift_lure_needs_both_offer_and_claim(client):
+    gift = "Ihr Gratis-Geschenk ist bereit. Sie erhalten ein Set voellig kostenlos. Jetzt klicken und anfordern."
+    assert analyse(client, gift)["verdict"] == "suspicious"
+    assert "claim_request" not in normalize("sms", "The newsletter is online, click here to read it.").signals
+
+
+def test_brand_name_in_front_of_a_foreign_address(client):
+    mail = "TCS <service@carpentry-shop.example>\nPlease pay the open fee."
+    result = analyse(client, mail)
+    assert "brand_sender_mismatch" in types(result) and result["verdict"] == "suspicious"
+    assert "brand_sender_mismatch" not in normalize("sms", "TCS <info@tcs.ch>").signals
+
+
+def test_block_listed_address_is_suspicious_only_with_consent(client, monkeypatch):
+    asked = []
+
+    def fake(server, domain):
+        asked.append((server, domain))
+        return (0, ["0.0.0.0"] if server == lookup.SECURITY else ["192.0.2.1"])
+
+    monkeypatch.setattr(lookup, "_resolve", fake)
+    monkeypatch.setattr(lookup, "_fetch", lambda domain: {"events": []})
+    text = "Look at this https://sub.listed-site.example/x?id=SECRET"
+    assert analyse(client, text)["verdict"] == "uncertain" and asked == []
+    result = analyse(client, text, allow_domain_lookup=True)
+    assert result["verdict"] == "suspicious" and "url_blocklist" in types(result)
+    assert {domain for _, domain in asked} == {"listed-site.example"}
+    assert "listed-site.example is blocked" in result["reasons"][0]
+
+
+def registry(monkeypatch, code=0, days=None):
+    """A fake directory: DNS answers with `code`; RDAP reports a registration `days` ago, or nothing."""
+    monkeypatch.setattr(lookup, "_resolve", lambda server, domain: (code, []))
+    events = [] if days is None else [{"eventAction": "registration",
+                                       "eventDate": (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()}]
+    monkeypatch.setattr(lookup, "_fetch", lambda domain: {"events": events})
+
+
+def agreeing_model(monkeypatch, proposed="suspicious"):
+    monkeypatch.setenv("PUBLICAI_API_KEY", "test-key")
+    monkeypatch.setattr(model, "_call", lambda payload, language: json.dumps({
+        "proposed_verdict": proposed, "rationale": "It looks like a lure.",
+        "supported_evidence_ids": [e["id"] for e in payload["evidence"]]}))
+
+
+@pytest.mark.parametrize("code, days", [(3, None), (0, 4)])
+def test_what_a_lookup_establishes_lets_the_model_decide(client, monkeypatch, code, days):
+    registry(monkeypatch, code, days)
+    agreeing_model(monkeypatch)
+    text = "Your statement is here: https://billing-desk-center.info/inv"
+    alone = analyse(client, text, allow_domain_lookup=True)
+    assert alone["verdict"] == "uncertain"
+    assert ("domain_not_found" if code == 3 else "recently_registered_domain") in types(alone)
+    assert analyse(client, text, allow_domain_lookup=True, allow_external_model=True)["verdict"] == "suspicious"
+
+
+def test_missing_address_reports_no_failed_registration(client, monkeypatch):
+    registry(monkeypatch, code=3)
+    result = analyse(client, "Please pay the fee at https://gone-shop-desk.com/x", allow_domain_lookup=True)
+    assert result["verdict"] == "suspicious" and "domain_age" not in types(result)
+    assert any("does not exist" in reason for reason in result["reasons"])
+
+
+def test_model_opinion_without_support_is_said_plainly(client, monkeypatch):
+    agreeing_model(monkeypatch)
+    result = analyse(client, "Please have a look at the new pictures when you can.", allow_external_model=True)
+    assert result["verdict"] == "uncertain" and any("no fixed check confirms" in r for r in result["reasons"])
+
+
+@pytest.mark.parametrize("text", [
+    "Mama, this is my new number. Can you send me some money today?",
+    "Hallo Papa, das ist meine neue Nummer. Kannst du mir Geld schicken?",
+    "Maman, voici mon nouveau numéro. Peux-tu m'envoyer de l'argent ?",
+    "Ciao, questo è il mio nuovo numero. Puoi mandarmi dei soldi?",
+])
+def test_family_new_number_scam(client, text):
+    assert analyse(client, text)["verdict"] == "suspicious", normalize("sms", text).signals
+
+
+@pytest.mark.parametrize("proposed, expected", [("uncertain", "no_indicators_detected"), ("suspicious", "uncertain")])
+def test_official_link_stays_decided_unless_the_model_suspects(client, monkeypatch, proposed, expected):
+    agreeing_model(monkeypatch, proposed)
+    text = "Your membership statement is ready at https://www.tcs.ch/de/ for you to read."
+    result = analyse(client, text, allow_external_model=True)
+    assert result["verdict"] == expected and "official_domain" in types(result)
+
+
+@pytest.mark.parametrize("text", [
+    "a" * 200_000, "a." * 100_000, "[" * 200_000, "http://" * 28_000,
+    "From: a@b.com\nSubject: x\nContent-Type: text/html\n\n" + "<" * 200_000,
+    "From: a@b.com\nSubject: x\nContent-Type: text/html\n\n" + "<script " * 25_000,
+], ids=["letters", "dots", "brackets", "schemes", "angles", "scripts"])
+def test_hostile_long_input_is_read_quickly(text):
+    start = time.perf_counter()
+    normalize("email", text)
+    assert time.perf_counter() - start < 5  # each of these took far longer before
+
+
+@pytest.mark.parametrize("failures, status", [(2, "ok"), (3, "raises")])
+def test_rate_limited_model_call_is_retried(monkeypatch, failures, status):
+    calls = []
+
+    def endpoint(request, timeout):
+        calls.append(request)
+        if len(calls) <= failures:
+            raise urllib.error.HTTPError(request.full_url, 429, "slow down", {}, None)
+        return io.BytesIO(json.dumps({"choices": [{"message": {"content": "ok"}}]}).encode())
+
+    monkeypatch.setattr(model.urllib.request, "urlopen", endpoint)
+    monkeypatch.setattr(model, "RETRY_SECONDS", 0)
+    if status == "ok":
+        assert model.complete("s", "u") == "ok"
+    else:
+        with pytest.raises(urllib.error.HTTPError):
+            model.complete("s", "u")
+    assert len(calls) == 3
+
+
+@pytest.mark.parametrize("text", [
+    "Your package could not be delivered. Please pay the CHF 2.95 redelivery fee: https://parcel-redelivery.example/pay",
+    "Per la consegna del pacco è necessario pagare una tassa: http://parcel-redelivery.example/it",
+    "Douane : des frais pour votre colis sont en attente. Réglez ici : https://ch-colis-douane.example/regler",
+])
+def test_delivery_fee_through_an_unofficial_link(client, text):
+    assert analyse(client, text)["verdict"] == "suspicious"
+
+
+def test_delivery_fee_rule_leaves_official_and_linkless_notices_alone():
+    for text in ("Pay the parcel fee at https://www.post.ch/pay", "Your delivery fee is due, pay it at the counter."):
+        assert "delivery_fee_link" not in normalize("sms", text).signals

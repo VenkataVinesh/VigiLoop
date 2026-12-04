@@ -23,6 +23,8 @@ import type {
 const BASE = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") || "";
 
 const TIMEOUT_MS = 30_000;
+/** A check with lookups and the model may wait out a rate limit. */
+const CHECK_TIMEOUT_MS = 60_000;
 /** Approval translates the warning into three languages before answering. */
 const SLOW_TIMEOUT_MS = 90_000;
 
@@ -73,6 +75,7 @@ interface WireAnalysis {
   matched_alerts: { id: string; title: string; reasons: string[]; possible: boolean }[];
   steps: Step[];
   display_language: LanguageCode;
+  model_status: "not_run" | "success" | "invalid_output" | "failed" | "timed_out";
 }
 
 export async function analyze(req: AnalysisRequest): Promise<AnalysisResponse> {
@@ -84,7 +87,7 @@ export async function analyze(req: AnalysisRequest): Promise<AnalysisResponse> {
     allow_domain_lookup: req.allow_domain_lookup ?? false,
     screenshot_ocr: req.screenshot_ocr,
     repeat: req.repeat ?? false,
-  });
+  }, { timeout: CHECK_TIMEOUT_MS });
   const match = wire.matched_alerts[0];
   const translated = wire.display_language === req.language;
   return {
@@ -98,6 +101,7 @@ export async function analyze(req: AnalysisRequest): Promise<AnalysisResponse> {
     shareable_indicators: wire.shareable_indicators,
     matched_alert: match ? { alert_id: match.id, title: match.title, reasons: match.reasons, possible: match.possible } : null,
     steps: wire.steps,
+    model_unanswered: ["invalid_output", "failed", "timed_out"].includes(wire.model_status),
     language: wire.display_language,
     translation:
       req.language === "en"
@@ -121,7 +125,8 @@ export async function report(req: ReportRequest): Promise<ReportResponse> {
   };
 }
 
-export const reportStatus = (reportId: string) => http<ReportStatus>(`/api/v1/reports/${encodeURIComponent(reportId)}`);
+export const reportStatus = (reportId: string, language: LanguageCode) =>
+  http<ReportStatus>(`/api/v1/reports/${encodeURIComponent(reportId)}?language=${language}`);
 
 interface WireCampaign {
   id: string;

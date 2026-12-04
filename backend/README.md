@@ -80,8 +80,9 @@ your key). Architecture, results and limits: [MASTER.md](../MASTER.md#evaluation
 
 - Keyword rules: English, with partial German, French and Italian. Easy to evade by rewording.
 - Redaction is pattern based. Names outside greetings and postal addresses are not removed.
-- No link is opened. No reputation feed is consulted; imitation of a few Swiss brand names is detected from
-  the address itself, and the registration date can be looked up with consent (threshold 90 days, unvalidated).
+- No link is opened. Imitation of a few Swiss brand names is detected from the address and the sender name.
+  With consent, at most two domain names are checked: registration date (RDAP, threshold 90 days,
+  unvalidated) and Cloudflare's malware and phishing DNS block list. A new scam domain is often not listed yet.
 - A match judged by Apertus is a resemblance, not proof, and is shown as possible.
 - Translations are machine made and not reviewed by a native speaker.
 - Fingerprints of words, phone numbers and accounts are hashes, not anonymisation.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { onDataChange } from "@/lib/api/client";
 import type { LanguageCode } from "@/lib/api/types";
 
@@ -10,10 +10,14 @@ type LoadState<T> = { status: "loading" } | { status: "ready"; data: T } | { sta
 export function useApiData<T>(fetcher: () => Promise<T>) {
   const [state, setState] = useState<LoadState<T>>({ status: "loading" });
 
+  // Only the newest request may answer: switching language quickly must not leave an older reply on screen.
+  const latest = useRef(0);
+
   const reload = useCallback(() => {
+    const request = ++latest.current;
     fetcher().then(
-      (data) => setState({ status: "ready", data }),
-      (error: unknown) => setState({ status: "error", error }),
+      (data) => request === latest.current && setState({ status: "ready", data }),
+      (error: unknown) => request === latest.current && setState({ status: "error", error }),
     );
   }, [fetcher]);
 

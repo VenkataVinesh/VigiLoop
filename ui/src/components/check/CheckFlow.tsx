@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { RotateCcw, TriangleAlert } from "lucide-react";
-import { api } from "@/lib/api/client";
+import { api, apiMode } from "@/lib/api/client";
 import type { AnalysisResponse, LanguageCode } from "@/lib/api/types";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useErrorText } from "@/i18n/errorText";
 import { Button, Notice } from "../ui";
 import { CheckForm, type CheckFormValue } from "./CheckForm";
+import { DeeperCheck } from "./DeeperCheck";
 import { LatestWarning } from "./LatestWarning";
 import { ShareButton } from "./ReportPanel";
 import { VerdictResult } from "./VerdictResult";
@@ -53,6 +54,21 @@ export function CheckFlow() {
       setState({ kind: "form", busy: false, error: e });
     }
   }
+
+  /** Same message again with both optional checks allowed. A repeat, so warning counts are not inflated. */
+  async function runDeeper(v: CheckFormValue) {
+    const input = { ...v, allowAi: true, allowLookup: true };
+    const result = await analyze(input, lang, true);
+    setState({ kind: "result", result, input, lang, checkId: Date.now() });
+  }
+
+  const canGoDeeper =
+    apiMode === "backend" &&
+    state.kind === "result" &&
+    state.result.verdict !== "suspicious" &&
+    (!(state.input.allowAi && state.input.allowLookup) ||
+      // Allowed, but the model did not answer: offer another try.
+      state.result.model_unanswered === true);
 
   // The member switched language while a result is open: run the same check again so the
   // explanation is in the new language too, instead of mixing languages on one screen.
@@ -100,7 +116,12 @@ export function CheckFlow() {
             result={state.result}
             message={state.input.content}
             focusKey={state.checkId}
-            action={<ShareButton key={state.checkId} result={state.result} submissionType={state.input.type} />}
+            action={
+              <>
+                {canGoDeeper && <DeeperCheck key={`deeper-${state.checkId}`} onRun={() => runDeeper(state.input)} />}
+                <ShareButton key={state.checkId} result={state.result} submissionType={state.input.type} />
+              </>
+            }
           />
           <Button variant="secondary" size="lg" icon={RotateCcw} onClick={reset} className="w-full">
             {t("check.again")}

@@ -33,7 +33,7 @@ flowchart LR
 | Read the result aloud, or send it (not the message) to someone they trust | Reports grouped only on evidence they share |
 | "Already clicked or paid?" steps, and the latest approved warning on the start page | Count of reports behind each warning |
 | Screenshots read on the member's own device | Nothing is published without approval |
-| Three separate consents: AI reading, domain lookup, report sharing | Approved warnings translated into DE, FR, IT |
+| Separate consents: AI reading, web address check, report sharing; a one-tap deeper check | Approved warnings translated into DE, FR, IT |
 | "Your reports": what your report led to | Count of later checks each warning matched |
 
 **How Apertus is used:** it reads masked text and explains it in the member's language, recognises a
@@ -110,7 +110,7 @@ what was changed after seeing results: [`MASTER.md`](MASTER.md#evaluation).
 ## Limits
 
 A prototype: keyword rules that are easy to evade, pattern-based masking that misses names and postal
-addresses, no external reputation feed, one shared analyst token, no rate limiting, machine translations not
+addresses, reputation only from one DNS block list, one shared analyst token, no rate limiting, machine translations not
 reviewed by a native speaker. No submitted link is ever opened.
 
 ## Repository

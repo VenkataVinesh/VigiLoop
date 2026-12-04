@@ -231,12 +231,7 @@ export function CheckForm({ busy, onSubmit }: { busy: boolean; onSubmit: (v: Che
         <fieldset className="flex flex-col gap-2">
           <legend className="sr-only">{t("consent.title")}</legend>
           <ConsentBox checked={allowAi} onChange={setAllowAi} label={t("consent.ai")} hint={t("consent.aiHint")} />
-          <details>
-            <summary className="cursor-pointer py-1.5 text-sm text-grey-700 hover:text-grey-900">{t("consent.title")}</summary>
-            <div className="mt-2">
-              <ConsentBox checked={allowLookup} onChange={setAllowLookup} label={t("consent.lookup")} hint={t("consent.lookupHint")} />
-            </div>
-          </details>
+          <ConsentBox checked={allowLookup} onChange={setAllowLookup} label={t("consent.lookup")} hint={t("consent.lookupHint")} />
         </fieldset>
       )}
 

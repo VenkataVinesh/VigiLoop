@@ -247,7 +247,7 @@ def count_warned(db, alert_ids: list[str]) -> None:
     db.executemany("UPDATE alerts SET checks_warned=checks_warned+1 WHERE id=?", [(i,) for i in alert_ids])
 
 
-def report_status(db, report_id: str) -> dict:
+def report_status(db, report_id: str, language: str = "en") -> dict:
     """What became of one report. The unguessable report id is the only key."""
     report = db.execute("SELECT * FROM reports WHERE id=?", (report_id,)).fetchone()
     if not report:
@@ -265,6 +265,6 @@ def report_status(db, report_id: str) -> dict:
                         "approved": "warning_published"}[state]
     alert = db.execute("SELECT * FROM alerts WHERE campaign_id=?", (report["campaign_id"],)).fetchone()
     if alert:
-        result["alert"] = {"id": alert["id"], "title": alert["title"]}
+        result["alert"] = {"id": alert["id"], "title": _localised(alert, language)["title"]}
         result["checks_warned"] = alert["checks_warned"]
     return result

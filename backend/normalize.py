@@ -35,12 +35,18 @@ SHARED_HOSTS = {"google.com", "sites.google.com", "docs.google.com", "forms.gle"
 REQUEST_SIGNALS = {
     "payment_request": r"\bpay(?:ing|ment)?\b|\bfee\b|\btransfer\b|\bgift ?cards?\b|\bbitcoin\b|"
                        r"\bbezahlen\b|\bzahlen\b|\bzahlung\b|\bgebühr\b|\büberweis|\bpayer\b|\bpaiement\b|\bfrais\b|"
-                       r"\bpagare\b|\bpagamento\b",
+                       r"\bpagare\b|\bpagamento\b|\bsend (?:me )?(?:some )?money\b|\bgeld (?:schicken|senden|überweisen)\b|"
+                       r"\bschick(?:st)? (?:du )?mir (?:bitte )?(?:etwas )?geld\b|\benvo\w+(?:-moi| moi)? de l'argent\b|"
+                       r"\b(?:manda|invia)(?:r?mi|re)? (?:dei |i )?soldi\b",
     "credential_request": r"\bpassword\b|\blog ?in\b|\bsign in\b|\b(?:verify|confirm|update|validate) your\b|"
                           r"\bcard (?:details|number)\b|\b(?:send|share|give|enter|tell)\b[^.!?]{0,30}\b(?:code|otp|pin)\b|"
                           r"\bpasswort\b|\bbestätigen sie\b|\bmot de passe\b|\b(?:vérifiez|confirmez) votre\b|"
                           r"\bverifica(?:re)? (?:il|la)\b",
     "remote_access_request": r"\bany ?desk\b|\bteam ?viewer\b|\bremote access\b|\bfernzugriff\b",
+    # Only counted together with a prize or gift offer (see normalize): "click here" alone is everywhere.
+    "claim_request": r"\bclaim\b|\bclick (?:here|now|below)\b|\bchoose your\b|\bjetzt klicken\b|\bhier klicken\b|"
+                     r"\banfordern\b|\bwählen sie\b|\bcliquez\b|\bréclamez\b|\bchoisissez\b|\bclicca\b|\bscegli\b|"
+                     r"\brichiedi\b",
 }
 CONTEXT_SIGNALS = {
     "urgency_or_threat": r"\burgent(?:ly)?\b|\bimmediately\b|\bwithin \d+ ?(?:hours?|h|minutes?|days?)\b|"
@@ -48,12 +54,24 @@ CONTEXT_SIGNALS = {
                          r"\blegal action\b|\bsofort\b|\bdringend\b|\bgesperrt\b|\bimmédiatement\b|\bbloqué\b|"
                          r"\bsubito\b|\bbloccato\b|\b(?:innert|innerhalb(?: von)?) \d+ ?(?:stunden|tagen?)\b",
     "reward_lure": r"\byou(?:'ve| have)? won\b|\bprize\b|\brefund\b|\breward\b|\bgewonnen\b|"
-                   r"\bremboursement\b|\brimborso\b",
+                   r"\bremboursement\b|\brimborso\b|\bfree gift\b|\bgratis-?geschenk\b|\bvöllig kostenlos\b|"
+                   r"\bkostenloses? (?:set|geschenk)\b|\bcadeau (?:gratuit|offert)\b|\bregalo gratuito\b|\bin omaggio\b",
+    "new_number_claim": r"\b(?:this is |here's )?my new (?:phone )?number\b|\bmeine neue (?:handy)?nummer\b|"
+                        r"\bmon nouveau num[ée]ro\b|\b(?:il )?mio nuovo numero\b",
     "secrecy_request": r"\b(?:do not|don't) tell\b|\bkeep (?:this )?(?:secret|confidential)\b|"
                        r"\bstay on the (?:line|phone)\b",
 }
 # Sentences that warn against sharing secrets must not count as a request for them.
 PROTECTIVE = re.compile(r"\b(?:never|will not|won't|do not|don't)\b[^.!?]{0,20}\b(?:ask|share|send|give|disclose)\b")
+
+# A fee to release a delivery, paid through a link that is not an official address.
+PARCEL_WORDS = re.compile(r"\bparcel\b|\bpackage\b|\bshipment\b|\bredelivery\b|\bdelivery\b|\bcustoms\b|"
+                          r"\bpaket\w*|\bsendung\b|\bzustell\w*|\bzoll\w*|\bcolis\b|\blivraison\b|\bdouane\b|"
+                          r"\bdédouanement\b|\bpacco\b|\bconsegna\b|\bspedizione\b|\bdogana\b")
+
+# A shop confirming that a fee has been settled asks for nothing.
+ALREADY_PAID = re.compile(r"already (?:been )?(?:paid|charged)|bereits (?:bezahlt|belastet|verrechnet)|"
+                          r"déjà (?:été )?(?:payée?s?|débitée?s?|réglée?s?)|già (?:stat[oa] )?(?:pagat|addebitat)")
 
 STOPWORDS = set("a an and are as at be by for from has have in is it of on or our please that the this to "
                 "was we will with you your der die das und ist sie ihr ein eine zu mit le la les et est vous votre "
@@ -64,8 +82,13 @@ LANGUAGE_HINTS = set("the you your is to and please are we at on der die das und
 TLDS = ("com|net|org|ch|de|fr|it|io|info|xyz|top|click|online|site|shop|live|ru|cn|co|me|app|link|"
         "support|help|biz|pw|cc|ly|gl|gle|example|test|invalid")
 SCHEME_URL = r"https?://[^\s<>\"']+"
+# Text recognition in screenshots misreads the scheme ("hups://", "https : //"); the link must not vanish.
+MISREAD_SCHEME = re.compile(r"(?i)\b(h[a-z]{2,5}|ttps?|nttps?)\s?[:;]\s?/\s?/[ \t]?")
+# A long link wrapped onto the next line right after "//" or a hyphen.
+WRAPPED_URL = re.compile(r"(?i)(https?://(?:[^\s<>\"']{0,300}-)?)\n(?=\w)")
 BARE_URL = rf"(?<![\w./-])(?:[\w-]+\.)+(?:{TLDS})\b(?:/[^\s<>\"'\]]*)?"
-EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+# The lookbehind lets a match start only at the beginning of a run, which keeps long runs linear.
+EMAIL_RE = re.compile(r"(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 IBAN_RE = re.compile(r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b")
 CARD_RE = re.compile(r"\b(?:\d[ -]?){13,19}\b")
 PHONE_RE = re.compile(r"(?<![\w.])\+?\(?\d(?:[\d ()/.-]{6,}\d)")
@@ -175,6 +198,15 @@ def parse_url(raw: str) -> Url | None:
     return Url(host, domain, flags)
 
 
+def brand_sender_mismatch(text: str) -> bool:
+    """"TCS <someone@unrelated.example>": a known name shown in front of an address that is not theirs."""
+    for name, address in re.findall(r"([^\n<>]{2,60})<\s*([\w.+-]+@[\w-]+(?:\.[\w-]+)+)\s*>", text):
+        domain = registrable(address.split("@")[1].lower())
+        if any(re.search(p, name.lower()) and domain not in OFFICIAL_DOMAINS[b] for b, p in BRAND_PATTERNS.items()):
+            return True
+    return False
+
+
 def _email_body(text: str, warnings: list[str]) -> tuple[str, list[str]]:
     # Real mail files can start with any header (ARC-Seal, Authentication-Results, X-...), so look at
     # the whole first block rather than the first line.
@@ -190,6 +222,8 @@ def _email_body(text: str, warnings: list[str]) -> tuple[str, list[str]]:
         if sender and reply:
             if registrable(sender[0].split("@")[1].lower()) != registrable(reply[0].split("@")[1].lower()):
                 signals.append("reply_to_mismatch")
+        if brand_sender_mismatch(str(message.get("from", ""))):
+            signals.append("brand_sender_mismatch")
         bodies, links = [], []
         for count, part in enumerate(message.walk()):
             if count > 30:
@@ -204,8 +238,8 @@ def _email_body(text: str, warnings: list[str]) -> tuple[str, list[str]]:
             elif part.get_content_type() == "text/html":
                 markup = part.get_content()
                 links += re.findall(r"href\s*=\s*[\"'](https?://[^\"'\s>]+)", markup, re.I)
-                visible = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", markup)
-                bodies.append(html.unescape(re.sub(r"<[^>]+>", " ", visible)))
+                visible = re.sub(r"(?is)<(script|style)\b.*?(?:</\1>|\Z)", " ", markup)
+                bodies.append(html.unescape(re.sub(r"<[^<>]+>", " ", visible)))
         return "\n".join([str(message.get("subject", ""))] + bodies + links), signals
     except Exception:  # hostile MIME must degrade to plain text, never crash
         warnings.append("email_parse_failed")
@@ -222,6 +256,10 @@ def normalize(channel: str, text: str) -> Normalized:
         warnings.append("hidden_characters_removed")
     text = "".join(c for c in text if c in "\n\t" or unicodedata.category(c)[0] != "C")
     text = re.sub(r"(?i)\bhxxp", "http", text).replace("[.]", ".").replace("(.)", ".")
+    text = MISREAD_SCHEME.sub(lambda m: "http://" if m[1].lower() == "http" else "https://", text)
+    text = WRAPPED_URL.sub(r"\1", text)
+    if brand_sender_mismatch(text):
+        signals.append("brand_sender_mismatch")
 
     redactions: set[str] = set()
     urls: list[Url] = []
@@ -282,15 +320,20 @@ def normalize(channel: str, text: str) -> Normalized:
     redacted = LONG_NUMBER_RE.sub(lambda m: m[1] or mask("phone")(m), redacted)
     redacted = re.sub(r"[ \t]+", " ", redacted).strip()
 
-    prose = re.sub(r"\[[^\]]*\]", " ", redacted).lower()
+    prose = re.sub(r"\[[^\[\]]*\]", " ", redacted).lower()
     asking = " ".join(s for s in re.split(r"(?<=[.!?])\s+|\n", prose) if not PROTECTIVE.search(s))
     signals += [name for name, pattern in REQUEST_SIGNALS.items() if re.search(pattern, asking)]
     signals += [name for name, pattern in CONTEXT_SIGNALS.items() if re.search(pattern, prose)]
+    if "reward_lure" not in signals:
+        signals = [s for s in signals if s != "claim_request"]
     brands = [b for b, pattern in BRAND_PATTERNS.items() if re.search(pattern, prose)]
     for url in urls:
         signals += url.flags
         if brands and not any(url.domain in OFFICIAL_DOMAINS[b] for b in brands):
             signals.append("brand_link_mismatch")
+    unofficial = any(not is_official(u.domain) and u.host not in SHARED_HOSTS for u in urls)
+    if "payment_request" in signals and unofficial and PARCEL_WORDS.search(prose) and not ALREADY_PAID.search(prose):
+        signals.append("delivery_fee_link")
     if any(not iban.startswith(("CH", "LI")) for iban in ibans):
         signals.append("foreign_iban")
     signals = list(dict.fromkeys(signals))

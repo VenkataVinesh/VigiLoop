@@ -1,7 +1,6 @@
 import hmac
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
 from typing import Literal
 
 from fastapi import Depends, FastAPI, Header, Request
@@ -106,10 +105,10 @@ def create_report(body: ReportRequest):
 
 
 @app.get("/api/v1/reports/{report_id}")
-def get_report(report_id: str):
+def get_report(report_id: str, language: Literal["en", "de", "fr", "it"] = "en"):
     try:
         with store.connect() as db:
-            return campaigns.report_status(db, report_id)
+            return campaigns.report_status(db, report_id, language)
     except KeyError:
         raise ApiError(404, "REPORT_NOT_FOUND", "Unknown report")
 
@@ -135,8 +134,8 @@ def post_draft(campaign_id: str):
 
 def _translate(alert: dict) -> list[str]:
     languages = list(model.LANGUAGE_NAMES)
-    with ThreadPoolExecutor(len(languages)) as pool:
-        results = pool.map(lambda lang: model.translate_warning(alert["title"], alert["advice"], lang), languages)
+    # One at a time: the model endpoint rejects bursts, and a rejected translation leaves the warning in English.
+    results = [model.translate_warning(alert["title"], alert["advice"], lang) for lang in languages]
     found = {lang: text for lang, text in zip(languages, results) if text}
     if found:
         with store.connect() as db:

@@ -246,7 +246,7 @@ export function AnalystReview() {
             <>
               {state.data.campaigns.length === 0 && <Card className="text-center text-grey-700">{t("analyst.empty")}</Card>}
               {state.data.campaigns.map((c) => (
-                <CampaignCard key={`${c.campaign_id}:${c.report_count}:${c.status}`} c={c} />
+                <CampaignCard key={c.campaign_id} c={c} />
               ))}
               {state.data.unclustered_reports > 0 && (
                 <p className="text-sm text-grey-600">{t("analyst.unclustered", { count: state.data.unclustered_reports })}</p>
