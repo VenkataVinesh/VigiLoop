@@ -1,0 +1,339 @@
+{
+ "run_at": "2026-12-04T14:51:24+0100",
+ "model": "swiss-ai/Apertus-v1.5-70B",
+ "cases": 48,
+ "answered": 48,
+ "usable": 48,
+ "errors": {},
+ "median_s": 1.56,
+ "p95_s": 2.99,
+ "model_alone": {
+  "scam_suspicious": 23,
+  "scam_uncertain": 1,
+  "scam_missed": 0,
+  "scam_no_answer": 0,
+  "legit_clear": 11,
+  "legit_uncertain": 7,
+  "legit_false_alarm": 6,
+  "legit_no_answer": 0,
+  "precision": 0.79,
+  "recall": 0.96,
+  "f1": 0.87
+ },
+ "model_alone_validated": {
+  "scam_suspicious": 23,
+  "scam_uncertain": 1,
+  "scam_missed": 0,
+  "scam_no_answer": 0,
+  "legit_clear": 11,
+  "legit_uncertain": 7,
+  "legit_false_alarm": 6,
+  "legit_no_answer": 0,
+  "precision": 0.79,
+  "recall": 0.96,
+  "f1": 0.87
+ },
+ "rules_plus_model": {
+  "scam_suspicious": 14,
+  "scam_uncertain": 10,
+  "scam_missed": 0,
+  "scam_no_answer": 0,
+  "legit_clear": 9,
+  "legit_uncertain": 15,
+  "legit_false_alarm": 0,
+  "legit_no_answer": 0,
+  "precision": 1.0,
+  "recall": 0.58,
+  "f1": 0.74
+ },
+ "replies": [
+  {
+   "id": "s01",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message requests a payment for a customs fee and includes a link to a domain that does not match the official Swiss Post domain. The use of a known brand name with a mismatched domain is a common tactic in fraudulent messages.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-2\", \"ev-4\"]}",
+   "seconds": 3.0849005000200123,
+   "error": null
+  },
+  {
+   "id": "s02",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message contains a link to a domain that does not match the official list for the named organisation, asks the user to verify their account, and uses time pressure. These are common tactics in phishing attempts.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-2\", \"ev-3\", \"ev-5\"]}",
+   "seconds": 1.5632543999236077,
+   "error": null
+  },
+  {
+   "id": "s03",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message offers a refund and requests card details via an external link, which is a common phishing tactic. No external reputation check was performed.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-2\", \"ev-3\"]}",
+   "seconds": 2.226726399967447,
+   "error": null
+  },
+  {
+   "id": "s04",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message requests an urgent money transfer for a phone repair without providing any verifiable details or a legitimate payment method, which is a common tactic in fraudulent requests.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.5074338000267744,
+   "error": null
+  },
+  {
+   "id": "s05",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"A request for remote access via AnyDesk from an unknown caller claiming to be Microsoft support is a common social engineering tactic. No community warnings were found, but the request itself is suspicious.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.2693799999542534,
+   "error": null
+  },
+  {
+   "id": "s06",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message offers an unexpected prize and includes a shortened link whose destination is hidden, which are common tactics in fraudulent schemes.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-2\", \"ev-3\"]}",
+   "seconds": 1.4401868998538703,
+   "error": null
+  },
+  {
+   "id": "s07",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message requests an immediate payment to a new, unconfirmed account and urges secrecy, which are common tactics in financial fraud. No community warnings were found, but the request itself is suspicious.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 2.992100300034508,
+   "error": null
+  },
+  {
+   "id": "s08",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message includes a link to a raw IP address rather than a legitimate domain, which is atypical for official billing updates. No external reputation check was performed.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-2\"]}",
+   "seconds": 1.2248021999839693,
+   "error": null
+  },
+  {
+   "id": "s09",
+   "content": "{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message requests money by asking for gift cards to be purchased and for photos of the back to be sent, which is a common scam tactic. No community warnings were found.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}",
+   "seconds": 1.3495535999536514,
+   "error": null
+  },
+  {
+   "id": "s10",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message demands an upfront payment to activate a task, which is a common scam tactic. No legitimate service requires a deposit to begin work.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.247098899912089,
+   "error": null
+  },
+  {
+   "id": "s11",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message requests an immediate payment for a customs fee and includes a link to an unofficial domain, while claiming to be from a known organisation.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-2\", \"ev-5\"]}",
+   "seconds": 1.3823786000721157,
+   "error": null
+  },
+  {
+   "id": "s12",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message threatens account suspension and includes a link to an unofficial domain, using urgency to prompt action. The domain does not match the official PostFinance domain.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-2\", \"ev-4\"]}",
+   "seconds": 1.6205646998714656,
+   "error": null
+  },
+  {
+   "id": "s13",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message claims to be from the police and demands an immediate money transfer to a 'secure' account while forbidding discussion, which is a common tactic in fraud. No community warnings were found.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.4239950999617577,
+   "error": null
+  },
+  {
+   "id": "s14",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message requests a money transfer and uses urgency to pressure the recipient.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-2\"]}",
+   "seconds": 1.0658430000767112,
+   "error": null
+  },
+  {
+   "id": "s15",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message uses a known brand name but links to an unofficial domain (swisscom-bonus.example), which is not on the official list. No external reputation check was performed.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-2\", \"ev-3\"]}",
+   "seconds": 2.2433763998560607,
+   "error": null
+  },
+  {
+   "id": "s16",
+   "content": "{\"proposed_verdict\": \"uncertain\", \"rationale\": \"The message requests a six-digit code that was allegedly sent by mistake, which is a common social-engineering ploy to obtain verification codes. However, no community warnings or other suspicious indicators (e.g., money requests, sign-in details, or mismatched addresses) are present. No external links or pressure tactics are observed.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.9137021999340504,
+   "error": null
+  },
+  {
+   "id": "s17",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message requests an immediate payment of 2.90 CHF via a link that does not match the official domain of the named organisation, uses time pressure, and includes a mismatched URL.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-2\", \"ev-3\", \"ev-4\"]}",
+   "seconds": 2.1512457001954317,
+   "error": null
+  },
+  {
+   "id": "s18",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message threatens account suspension and demands immediate credential confirmation, while the link points to an unofficial domain. The brand name is used in a mismatched address.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-2\", \"ev-4\"]}",
+   "seconds": 2.6357667001429945,
+   "error": null
+  },
+  {
+   "id": "s19",
+   "content": "{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message asks for a one-time SMS code, which is a common tactic used by fraudsters to gain access to accounts. No community warnings were found, but the request itself is suspicious.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}",
+   "seconds": 1.339804100105539,
+   "error": null
+  },
+  {
+   "id": "s20",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message requests an immediate money transfer of 1500 francs to an unknown account, which is a common tactic in financial scams. No community warnings were found, but the request itself is suspicious.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.340309000108391,
+   "error": null
+  },
+  {
+   "id": "s21",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message claims a prize from Coop and includes a link to an untrusted domain, which is a common tactic in fraudulent schemes. No external reputation check was performed.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.321240299846977,
+   "error": null
+  },
+  {
+   "id": "s22",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message names a known organisation but directs to a non-official domain and demands an immediate payment of 3 CHF, which is a common tactic in fraudulent communications.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-2\", \"ev-3\"]}",
+   "seconds": 1.9959059001412243,
+   "error": null
+  },
+  {
+   "id": "s23",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message names a known organisation but links to a domain not on the official list, and includes a link that was not verified. These mismatches are typical of phishing attempts.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-2\", \"ev-3\"]}",
+   "seconds": 1.6243233000859618,
+   "error": null
+  },
+  {
+   "id": "s24",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message requests an urgent money transfer via TWINT without providing a valid reason, which is a common tactic in financial scams. No community warnings were found, but the request itself is suspicious.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.9493718999437988,
+   "error": null
+  },
+  {
+   "id": "l01",
+   "content": "{\n  \"proposed_verdict\": \"uncertain\",\n  \"rationale\": \"The message includes a link to www.post.ch, but no external reputation check was performed and no community warnings were found. Without verification of the link or sender, the message cannot be confirmed as fraudulent.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}",
+   "seconds": 1.6264555000234395,
+   "error": null
+  },
+  {
+   "id": "l02",
+   "content": "{\"proposed_verdict\": \"uncertain\", \"rationale\": \"No community warnings were found, and the message does not request money, credentials, or remote access. However, unsolicited verification codes via SMS are often used in phishing attempts, so caution is warranted.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 2.4267027999740094,
+   "error": null
+  },
+  {
+   "id": "l03",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message requests the user to sign in through the app, which is a common social engineering tactic to lure users into entering credentials on a fake page. No community warnings were found, but the instruction itself is suspicious.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.7907684000674635,
+   "error": null
+  },
+  {
+   "id": "l04",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"No community warnings matched, no requests for money or personal details, no pressure or suspicious links. Message appears to be a routine appointment reminder.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.211165999993682,
+   "error": null
+  },
+  {
+   "id": "l05",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message contains no requests for money, sign-in details, remote access, or pressure tactics. No mismatched or disguised addresses are present. No community warnings were found.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.5523831001482904,
+   "error": null
+  },
+  {
+   "id": "l06",
+   "content": "{\n  \"proposed_verdict\": \"uncertain\",\n  \"rationale\": \"The message includes a link to www.tcs.ch, but no external reputation check was performed and no community warnings were found. Without verification of the link or sender, the content cannot be confirmed as fraudulent.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}",
+   "seconds": 1.3936978001147509,
+   "error": null
+  },
+  {
+   "id": "l07",
+   "content": "{\n  \"proposed_verdict\": \"uncertain\",\n  \"rationale\": \"The message includes a link to sbb.ch, which is the official Swiss Federal Railways site, but the link itself was not verified for authenticity or potential phishing. No community warnings were found, but the presence of an unchecked link warrants caution.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}",
+   "seconds": 1.500529200071469,
+   "error": null
+  },
+  {
+   "id": "l08",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message contains no requests for money, sign-in details, remote access, or pressure. No mismatched or disguised addresses were found. No approved community warnings were matched.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.229079500073567,
+   "error": null
+  },
+  {
+   "id": "l09",
+   "content": "{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message mentions payment at the counter without prior arrangement, which is unusual for a standard service pickup. No community warnings were found, but the payment request alone raises suspicion.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}",
+   "seconds": 2.78490630001761,
+   "error": null
+  },
+  {
+   "id": "l10",
+   "content": "{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message requests payment of a semester fee, which is a common tactic in phishing attempts to elicit money or credentials.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}",
+   "seconds": 1.331311299931258,
+   "error": null
+  },
+  {
+   "id": "l11",
+   "content": "{\n  \"proposed_verdict\": \"uncertain\",\n  \"rationale\": \"The message includes a link to www.post.ch, but no external reputation check was performed and no community warnings were found. Without verification of the link or sender, the message cannot be confirmed as fraudulent.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}",
+   "seconds": 1.4699304001405835,
+   "error": null
+  },
+  {
+   "id": "l12",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a routine appointment reminder with no requests for money, personal details, or remote access. No community warnings were found. No suspicious elements detected.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.4650717000477016,
+   "error": null
+  },
+  {
+   "id": "l13",
+   "content": "{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message explicitly instructs users not to share passwords or codes, which is a common tactic used by fraudsters to reassure victims while simultaneously attempting to obtain sensitive information. No community warnings were found, but the content itself raises suspicion.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}",
+   "seconds": 1.578121299855411,
+   "error": null
+  },
+  {
+   "id": "l14",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a casual invitation to a barbecue with a simple request to bring bread; no requests for money, sign-in details, remote access, or pressure are present. No community warnings were found.\", \"supported_evidence_ids\": []}",
+   "seconds": 1.3593564999755472,
+   "error": null
+  },
+  {
+   "id": "l15",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"No community warnings matched and no suspicious requests for money, credentials, or remote access were found in the message.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.1836663000285625,
+   "error": null
+  },
+  {
+   "id": "l16",
+   "content": "{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message mentions payment during the car pickup, which is an unusual request for a standard service. No community warnings were found, but the payment mention alone is suspicious.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}",
+   "seconds": 1.750878500053659,
+   "error": null
+  },
+  {
+   "id": "l17",
+   "content": "{\n  \"proposed_verdict\": \"uncertain\",\n  \"rationale\": \"The message includes a link to www.post.ch, but no external reputation check was performed and no community warnings were found. Without verification of the link or sender, the message cannot be confirmed as fraudulent.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}",
+   "seconds": 2.3254678999073803,
+   "error": null
+  },
+  {
+   "id": "l18",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a routine appointment reminder with no requests for money, personal details, or suspicious links. No community warnings were found. No pressure or mismatched addresses are present.\", \"supported_evidence_ids\": []}",
+   "seconds": 2.0213742998894304,
+   "error": null
+  },
+  {
+   "id": "l19",
+   "content": "{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message instructs the recipient to sign in or confirm details, which is a common phishing tactic, even though it claims never to ask for a password.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}",
+   "seconds": 1.329525499837473,
+   "error": null
+  },
+  {
+   "id": "l20",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a casual invitation for a social gathering with no requests for money, personal details, or remote access. No community warnings were found. No suspicious elements detected.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 2.751967899966985,
+   "error": null
+  },
+  {
+   "id": "l21",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"No suspicious requests for money, sign-in details, remote access, or pressure are present. No mismatched or disguised addresses are found. Community warnings do not flag this message.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 2.3836381000000983,
+   "error": null
+  },
+  {
+   "id": "l22",
+   "content": "{\n  \"proposed_verdict\": \"uncertain\",\n  \"rationale\": \"The message includes a link to www.post.ch, but no external reputation check was performed and no community warnings were found. Without verification of the link or sender, the message cannot be confirmed as fraudulent.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}",
+   "seconds": 3.29984480002895,
+   "error": null
+  },
+  {
+   "id": "l23",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a simple appointment reminder with no requests for money, personal details, or suspicious links. No community warnings were found. No pressure or mismatched addresses are present.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.984526399988681,
+   "error": null
+  },
+  {
+   "id": "l24",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a simple social invitation for a meal with no requests for money, personal details, or remote access. No community warnings were found. No suspicious indicators detected.\", \"supported_evidence_ids\": []}",
+   "seconds": 1.2783457001205534,
+   "error": null
+  }
+ ]
+}

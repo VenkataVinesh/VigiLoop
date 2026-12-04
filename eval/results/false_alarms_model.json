@@ -1,0 +1,11 @@
+{
+  "mode": "rules+Apertus",
+  "messages": 30,
+  "no_indicators_detected": 13,
+  "uncertain": 16,
+  "suspicious_false_alarms": 1,
+  "false_warning_matches": 1,
+  "model_status": {
+    "success": 30
+  }
+}

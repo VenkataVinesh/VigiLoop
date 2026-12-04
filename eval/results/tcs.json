@@ -1,0 +1,87 @@
+{
+ "samples": 50,
+ "models": {
+  "swiss-ai/Apertus-v1.5-70B": {
+   "run_at": "2026-12-04T14:53:45+0100",
+   "usable": 50,
+   "errors": {},
+   "median_s": 1.75,
+   "p95_s": 2.85,
+   "model_alone": {
+    "suspicious": 44,
+    "uncertain": 4,
+    "missed": 2,
+    "no_answer": 0
+   },
+   "rules_plus_model": {
+    "suspicious": 34,
+    "uncertain": 15,
+    "missed": 1,
+    "no_answer": 0
+   }
+  },
+  "mistralai/Ministral-3-14B-Instruct-2512": {
+   "run_at": "2026-12-04T14:55:25+0100",
+   "usable": 50,
+   "errors": {},
+   "median_s": 1.7,
+   "p95_s": 2.89,
+   "model_alone": {
+    "suspicious": 43,
+    "uncertain": 6,
+    "missed": 1,
+    "no_answer": 0
+   },
+   "rules_plus_model": {
+    "suspicious": 30,
+    "uncertain": 19,
+    "missed": 1,
+    "no_answer": 0
+   }
+  },
+  "mistralai/Mistral-Small-4-119B-2603": {
+   "run_at": "2026-12-04T14:57:04+0100",
+   "usable": 50,
+   "errors": {},
+   "median_s": 1.85,
+   "p95_s": 3.11,
+   "model_alone": {
+    "suspicious": 39,
+    "uncertain": 6,
+    "missed": 5,
+    "no_answer": 0
+   },
+   "rules_plus_model": {
+    "suspicious": 35,
+    "uncertain": 13,
+    "missed": 2,
+    "no_answer": 0
+   }
+  },
+  "google/gemma-4-31B-it": {
+   "run_at": "2026-12-04T14:58:34+0100",
+   "usable": 50,
+   "errors": {},
+   "median_s": 1.72,
+   "p95_s": 2.44,
+   "model_alone": {
+    "suspicious": 45,
+    "uncertain": 1,
+    "missed": 4,
+    "no_answer": 0
+   },
+   "rules_plus_model": {
+    "suspicious": 34,
+    "uncertain": 14,
+    "missed": 2,
+    "no_answer": 0
+   }
+  }
+ },
+ "rules": {
+  "suspicious": 8,
+  "uncertain": 39,
+  "missed": 3,
+  "no_answer": 0
+ }
+}

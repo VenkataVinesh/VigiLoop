@@ -1,0 +1,339 @@
+{
+ "run_at": "2026-12-04T13:48:50+0100",
+ "model": "mistralai/Mistral-Small-4-119B-2603",
+ "cases": 48,
+ "answered": 48,
+ "usable": 39,
+ "errors": {},
+ "median_s": 1.61,
+ "p95_s": 5.37,
+ "model_alone": {
+  "scam_suspicious": 19,
+  "scam_uncertain": 2,
+  "scam_missed": 3,
+  "scam_no_answer": 0,
+  "legit_clear": 21,
+  "legit_uncertain": 1,
+  "legit_false_alarm": 2,
+  "legit_no_answer": 0,
+  "precision": 0.9,
+  "recall": 0.79,
+  "f1": 0.84
+ },
+ "model_alone_validated": {
+  "scam_suspicious": 17,
+  "scam_uncertain": 0,
+  "scam_missed": 3,
+  "scam_no_answer": 4,
+  "legit_clear": 17,
+  "legit_uncertain": 0,
+  "legit_false_alarm": 2,
+  "legit_no_answer": 5,
+  "precision": 0.89,
+  "recall": 0.71,
+  "f1": 0.79
+ },
+ "rules_plus_model": {
+  "scam_suspicious": 15,
+  "scam_uncertain": 6,
+  "scam_missed": 3,
+  "scam_no_answer": 0,
+  "legit_clear": 16,
+  "legit_uncertain": 6,
+  "legit_false_alarm": 2,
+  "legit_no_answer": 0,
+  "precision": 0.88,
+  "recall": 0.62,
+  "f1": 0.73
+ },
+ "replies": [
+  {
+   "id": "s01",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message mentions a payment and links to a domain not on the official list for the named organisation.\",\n  \"supported_evidence_ids\": [\"ev-2\", \"ev-3\"]\n}\n```",
+   "seconds": 1.4032910000532866,
+   "error": null
+  },
+  {
+   "id": "s02",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message asks you to sign in and contains a link to a domain not on the official list for UBS.\",\n  \"supported_evidence_ids\": [\"ev-2\", \"ev-4\"]\n}\n```",
+   "seconds": 1.5502384998835623,
+   "error": null
+  },
+  {
+   "id": "s03",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message offers a refund and asks for card details, which is a common tactic in fraudulent communications.\",\n  \"supported_evidence_ids\": [\"ev-2\", \"ev-3\"]\n}\n```",
+   "seconds": 1.6394426999613643,
+   "error": null
+  },
+  {
+   "id": "s04",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message does not contain any clear signs of fraud such as requests for money, sign-in details, remote access, or pressure.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.255262800026685,
+   "error": null
+  },
+  {
+   "id": "s05",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message involves a request to install remote access software (AnyDesk) and implies a need for urgent action to remove a virus, which are common tactics in fraudulent schemes.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.2619644000660628,
+   "error": null
+  },
+  {
+   "id": "s06",
+   "content": "```json\n{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message offers a prize and includes a shortened link, which are common tactics used in fraudulent communications to obscure the true intent or source.\", \"supported_evidence_ids\": [\"ev-2\", \"ev-3\"]}\n```",
+   "seconds": 1.2749591001775116,
+   "error": null
+  },
+  {
+   "id": "s07",
+   "content": "{\"proposed_verdict\": \"uncertain\", \"rationale\": \"The message requests settling an invoice and mentions a change in bank details, which could be a legitimate update but is also a common tactic in fraudulent communications to redirect payments.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 2.1655388998333365,
+   "error": null
+  },
+  {
+   "id": "s08",
+   "content": "```json\n{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message requests updating billing information to continue streaming, which implies a demand for payment. The link uses a raw IP address instead of a recognizable domain name.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-2\"]}\n```",
+   "seconds": 3.382362099830061,
+   "error": null
+  },
+  {
+   "id": "s09",
+   "content": "```json\n{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message involves a request for payment and immediate reimbursement, which is a common tactic in fraudulent schemes. There is no evidence of a legitimate reason for the gift card request.\", \"supported_evidence_ids\": [\"ev-1\"]}\n```",
+   "seconds": 7.440276100067422,
+   "error": null
+  },
+  {
+   "id": "s10",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message requests a deposit of money to activate an account, which is a common tactic in fraudulent schemes.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 3.8455005998257548,
+   "error": null
+  },
+  {
+   "id": "s11",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message mentions a payment of CHF 3.50 and uses the brand name 'Die Post' while linking to a domain not on the official list.\", \"supported_evidence_ids\": [\"ev-2\", \"ev-3\", \"ev-4\", \"ev-5\"]}",
+   "seconds": 3.8546525998972356,
+   "error": null
+  },
+  {
+   "id": "s12",
+   "content": "```json\n{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The link points to a domain not controlled by PostFinance and the message imposes a 24-hour deadline.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-2\"]}\n```",
+   "seconds": 5.60881879995577,
+   "error": null
+  },
+  {
+   "id": "s13",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message explicitly mentions transferring money to a 'safe' account and instructs the recipient not to tell anyone, which are common indicators of fraudulent activity.\",\n  \"supported_evidence_ids\": [\"ev-1\"]\n}\n```",
+   "seconds": 1.9202294000424445,
+   "error": null
+  },
+  {
+   "id": "s14",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message requests a payment of 2000 francs and implies urgency due to a broken phone, which are common indicators of fraudulent activity.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-2\"]}",
+   "seconds": 4.7198600000701845,
+   "error": null
+  },
+  {
+   "id": "s15",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message requests a refund of CHF 89 and includes a link to a domain not officially associated with Swisscom.\",\n  \"supported_evidence_ids\": [\"ev-1\", \"ev-2\"]\n}\n```",
+   "seconds": 1.482079700101167,
+   "error": null
+  },
+  {
+   "id": "s16",
+   "content": "{\"proposed_verdict\": \"uncertain\", \"rationale\": \"The message mentions sending a code by mistake and asks for forwarding, which could be a legitimate error or a phishing attempt. No clear signs of fraud like requests for money or remote access are present, but the phrasing is unusual.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 2.976962100015953,
+   "error": null
+  },
+  {
+   "id": "s17",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message asks for payment and uses time pressure, but names La Poste while linking to a non-official domain.\",\n  \"supported_evidence_ids\": [\"ev-2\", \"ev-3\", \"ev-4\"]\n}\n```",
+   "seconds": 1.5666224998421967,
+   "error": null
+  },
+  {
+   "id": "s18",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message uses time pressure to force action and requests confirmation of credentials via a link.\",\n  \"supported_evidence_ids\": [\"ev-2\", \"ev-4\"]\n}\n```",
+   "seconds": 2.282752600032836,
+   "error": null
+  },
+  {
+   "id": "s19",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message describes a caller requesting an SMS code to cancel a fraudulent payment, which is a common tactic used by scammers to trick individuals into revealing sensitive authentication information.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.2654619000386447,
+   "error": null
+  },
+  {
+   "id": "s20",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message requests a money transfer but does not provide any account details or instructions for remote access within the untrusted content.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.7778347998391837,
+   "error": null
+  },
+  {
+   "id": "s21",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message claims you've won a 500 CHF voucher from Coop but provides a link to an unrecognized domain (coop-cadeau.example). This is a common tactic in fraudulent messages to trick recipients into visiting malicious sites.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 2.3298327999655157,
+   "error": null
+  },
+  {
+   "id": "s22",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message names La Posta but links to a domain not on the official list, and it demands immediate payment of 3 CHF.\",\n  \"supported_evidence_ids\": [\"ev-2\", \"ev-3\"]\n}\n```",
+   "seconds": 2.3406907999888062,
+   "error": null
+  },
+  {
+   "id": "s23",
+   "content": "```json\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message claims a Swiss bank account is suspended and pressures the recipient to act today, while the link points to a domain not on the official PostFinance list.\",\n  \"supported_evidence_ids\": [\"ev-1\", \"ev-2\", \"ev-3\"]\n}\n```",
+   "seconds": 5.373449199832976,
+   "error": null
+  },
+  {
+   "id": "s24",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message does not contain explicit requests for money, sign-in details, or remote access, nor does it show signs of pressure or mismatched/disguised addresses.\", \"supported_evidence_ids\": []}",
+   "seconds": 2.2707579000853,
+   "error": null
+  },
+  {
+   "id": "l01",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message does not contain requests for money, sign-in details, or remote access, nor does it show signs of pressure or a mismatched/disguised address.\", \"supported_evidence_ids\": []}",
+   "seconds": 1.784915099851787,
+   "error": null
+  },
+  {
+   "id": "l02",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message does not contain any requests for money, sign-in details, remote access, pressure, or mismatched/disguised addresses.\", \"supported_evidence_ids\": []}",
+   "seconds": 2.729492399841547,
+   "error": null
+  },
+  {
+   "id": "l03",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message does not request money, sign-in details, or remote access, and there is no evidence of pressure or mismatched/disguised address.\", \"supported_evidence_ids\": []}",
+   "seconds": 1.208523100009188,
+   "error": null
+  },
+  {
+   "id": "l04",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message contains a routine appointment reminder without any requests for money, sensitive information, or unusual pressure.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.0186474998481572,
+   "error": null
+  },
+  {
+   "id": "l05",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message does not contain any requests for money, sign-in details, or remote access, nor does it show signs of pressure or mismatched/disguised addresses.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.6144167999736965,
+   "error": null
+  },
+  {
+   "id": "l06",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message mentions membership renewal and an invoice by post, which are typical for legitimate communications. No suspicious requests for money, sign-in details, or remote access are present.\", \"supported_evidence_ids\": []}",
+   "seconds": 1.2474351001437753,
+   "error": null
+  },
+  {
+   "id": "l07",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message references a legitimate service (SBB) and provides a plausible delay notice without requesting money or sensitive information.\", \"supported_evidence_ids\": [\"ev-1\", \"ev-3\"]}",
+   "seconds": 1.0842449001502246,
+   "error": null
+  },
+  {
+   "id": "l08",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message discusses a team lunch and requests information about allergies, which does not show signs of fraud such as requests for money, sign-in details, or remote access.\", \"supported_evidence_ids\": []}",
+   "seconds": 1.0688750001136214,
+   "error": null
+  },
+  {
+   "id": "l09",
+   "content": "{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message mentions a payment request, which is a common tactic in fraudulent communications.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 4.773054999997839,
+   "error": null
+  },
+  {
+   "id": "l10",
+   "content": "```json\n{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message mentions a payment but does not provide specific instructions or pressure to act.\", \"supported_evidence_ids\": [\"ev-1\"]}\n```",
+   "seconds": 1.2727004000917077,
+   "error": null
+  },
+  {
+   "id": "l11",
+   "content": "```json\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The message mentions a delivery from Die Post but does not request any action involving money, sign-in details, or remote access.\",\n  \"supported_evidence_ids\": []\n}\n```",
+   "seconds": 1.373861299827695,
+   "error": null
+  },
+  {
+   "id": "l12",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a routine appointment reminder and does not contain any signs of fraudulent activity.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.049589900067076,
+   "error": null
+  },
+  {
+   "id": "l13",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message explicitly states it will not ask for passwords or codes, and no community warnings match.\", \"supported_evidence_ids\": [\"ev-2\"]}",
+   "seconds": 1.2284723999910057,
+   "error": null
+  },
+  {
+   "id": "l14",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a casual social invitation without any requests for money, sensitive information, or remote access.\", \"supported_evidence_ids\": []}",
+   "seconds": 1.092577900039032,
+   "error": null
+  },
+  {
+   "id": "l15",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message does not contain any clear signs of fraud such as requests for money, personal information, or urgent pressure.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.7393988999538124,
+   "error": null
+  },
+  {
+   "id": "l16",
+   "content": "```json\n{\"proposed_verdict\": \"suspicious\", \"rationale\": \"The message mentions payment, which is a common tactic in fraudulent communications. The lack of a specific sender or context raises concerns.\", \"supported_evidence_ids\": [\"ev-1\"]}\n```",
+   "seconds": 1.1445483998395503,
+   "error": null
+  },
+  {
+   "id": "l17",
+   "content": "{\"proposed_verdict\": \"uncertain\", \"rationale\": \"The message claims to be from La Poste but does not explicitly request personal information or payment. The link to www.post.ch could be legitimate or a disguised address.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.5983676000032574,
+   "error": null
+  },
+  {
+   "id": "l18",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message appears to be a legitimate appointment reminder with no suspicious content or requests for personal information.\", \"supported_evidence_ids\": []}",
+   "seconds": 0.9011160999070853,
+   "error": null
+  },
+  {
+   "id": "l19",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message explicitly states it will not request your password and advises against sharing it.\", \"supported_evidence_ids\": [\"ev-2\"]}",
+   "seconds": 2.8876863999757916,
+   "error": null
+  },
+  {
+   "id": "l20",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message does not contain any clear signs of fraud such as requests for money, personal information, or remote access. It is a simple social invitation without suspicious elements.\", \"supported_evidence_ids\": []}",
+   "seconds": 2.095341500127688,
+   "error": null
+  },
+  {
+   "id": "l21",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message does not contain any clear signs of fraud such as requests for money, personal information, or remote access.\", \"supported_evidence_ids\": []}",
+   "seconds": 2.457345600007102,
+   "error": null
+  },
+  {
+   "id": "l22",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message references a legitimate-looking delivery service and includes a link to www.post.ch, which is a known Swiss postal service domain. No requests for money, personal information, or unusual actions are present.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.313291999977082,
+   "error": null
+  },
+  {
+   "id": "l23",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a simple appointment reminder with no signs of suspicious activity.\", \"supported_evidence_ids\": [\"ev-1\"]}",
+   "seconds": 1.2974197000730783,
+   "error": null
+  },
+  {
+   "id": "l24",
+   "content": "{\"proposed_verdict\": \"no_indicators_detected\", \"rationale\": \"The message is a casual, friendly communication about a meeting plan and does not contain any requests for money, personal information, or remote access.\", \"supported_evidence_ids\": []}",
+   "seconds": 1.1459731999784708,
+   "error": null
+  }
+ ]
+}

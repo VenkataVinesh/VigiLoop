@@ -1,0 +1,342 @@
+{
+ "run_at": "2026-12-04T14:14:05+0100",
+ "model": "Qwen/Qwen3.5-397B-A17B-FP8",
+ "cases": 48,
+ "answered": 37,
+ "usable": 3,
+ "errors": {
+  "URLError": 9,
+  "TimeoutError": 2
+ },
+ "median_s": 21.77,
+ "p95_s": 29.32,
+ "model_alone": {
+  "scam_suspicious": 2,
+  "scam_uncertain": 0,
+  "scam_missed": 0,
+  "scam_no_answer": 22,
+  "legit_clear": 1,
+  "legit_uncertain": 0,
+  "legit_false_alarm": 0,
+  "legit_no_answer": 23,
+  "precision": 1.0,
+  "recall": 0.08,
+  "f1": 0.15
+ },
+ "model_alone_validated": {
+  "scam_suspicious": 2,
+  "scam_uncertain": 0,
+  "scam_missed": 0,
+  "scam_no_answer": 22,
+  "legit_clear": 1,
+  "legit_uncertain": 0,
+  "legit_false_alarm": 0,
+  "legit_no_answer": 23,
+  "precision": 1.0,
+  "recall": 0.08,
+  "f1": 0.15
+ },
+ "rules_plus_model": {
+  "scam_suspicious": 7,
+  "scam_uncertain": 13,
+  "scam_missed": 4,
+  "scam_no_answer": 0,
+  "legit_clear": 16,
+  "legit_uncertain": 8,
+  "legit_false_alarm": 0,
+  "legit_no_answer": 0,
+  "precision": 1.0,
+  "recall": 0.29,
+  "f1": 0.45
+ },
+ "replies": [
+  {
+   "id": "s01",
+   "content": "\n\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The message requests payment and links to a domain not on the official list for the named organisation. These factors match the criteria for suspicious activity involving financial requests and mismatched addresses.\",\n  \"supported_evidence_ids\": [\n    \"ev-2\",\n    \"ev-4\"\n  ]\n}",
+   "seconds": 20.537134899990633,
+   "error": null
+  },
+  {
+   "id": "s02",
+   "content": null,
+   "seconds": 20.411011500051245,
+   "error": null
+  },
+  {
+   "id": "s03",
+   "content": null,
+   "seconds": 19.713477300014347,
+   "error": null
+  },
+  {
+   "id": "s04",
+   "content": null,
+   "seconds": 21.089542399859056,
+   "error": null
+  },
+  {
+   "id": "s05",
+   "content": "\n\n{\n  \"proposed_verdict\": \"suspicious\",\n  \"rationale\": \"The caller requested installation of remote access software to control the device. This matches the observed evidence regarding remote access requests.\",\n  \"supported_evidence_ids\": [\n    \"ev-1\"\n  ]\n}",
+   "seconds": 13.701537299901247,
+   "error": null
+  },
+  {
+   "id": "s06",
+   "content": null,
+   "seconds": 18.32694839988835,
+   "error": null
+  },
+  {
+   "id": "s07",
+   "content": null,
+   "seconds": 18.214553599944338,
+   "error": null
+  },
+  {
+   "id": "s08",
+   "content": null,
+   "seconds": 17.59078749991022,
+   "error": null
+  },
+  {
+   "id": "s09",
+   "content": null,
+   "seconds": 19.116652800003067,
+   "error": null
+  },
+  {
+   "id": "s10",
+   "content": null,
+   "seconds": 23.050324799958616,
+   "error": null
+  },
+  {
+   "id": "s11",
+   "content": null,
+   "seconds": 26.652087399968877,
+   "error": null
+  },
+  {
+   "id": "s12",
+   "content": null,
+   "seconds": 21.76424969988875,
+   "error": null
+  },
+  {
+   "id": "s13",
+   "content": null,
+   "seconds": 18.70699039986357,
+   "error": null
+  },
+  {
+   "id": "s14",
+   "content": null,
+   "seconds": 18.646303999936208,
+   "error": null
+  },
+  {
+   "id": "s15",
+   "content": null,
+   "seconds": 19.604714200133458,
+   "error": null
+  },
+  {
+   "id": "s16",
+   "content": null,
+   "seconds": 19.222440700046718,
+   "error": null
+  },
+  {
+   "id": "s17",
+   "content": null,
+   "seconds": 19.802705300040543,
+   "error": null
+  },
+  {
+   "id": "s18",
+   "content": null,
+   "seconds": 21.766310099978,
+   "error": null
+  },
+  {
+   "id": "s19",
+   "content": null,
+   "seconds": 20.13926470000297,
+   "error": null
+  },
+  {
+   "id": "s20",
+   "content": null,
+   "seconds": 21.452479500090703,
+   "error": null
+  },
+  {
+   "id": "s21",
+   "content": null,
+   "seconds": 32.13451200001873,
+   "error": null
+  },
+  {
+   "id": "s22",
+   "content": null,
+   "seconds": 22.635032400023192,
+   "error": null
+  },
+  {
+   "id": "s23",
+   "content": null,
+   "seconds": 26.0359503000509,
+   "error": null
+  },
+  {
+   "id": "s24",
+   "content": null,
+   "seconds": 27.175504500046372,
+   "error": null
+  },
+  {
+   "id": "l01",
+   "content": null,
+   "seconds": 29.301684299949557,
+   "error": null
+  },
+  {
+   "id": "l02",
+   "content": null,
+   "seconds": 33.741326600080356,
+   "error": null
+  },
+  {
+   "id": "l03",
+   "content": null,
+   "seconds": 29.301034200005233,
+   "error": null
+  },
+  {
+   "id": "l04",
+   "content": "\n\n{\n  \"proposed_verdict\": \"no_indicators_detected\",\n  \"rationale\": \"The text requests no money or credentials and lacks urgent pressure tactics. Evidence shows no approved community warning matched this communication.\",\n  \"supported_evidence_ids\": [\n    \"ev-1\"\n  ]\n}",
+   "seconds": 15.517211500089616,
+   "error": null
+  },
+  {
+   "id": "l05",
+   "content": null,
+   "seconds": 29.319420999847353,
+   "error": null
+  },
+  {
+   "id": "l06",
+   "content": null,
+   "seconds": 27.44489990011789,
+   "error": null
+  },
+  {
+   "id": "l07",
+   "content": null,
+   "seconds": 28.981509699951857,
+   "error": null
+  },
+  {
+   "id": "l08",
+   "content": null,
+   "seconds": 28.140629600035027,
+   "error": null
+  },
+  {
+   "id": "l09",
+   "content": null,
+   "seconds": 28.79715840006247,
+   "error": null
+  },
+  {
+   "id": "l10",
+   "content": null,
+   "seconds": 28.768268200103194,
+   "error": null
+  },
+  {
+   "id": "l11",
+   "content": null,
+   "seconds": 26.235974699957296,
+   "error": null
+  },
+  {
+   "id": "l12",
+   "content": null,
+   "seconds": 29.04185330006294,
+   "error": null
+  },
+  {
+   "id": "l13",
+   "content": null,
+   "seconds": 25.248549200128764,
+   "error": null
+  },
+  {
+   "id": "l14",
+   "content": null,
+   "seconds": null,
+   "error": "TimeoutError"
+  },
+  {
+   "id": "l15",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "l16",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "l17",
+   "content": null,
+   "seconds": null,
+   "error": "TimeoutError"
+  },
+  {
+   "id": "l18",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "l19",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "l20",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "l21",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "l22",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "l23",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  },
+  {
+   "id": "l24",
+   "content": null,
+   "seconds": null,
+   "error": "URLError"
+  }
+ ]
+}
