@@ -1,8 +1,8 @@
 {
   "mode": "rules+Apertus",
   "messages": 30,
-  "no_indicators_detected": 13,
-  "uncertain": 16,
+  "no_indicators_detected": 15,
+  "uncertain": 14,
   "suspicious_false_alarms": 1,
   "false_warning_matches": 1,
   "model_status": {

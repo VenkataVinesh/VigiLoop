@@ -96,12 +96,12 @@ All demo messages are synthetic.
 npm --prefix ui run build
 ```
 
-## Measured results (single runs, 4 December 2026)
+## Measured results (single runs, 4–5 December 2026)
 
 | Test | Result |
 |---|---|
-| 50 real phishing mails provided by TCS | Rules alone: 8 `suspicious`. Rules + Apertus: 34 `suspicious`, 15 `uncertain`, 1 with no indicators |
-| 24 scam + 24 legitimate synthetic messages, with Apertus | 14 / 10 / 0 on scams; 0 false alarms |
+| 50 real phishing mails provided by TCS (rules were adjusted after seeing them) | Rules alone: 12 `suspicious`. Rules + Apertus: 38 `suspicious`, 11 `uncertain`, 1 with no indicators |
+| 24 scam + 24 legitimate synthetic messages, with Apertus | Scams: 15 `suspicious`, 9 `uncertain`, 0 with no indicators; 0 false alarms |
 | 30 hard legitimate synthetic messages | 1 false alarm, 1 wrong warning match |
 
 False alarms on real legitimate mail have **not** been measured. Method, comparison with other models, and

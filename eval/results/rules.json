@@ -1,24 +1,24 @@
 {
  "score": {
-  "scam_suspicious": 6,
+  "scam_suspicious": 7,
   "scam_uncertain": 14,
-  "scam_missed": 4,
+  "scam_missed": 3,
   "scam_no_answer": 0,
   "legit_clear": 16,
   "legit_uncertain": 8,
   "legit_false_alarm": 0,
   "legit_no_answer": 0,
   "precision": 1.0,
-  "recall": 0.25,
-  "f1": 0.4
+  "recall": 0.29,
+  "f1": 0.45
  },
  "verdicts": {
   "s01": "suspicious",
   "s02": "suspicious",
   "s03": "suspicious",
-  "s04": "no_indicators_detected",
+  "s04": "uncertain",
   "s05": "uncertain",
-  "s06": "uncertain",
+  "s06": "suspicious",
   "s07": "no_indicators_detected",
   "s08": "uncertain",
   "s09": "uncertain",
