@@ -1,6 +1,6 @@
 # UI ↔ backend integration: what changed and how D1–D11 were answered
 
-**For Ebrima to review before merge.** Follows `CONTRACT_MAPPING.md`. Existing screens and styling are kept;
+Existing screens and styling are kept;
 demo (mock) mode still works when `NEXT_PUBLIC_API_BASE_URL` is unset.
 
 ## Run against the backend
@@ -67,4 +67,3 @@ Changed while combining, and why:
 - Analyst: token sign-in (kept in the tab's session storage) and "Draft with Apertus".
 
 German, French and Italian strings are machine translated and not reviewed by a native speaker.
-`CONTRIBUTING.md` and `API_PROPOSAL.md` were not changed.

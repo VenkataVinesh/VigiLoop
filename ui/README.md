@@ -98,7 +98,7 @@ result text is expected in the requested `language`.
 
 ## Files
 
-- `src/lib/api/types.ts` — **proposed** API contract (see `API_PROPOSAL.md`)
+- `src/lib/api/types.ts` — the types the screens use
 - `src/lib/api/client.ts` — demo/backend switch
 - `src/lib/mock/` — demo-mode analyzer + store (placeholder for backend logic)
 - `src/lib/demo/examples.ts` — synthetic demo messages (`.example` domains, RFC 5737 IPs)

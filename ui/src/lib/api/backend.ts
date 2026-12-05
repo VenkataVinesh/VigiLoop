@@ -1,6 +1,6 @@
 /**
  * Backend mode: translates between the UI's types (types.ts) and the FastAPI wire format.
- * This is the adapter proposed in CONTRACT_MAPPING.md; screens only ever see UI types.
+ * Screens only ever see UI types.
  */
 import { ApiError, type ApiErrorCode } from "./errors";
 import type {

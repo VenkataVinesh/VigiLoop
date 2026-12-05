@@ -124,7 +124,6 @@ reviewed by a native speaker. No submitted link is ever opened.
 | `ui/` | Next.js web app ([details](ui/README.md), [integration notes](ui/INTEGRATION.md)) |
 | `tests/`, `eval/`, `scripts/` | Tests, evaluation harnesses and count-only results, demo tools |
 | `MASTER.md` | Architecture, policy, evaluation, limits |
-| `PROJECT_CONTEXT.md`, `docs/` | Planning documents written before the build; where they differ, the code and `MASTER.md` are current |
 
 ## Team
 
