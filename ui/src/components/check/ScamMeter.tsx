@@ -97,8 +97,8 @@ export function ScamMeter({ verdict, score }: { verdict: Verdict; score: number 
         </text>
       </svg>
       <figcaption className="-mt-1 text-center">
-        {value != null && <span className="block font-slab text-4xl font-bold text-grey-900">{value}%</span>}
-        <span className="block text-xl font-bold text-grey-900">{label}</span>
+        {value != null && <span className="block font-slab text-5xl font-bold tracking-tight text-grey-900">{value}%</span>}
+        <span className="mt-1 block text-2xl font-bold text-grey-900">{label}</span>
       </figcaption>
     </figure>
   );

@@ -6,7 +6,7 @@ import { api } from "@/lib/api/client";
 import type { AnalysisResponse, LanguageCode } from "@/lib/api/types";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useErrorText } from "@/i18n/errorText";
-import { Button, Notice } from "../ui";
+import { Notice } from "../ui";
 import { CheckForm, type CheckFormValue } from "./CheckForm";
 import { MessageEvidence } from "./MessageEvidence";
 import { ShareButton } from "./ReportPanel";
@@ -39,6 +39,7 @@ export function CheckFlow() {
       language,
       has_screenshot: v.hasScreenshot,
       screenshot_ocr: v.ocr,
+      audio_transcript: v.audio,
     });
 
   async function run(v: CheckFormValue) {
@@ -74,12 +75,12 @@ export function CheckFlow() {
   }
 
   return (
-    <div className="mx-auto flex max-w-xl flex-col gap-8 px-5 py-10 sm:py-14">
+    <div className="mx-auto flex max-w-xl flex-col gap-10 px-5 py-12 sm:py-16">
       {state.kind === "form" ? (
         <>
-          <header>
-            <h1 className="text-3xl text-grey-900 sm:text-4xl">{t("check.title")}</h1>
-            <p className="mt-1 text-grey-600">{t("check.subtitle")}</p>
+          <header className="text-center">
+            <h1 className="text-4xl text-grey-900 sm:text-5xl">{t("check.title")}</h1>
+            <p className="mt-3 text-lg text-grey-600">{t("check.subtitle")}</p>
           </header>
           {state.error != null && (
             <Notice tone="danger" icon={TriangleAlert} title={t("error.title")}>
@@ -91,17 +92,24 @@ export function CheckFlow() {
           <CheckForm key={formKey} busy={state.busy} onSubmit={run} />
         </>
       ) : (
-        <>
+        <div className="flex animate-[rise-in_280ms_ease-out] flex-col gap-10">
           <VerdictResult
             result={state.result}
             focusKey={state.checkId}
-            action={<ShareButton key={state.checkId} result={state.result} submissionType={state.input.type} />}
+            action={
+              <ShareButton key={state.checkId} result={state.result} submissionType={state.input.type} file={state.input.file} />
+            }
           />
-          <MessageEvidence text={state.input.content} verdict={state.result.verdict} />
-          <Button variant="secondary" size="lg" icon={RotateCcw} onClick={reset} className="w-full">
+          <MessageEvidence text={state.input.content} verdict={state.result.verdict} marks={state.result.highlights} />
+          <button
+            type="button"
+            onClick={reset}
+            className="mx-auto inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-bold text-dark-blue transition-colors hover:bg-bluegrey-1"
+          >
+            <RotateCcw aria-hidden className="size-4" />
             {t("check.again")}
-          </Button>
-        </>
+          </button>
+        </div>
       )}
     </div>
   );

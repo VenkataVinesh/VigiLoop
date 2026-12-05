@@ -64,5 +64,9 @@
   "translation.demo": "Demo mode: these sentences were translated in advance by Apertus, with some corrections. Your message itself was not sent to Apertus.",
   "reason.knownScam": "It contains something TCS analysts have confirmed as a scam: “{title}”.",
   "match.knownDomain": "Links to a website in the TCS scam database: {domains}",
-  "match.knownPhone": "Contains a phone number in the TCS scam database: {phone}"
+  "match.knownPhone": "Contains a phone number in the TCS scam database: {phone}",
+  "reason.officialOnly": "All links and numbers in it belong to official organisations ({orgs}). Scammers can copy real addresses, so verify through the official channel if you are asked to do anything.",
+  "reason.keyNoneOfficial": "None of the {count} web addresses, phone numbers or senders in it belongs to an organisation in the TCS database.",
+  "reason.keyPartOfficial": "Only {matched} of the {count} web addresses, phone numbers or senders in it belong to an organisation in the TCS database.",
+  "reason.noKeyInfo": "It contains no web address, phone number or sender we could check against the TCS database."
 }

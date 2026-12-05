@@ -6,6 +6,7 @@
  * call Apertus, read screenshots or verify senders — and it says so in every response.
  * The real verdict engine lives in the backend.
  */
+import { TLDS } from "@/lib/reference/tlds";
 export type Category = "payment" | "credentials" | "delivery" | "urgency" | "prize" | "authority";
 
 /** Language-neutral link risk codes; the wording lives in src/i18n/engine/*.json ("risk.*"). */
@@ -32,10 +33,10 @@ const KEYWORDS: Record<Category, RegExp> = {
 const SHORTENERS = new Set(["bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "buff.ly", "cutt.ly", "rebrand.ly", "t.ly"]);
 const RISKY_TLDS = new Set(["top", "xyz", "icu", "click", "cfd", "sbs", "rest", "zip", "mov"]);
 
-const EMAIL_RE = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
+export const EMAIL_RE = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
 const PHONE_RE = /(?:\+|00)?\d[\d\s\-/().]{7,}\d/g;
-const IBAN_RE = /\b[A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){3,7}(?:\s?[A-Z0-9]{1,3})?\b/g;
-const URL_RE = /\b(?:https?:\/\/)?((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}|\d{1,3}(?:\.\d{1,3}){3})(?::\d+)?(\/[^\s<>"')]*)?/gi;
+export const IBAN_RE = /\b[A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){3,7}(?:\s?[A-Z0-9]{1,3})?\b/g;
+export const URL_RE = /\b(?:https?:\/\/)?((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}|\d{1,3}(?:\.\d{1,3}){3})(?::\d+)?(\/[^\s<>"')]*)?/gi;
 
 export interface ExtractedUrl {
   raw: string;
@@ -58,10 +59,31 @@ export interface Extraction {
   charCount: number;
 }
 
-function registeredDomain(host: string): string {
+// Common two-level public suffixes (a small stand-in for the Public Suffix List): example.com.au -> 3 labels.
+const TWO_LEVEL_SUFFIXES = new Set([
+  "co.uk", "org.uk", "ac.uk", "gov.uk", "com.au", "net.au", "org.au", "co.nz", "co.jp", "co.kr", "co.za",
+  "com.br", "com.mx", "com.ar", "com.tr", "com.cn", "com.hk", "com.sg", "com.my", "co.in", "co.id", "com.ng",
+]);
+
+export function registeredDomain(host: string): string {
   if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return host;
   const parts = host.toLowerCase().split(".");
-  return parts.slice(-2).join(".");
+  return parts.slice(TWO_LEVEL_SUFFIXES.has(parts.slice(-2).join(".")) ? -3 : -2).join(".");
+}
+
+// "report.2026.pdf" or "invoice.docx" look like web addresses but are file names.
+const FILE_ENDINGS = new Set(["pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "png", "jpg", "jpeg", "gif", "zip", "rar", "exe", "txt", "csv", "eml", "msg", "htm", "html", "js", "svg"]);
+const looksLikeFileName = (raw: string, host: string) =>
+  !/^https?:\/\//i.test(raw) && FILE_ENDINGS.has(host.split(".").pop() ?? "");
+
+/**
+ * True when a URL_RE match is really a web address: an IP address, or a host whose top-level domain
+ * exists (IANA list) and that is not a file name. Rejects "hans.nagelvoort", "invoice.pdf", "report.2026.docx".
+ */
+export function isWebAddress(raw: string, host: string): boolean {
+  const h = host.toLowerCase();
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(h)) return true;
+  return TLDS.has(h.split(".").pop() ?? "") && !looksLikeFileName(raw, h);
 }
 
 function urlRisks(raw: string, host: string): UrlRisk[] {
@@ -148,6 +170,8 @@ export function formatPhone(e164: string): string {
   if (e164.startsWith("+44") && e164.length === 13) return `+44 ${e164.slice(3, 7)} ${e164.slice(7)}`;
   const cc = ["1", "7"].includes(e164[1]) ? 1 : 2;
   const rest = e164.slice(1 + cc).match(/\d{1,3}/g) ?? [];
+  // Never end on a lone digit: "956 660 512 8" -> "956 660 5128".
+  if (rest.length > 1 && rest[rest.length - 1].length === 1) rest.splice(-2, 2, rest[rest.length - 2] + rest[rest.length - 1]);
   return `${e164.slice(0, 1 + cc)} ${rest.join(" ")}`;
 }
 
@@ -163,8 +187,8 @@ export function extract(content: string): Extraction {
   for (const m of withoutIbans.matchAll(URL_RE)) {
     const raw = m[0];
     const host = m[1].toLowerCase();
-    // Skip things like "CHF 2.95" (no letters in TLD are matched anyway) and duplicates.
-    if (seen.has(raw.toLowerCase())) continue;
+    // Skip things like "CHF 2.95" (no letters in TLD are matched anyway), file names and duplicates.
+    if (seen.has(raw.toLowerCase()) || !isWebAddress(raw, host)) continue;
     seen.add(raw.toLowerCase());
     urls.push({
       raw,
@@ -228,7 +252,7 @@ export function flagSpans(text: string, officialKeys: ReadonlySet<string> = new 
   for (const m of text.matchAll(new RegExp(URL_RE.source, "gi"))) {
     const start = m.index;
     const end = start + m[0].length;
-    if (!free(start, end)) continue;
+    if (!free(start, end) || !isWebAddress(m[0], m[1])) continue;
     const host = m[1].toLowerCase();
     spans.push({
       start,

@@ -22,6 +22,8 @@ export const LOW_CONFIDENCE = 75;
 export function useScreenshotOcr() {
   const [state, setState] = useState<ShotState>({ kind: "empty" });
   const job = useRef(0);
+  /** The image itself, kept in memory only, in case the member later shares it with a report. */
+  const imageBlob = useRef<Blob | null>(null);
 
   // Release the local preview when the screenshot changes or the form unmounts.
   const url = "url" in state ? state.url : null;
@@ -35,6 +37,7 @@ export function useScreenshotOcr() {
       return null;
     }
     const u = URL.createObjectURL(image);
+    imageBlob.current = image;
     setState({ kind: "working", url: u, stage: "preparing", percent: 0 });
     try {
       const r = await readScreenshot(image, (p) => {
@@ -55,6 +58,7 @@ export function useScreenshotOcr() {
   }
 
   function clear() {
+    imageBlob.current = null;
     job.current++;
     setState({ kind: "empty" });
   }
@@ -78,5 +82,5 @@ export function useScreenshotOcr() {
     }
   }
 
-  return { state, load, clear, info, hasImage: url !== null };
+  return { state, load, clear, info, hasImage: url !== null, file: () => imageBlob.current };
 }

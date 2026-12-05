@@ -243,7 +243,20 @@
         "reason": "more natural wording; 'eingegeben', as in ev.ocr.detail",
         "by": "Claude review in Ebrima's session (not a native-speaker review)"
       }
-    ]
+    ],
+    "claude_translations": {
+      "keys": [
+        "match.knownDomain",
+        "match.knownPhone",
+        "reason.keyNoneOfficial",
+        "reason.keyPartOfficial",
+        "reason.knownScam",
+        "reason.noKeyInfo",
+        "reason.officialOnly"
+      ],
+      "by": "Claude (AI assistant) in William's session, 2026-12-04. Not Apertus, not a native-speaker review.",
+      "note": "These keys have no source hash, so `npm run translate:ui -- --missing-only` replaces them with Apertus output."
+    }
   },
   "messages": {
     "cat.payment": "eine Zahlung",
@@ -308,6 +321,13 @@
     "match.domain": "Links zur gleichen Website wie in der Warnung: {domains}",
     "match.pattern": "Gleiche Art von Anfrage wie in der Warnung: {pattern}",
     "share.pattern": "Erwähnt {categories}",
-    "translation.demo": "Demo-Modus: Diese Sätze wurden im Voraus von Apertus übersetzt und teilweise korrigiert. Ihre Nachricht selbst wurde nicht an Apertus gesendet."
+    "translation.demo": "Demo-Modus: Diese Sätze wurden im Voraus von Apertus übersetzt und teilweise korrigiert. Ihre Nachricht selbst wurde nicht an Apertus gesendet.",
+    "reason.knownScam": "Sie enthält etwas, das TCS-Analysten als Betrug bestätigt haben: «{title}».",
+    "match.knownDomain": "Verlinkt auf eine Website in der TCS-Betrugsdatenbank: {domains}",
+    "match.knownPhone": "Enthält eine Telefonnummer aus der TCS-Betrugsdatenbank: {phone}",
+    "reason.officialOnly": "Alle Links und Nummern darin gehören offiziellen Organisationen ({orgs}). Betrüger können echte Adressen kopieren: Prüfen Sie über den offiziellen Kanal, falls Sie zu etwas aufgefordert werden.",
+    "reason.keyNoneOfficial": "Keine der {count} Webadressen, Telefonnummern oder Absender darin gehört zu einer Organisation in der TCS-Datenbank.",
+    "reason.keyPartOfficial": "Nur {matched} der {count} Webadressen, Telefonnummern oder Absender darin gehören zu einer Organisation in der TCS-Datenbank.",
+    "reason.noKeyInfo": "Sie enthält keine Webadresse, Telefonnummer und keinen Absender, die wir mit der TCS-Datenbank abgleichen konnten."
   }
 }

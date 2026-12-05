@@ -22,20 +22,20 @@ export function VerdictResult({ result, focusKey, action }: { result: AnalysisRe
   }, [focusKey]);
 
   return (
-    <section ref={sectionRef} aria-labelledby="verdict-heading" className="flex scroll-mt-24 flex-col gap-6">
+    <section ref={sectionRef} aria-labelledby="verdict-heading" className="flex scroll-mt-24 flex-col gap-8">
       <h2 id="verdict-heading" ref={headingRef} tabIndex={-1} className="sr-only">
         {t(`verdict.${result.verdict}.title` as MessageKey)}
       </h2>
 
       <div className="flex flex-col items-center gap-3 text-center">
         <ScamMeter verdict={result.verdict} score={result.scam_score} />
-        <p className="max-w-md text-grey-700">{t(`verdict.${result.verdict}.summary` as MessageKey)}</p>
+        <p className="max-w-md text-lg text-grey-600">{t(`verdict.${result.verdict}.summary` as MessageKey)}</p>
       </div>
 
-      <div className="flex flex-col gap-4 rounded-tcs-lg bg-grey-900 px-5 py-5 text-white">
+      <div className="flex flex-col gap-5 rounded-[20px] bg-grey-900 px-6 py-6 text-white shadow-tcs-lg">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-tcs-yellow">{t("result.nextAction")}</p>
-          <p className="mt-1 text-lg font-bold leading-snug">{result.next_action}</p>
+          <p className="mt-2 text-xl font-bold leading-snug">{result.next_action}</p>
         </div>
         {result.matched_alert && (
           <p className="flex items-start gap-2 text-[0.95rem] font-bold text-tcs-yellow">

@@ -77,6 +77,22 @@ export interface ScreenshotOcr {
   edited_by_member: boolean;
 }
 
+/**
+ * PROPOSED (new): how a phone-call recording was turned into text. The UI server sends the recording to
+ * ElevenLabs Speech-to-Text; only the resulting text (checked by the member) is in `content`.
+ */
+export interface AudioTranscript {
+  engine: "elevenlabs";
+  /** ElevenLabs model, e.g. "scribe_v2"; "demo" for a synthetic transcript without a recording. */
+  model: string;
+  /** transcribed · no_text: nothing recognisable · failed: transcription did not run · demo: synthetic */
+  status: "transcribed" | "no_text" | "failed" | "demo";
+  /** Language ElevenLabs detected (ISO 639), when transcribed. */
+  language_code?: string;
+  /** True if the member changed the text before checking. */
+  edited_by_member: boolean;
+}
+
 export interface AnalysisRequest {
   submission_type: SubmissionType;
   /** Text typed/pasted by the member; for screenshots, the text read on the device, as checked by the member. */
@@ -87,6 +103,14 @@ export interface AnalysisRequest {
   has_screenshot?: boolean;
   /** Present when has_screenshot is true and on-device text recognition was attempted. */
   screenshot_ocr?: ScreenshotOcr;
+  /** PROPOSED: present for phone calls when a recording was added. */
+  audio_transcript?: AudioTranscript;
+}
+
+export interface Highlight {
+  start: number;
+  end: number;
+  kind: string;
 }
 
 export interface AnalysisResponse {
@@ -98,6 +122,15 @@ export interface AnalysisResponse {
    * ("can't judge yet": the meter shows no needle). Absent or null = the engine gives no number.
    */
   scam_score?: number | null;
+  /** PROPOSED: which step of the Verdict Engine decided (server backend only). */
+  engine_path?: "db_scam" | "key_info" | "llm" | "rules" | "rules_fallback";
+  /**
+   * PROPOSED: where to mark the member's own message, as character offsets into the text that was
+   * checked. kind "official" is shown in green, every other kind in red; kind names a flag.* label.
+   */
+  highlights?: Highlight[];
+  /** PROPOSED: how many of the message's domains / phone numbers / senders the database vouches for. */
+  key_info_match?: { official: number; total: number };
   /** Why the verdict was reached — short, plain-language sentences. */
   reasons: string[];
   /** Exactly one practical next action. */
@@ -214,6 +247,8 @@ export interface KeyInfoReport {
   /** Detected language of the reported message, or "unknown". */
   language: string;
   created_at: string;
+  /** PROPOSED: the original screenshot or recording the member shared, if any (fetch it separately). */
+  attachment: { kind: "screenshot" | "recording"; mime: string } | null;
   /** The other key information shared in the same report. */
   other_indicators: Indicator[];
 }
@@ -235,6 +270,8 @@ export interface KeyInfo {
   report_count: number;
   last_seen?: string;
   channels: SubmissionType[];
+  /** What the linked reports ask for, e.g. ["delivery", "payment"]: the kinds seen in at least half of them. */
+  request_categories: string[];
   languages: string[];
   /** Member reports that contain it, newest first. */
   reports: KeyInfoReport[];

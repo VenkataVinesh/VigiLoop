@@ -171,7 +171,20 @@
         "reason": "'leur' did not agree with singular 'l'expéditeur'",
         "by": "Claude review in Ebrima's session (not a native-speaker review)"
       }
-    ]
+    ],
+    "claude_translations": {
+      "keys": [
+        "match.knownDomain",
+        "match.knownPhone",
+        "reason.keyNoneOfficial",
+        "reason.keyPartOfficial",
+        "reason.knownScam",
+        "reason.noKeyInfo",
+        "reason.officialOnly"
+      ],
+      "by": "Claude (AI assistant) in William's session, 2026-12-04. Not Apertus, not a native-speaker review.",
+      "note": "These keys have no source hash, so `npm run translate:ui -- --missing-only` replaces them with Apertus output."
+    }
   },
   "messages": {
     "cat.payment": "un paiement",
@@ -236,6 +249,13 @@
     "match.domain": "Liens vers le même site web que l'avertissement : {domains}",
     "match.pattern": "Même type de demande que l'avertissement : {pattern}",
     "share.pattern": "Mentionne {categories}",
-    "translation.demo": "Mode démo : ces phrases ont été traduites à l'avance par Apertus, avec quelques corrections. Votre message lui-même n'a pas été envoyé à Apertus."
+    "translation.demo": "Mode démo : ces phrases ont été traduites à l'avance par Apertus, avec quelques corrections. Votre message lui-même n'a pas été envoyé à Apertus.",
+    "reason.knownScam": "Il contient un élément que les analystes du TCS ont confirmé comme arnaque : « {title} ».",
+    "match.knownDomain": "Renvoie vers un site web de la base de données d'arnaques du TCS : {domains}",
+    "match.knownPhone": "Contient un numéro de téléphone de la base de données d'arnaques du TCS : {phone}",
+    "reason.officialOnly": "Tous les liens et numéros qu'il contient appartiennent à des organisations officielles ({orgs}). Les escrocs peuvent copier de vraies adresses : vérifiez par le canal officiel si l'on vous demande d'agir.",
+    "reason.keyNoneOfficial": "Aucune des {count} adresses web, numéros ou expéditeurs qu'il contient n'appartient à une organisation de la base de données du TCS.",
+    "reason.keyPartOfficial": "Seuls {matched} des {count} adresses web, numéros ou expéditeurs qu'il contient appartiennent à une organisation de la base de données du TCS.",
+    "reason.noKeyInfo": "Il ne contient aucune adresse web, aucun numéro ni expéditeur que nous puissions comparer avec la base de données du TCS."
   }
 }

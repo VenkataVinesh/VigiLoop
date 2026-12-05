@@ -30,7 +30,10 @@ import type {
   Verdict,
 } from "@/lib/api/types";
 import { ApiError } from "@/lib/api/errors";
-import { TCS_OFFICIAL, TCS_OFFICIAL_KEYS, keyId } from "@/lib/reference/tcsOfficial";
+import { OFFICIAL_KEYS } from "@/lib/reference/officialContacts";
+import { buildKeyInfo, displayValue, keyRefs } from "@/lib/keyInfo";
+import { renderSyntheticScreenshot } from "@/lib/demo/syntheticScreenshot";
+import { type AttachmentKind, type StoredAttachment, clearAttachments, getAttachment, putAttachment } from "./attachments";
 import { type Category, corePattern, domainsOf, extract, formatPhone, type UrlRisk } from "./analyzer";
 import { type EngineKey, type EngineText, engineText, englishText } from "./engineText";
 
@@ -48,6 +51,8 @@ interface StoredReport {
   pattern: Category[];
   shared_indicators: Indicator[];
   created_at: string;
+  /** The original screenshot or recording, if the member shared it (file itself in IndexedDB). */
+  attachment?: { kind: AttachmentKind; mime: string; name: string };
 }
 
 interface StoredAlert extends Alert {
@@ -121,6 +126,7 @@ export function onDemoDataChange(cb: () => void): () => void {
 export function resetDemoData() {
   pending.clear();
   save(emptyState());
+  void clearAttachments().catch(() => {});
 }
 
 const id = (prefix: string) => `${prefix}_${crypto.randomUUID().slice(0, 8)}`;
@@ -168,22 +174,6 @@ function matchAlert(
 }
 
 // ---------------------------------------------------------------- key information + scam database
-
-interface KeyRef {
-  id: string;
-  type: "domain" | "phone";
-  value: string;
-}
-
-/** Key information of one report: its link domains and phone numbers. No wording or patterns. */
-function keyRefs(domains: string[], phones: string[] = []): KeyRef[] {
-  return [
-    ...domains.map((d): KeyRef => ({ id: keyId("domain", d), type: "domain", value: d })),
-    ...phones.map((p): KeyRef => ({ id: keyId("phone", p), type: "phone", value: p })),
-  ];
-}
-
-const displayValue = (k: { type: "domain" | "phone"; value: string }) => (k.type === "phone" ? formatPhone(k.value) : k.value);
 
 /** Does this message contain a domain or phone number that an analyst put in the scam database? */
 function matchKnownScam(T: EngineText, domains: string[], phones: string[], state: DemoState): MatchedAlert | null {
@@ -485,7 +475,8 @@ function toCampaign(group: StoredReport[], state: DemoState): Campaign {
   };
 }
 
-export async function report(req: ReportRequest): Promise<ReportResponse> {
+/** `attachment`: the original screenshot or recording, shared with TCS staff together with the report. */
+export async function report(req: ReportRequest, attachment?: StoredAttachment): Promise<ReportResponse> {
   await pause();
   if (!req.consent?.share_minimized_report) throw new ApiError("consent_required", "Consent is required to share a report.");
   const a = pending.get(req.analysis_id);
@@ -503,6 +494,14 @@ export async function report(req: ReportRequest): Promise<ReportResponse> {
     shared_indicators: a.shareable_indicators,
     created_at: now(),
   };
+  if (attachment) {
+    try {
+      await putAttachment(stored.report_id, attachment);
+      stored.attachment = { kind: attachment.kind, mime: attachment.blob.type, name: attachment.name };
+    } catch {
+      // Browser storage refused the file: the report is still shared, without it.
+    }
+  }
   state.reports.push(stored);
 
   // Keep approved alerts' report counts in step with their (growing) clusters.
@@ -585,59 +584,17 @@ export async function listAlerts(): Promise<Alert[]> {
 
 // ---------------------------------------------------------------- staff portal: key information
 
-/**
- * Analyst-facing (English). Every domain and phone number from shared reports, plus every database entry:
- * official TCS contacts (positive samples) and analyst-added scam entries (negative samples).
- */
 export async function listKeyInfo(): Promise<KeyInfoListResponse> {
   await pause();
   const state = load();
-  const byId = new Map<string, { ref: KeyRef; reports: StoredReport[] }>();
-  const entry = (ref: KeyRef) => byId.get(ref.id) ?? byId.set(ref.id, { ref, reports: [] }).get(ref.id)!;
-
-  for (const r of state.reports) for (const ref of keyRefs(r.domains, r.phones)) entry(ref).reports.push(r);
-  for (const o of TCS_OFFICIAL) entry({ id: keyId(o.type, o.value), type: o.type, value: o.value });
-  for (const id of Object.keys(state.scam_db)) {
-    const [type, value] = [id.slice(0, id.indexOf(":")), id.slice(id.indexOf(":") + 1)] as ["domain" | "phone", string];
-    entry({ id, type, value });
-  }
-
-  const items: KeyInfo[] = [...byId.values()].map(({ ref, reports }) => {
-    const sorted = [...reports].sort((a, b) => b.created_at.localeCompare(a.created_at));
-    const official = TCS_OFFICIAL.find((o) => keyId(o.type, o.value) === ref.id);
-    const scam = state.scam_db[ref.id];
-    return {
-      key_id: ref.id,
-      type: ref.type,
-      value: displayValue(ref),
-      label: official ? "official" : scam ? "scam" : null,
-      description: official?.description,
-      source_url: official?.source_url,
-      added_at: scam?.added_at,
-      analyst_note: scam?.note,
-      report_count: sorted.length,
-      last_seen: sorted[0]?.created_at,
-      channels: [...new Set(sorted.map((r) => r.submission_type))],
-      languages: [...new Set(sorted.map((r) => r.language_hint).filter((l) => l !== "unknown"))],
-      reports: sorted.map((r) => ({
-        report_id: r.report_id,
-        submission_type: r.submission_type,
-        language: r.language_hint,
-        created_at: r.created_at,
-        other_indicators: keyRefs(r.domains, r.phones)
-          .filter((k) => k.id !== ref.id)
-          .map((k): Indicator => ({ type: k.type, value: displayValue(k) })),
-      })),
-    };
-  });
-  return { items };
+  return { items: buildKeyInfo(state.reports, state.scam_db) };
 }
 
 export async function decideKeyInfo(keyIdToAdd: string, req: KeyInfoDecisionRequest): Promise<KeyInfo> {
   await pause();
   const state = load();
-  if (TCS_OFFICIAL_KEYS.has(keyIdToAdd)) {
-    throw new ApiError("official_entry", "This is an official TCS contact and cannot be marked as a scam.");
+  if (OFFICIAL_KEYS.has(keyIdToAdd)) {
+    throw new ApiError("official_entry", "This is an official contact and cannot be marked as a scam.");
   }
   if (!state.reports.some((r) => keyRefs(r.domains, r.phones).some((k) => k.id === keyIdToAdd))) {
     throw new ApiError("indicator_not_found", "This information is no longer in any report.");
@@ -663,9 +620,19 @@ export async function health(): Promise<HealthResponse> {
  * Demo only: share the synthetic examples as if members had checked and reported them, so the staff
  * portal has something to show. Goes through the same analyze → report path as a member would.
  */
-export async function seedDemoReports(examples: { content: string; type: SubmissionType }[]) {
+export async function seedDemoReports(examples: { content: string; type: SubmissionType; sender?: string }[]) {
   for (const ex of examples) {
     const a = await analyze({ submission_type: ex.type, content: ex.content, language: "en" });
-    await report({ analysis_id: a.analysis_id, consent: { share_minimized_report: true, consent_text_version: "demo-seed" } });
+    // Synthetic screenshot drawn in the browser; phone calls have no recording in the demo.
+    const shot =
+      ex.type === "call_description"
+        ? undefined
+        : { kind: "screenshot" as const, blob: await renderSyntheticScreenshot(ex.content, ex.sender ?? "Unknown"), name: "screenshot.png" };
+    await report({ analysis_id: a.analysis_id, consent: { share_minimized_report: true, consent_text_version: "demo-seed" } }, shot);
   }
+}
+
+/** The original file shared with a report, or null if the member shared none. */
+export async function reportAttachment(reportId: string): Promise<StoredAttachment | null> {
+  return (await getAttachment(reportId)) ?? null;
 }
