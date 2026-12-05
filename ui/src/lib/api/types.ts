@@ -1,9 +1,6 @@
 /**
- * VigiLoop API types — PROPOSED by the UI (Ebrima), NOT yet agreed with the backend (Venkat).
- *
- * Endpoints come from PROJECT_CONTEXT.md §E. Field names below are the UI's proposal;
- * replace them with docs/API_CONTRACT.md once it is agreed. Keep this the single place
- * where the wire format is defined so a contract change touches one file.
+ * VigiLoop UI types. backend.ts translates between these and the FastAPI wire format, so a contract
+ * change touches these two files.
  */
 
 export type Verdict = "suspicious" | "uncertain" | "no_indicators_detected";

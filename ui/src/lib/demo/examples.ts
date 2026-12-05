@@ -3,7 +3,7 @@
  * Links use the reserved `.example` TLD (RFC 2606) and the 203.0.113.0/24 documentation
  * range (RFC 5737), so nothing here points at a real website.
  *
- * Demo story (PROJECT_CONTEXT.md §C):
+ * Demo story:
  *   1–3  related parcel-fee messages in three languages → report each → candidate campaign
  *   4    a differently worded message (new domain, French) → matches the APPROVED warning
  *   5    a legitimate-looking delivery notice → must NOT match the warning
