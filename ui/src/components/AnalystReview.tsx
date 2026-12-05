@@ -22,6 +22,7 @@ import type { Campaign, CampaignStatus } from "@/lib/api/types";
 import { formatDateTime, useApiData } from "@/lib/useApiData";
 import { useI18n, type MessageKey } from "@/i18n/I18nProvider";
 import { useErrorText } from "@/i18n/errorText";
+import { Rehearsal } from "./Rehearsal";
 import { Badge, Button, Card, IconCircle, Notice, type Tone } from "./ui";
 
 const STATUS_TONE: Record<CampaignStatus, Tone> = { candidate: "orange", held: "blue", approved: "green", rejected: "neutral" };
@@ -135,6 +136,17 @@ function CampaignCard({ c }: { c: Campaign }) {
                 {draftSource && t(draftSource === "apertus" ? "analyst.aiDraftDone" : "analyst.aiDraftFallback")}
               </span>
             </div>
+          )}
+          {apiMode === "backend" && (
+            <Rehearsal
+              campaignId={c.campaign_id}
+              draft={title === c.draft_alert.title && advice === c.draft_alert.advice ? null : { title, advice }}
+              onUseWording={(w) => {
+                setTitle(w.title);
+                setAdvice(w.advice);
+                setDraftSource(null);
+              }}
+            />
           )}
           <label htmlFor={ids.title} className="text-sm font-bold">
             {t("analyst.draftTitle")}

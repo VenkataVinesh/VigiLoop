@@ -87,6 +87,9 @@ Open http://localhost:3000. Without `ui/.env.local` the UI runs in a clearly lab
 
 All demo messages are synthetic.
 
+The analyst can also **rehearse** a candidate: Apertus imagines how 30 synthetic members would react, tests the
+warning on those at risk and rewrites it once. It is advisory, not a measurement ([details](MASTER.md)).
+
 ### Tests
 
 ```powershell

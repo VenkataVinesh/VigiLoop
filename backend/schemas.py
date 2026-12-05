@@ -99,6 +99,13 @@ class AlertText(Strict):
     advice: str = Field(min_length=3, max_length=500)
 
 
+class RehearsalRequest(Strict):
+    # Optional example of the message. Masked before use, sent to the model for this run only, never stored.
+    sample: str = Field(default="", max_length=MAX_TEXT)
+    allow_domain_lookup: StrictBool = False
+    warning: AlertText | None = None  # the analyst's current draft, tested as written
+
+
 class DecisionRequest(Strict):
     decision: Literal["approve", "reject", "hold"]
     reason: str = Field(default="", max_length=500)

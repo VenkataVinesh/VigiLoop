@@ -163,6 +163,13 @@ def draft_facts(db, campaign_id: str) -> tuple[dict, dict]:
     return facts, _template(common)
 
 
+def published_overlap(db, campaign_id: str) -> list[str]:
+    """Titles of approved warnings that already name an address, number or account seen in this campaign."""
+    seen = set(_common_indicators(_members(db, campaign_id)))
+    return [row["title"] for row in db.execute("SELECT * FROM alerts WHERE campaign_id<>?", (campaign_id,))
+            if seen & set(json.loads(row["indicators"]))]
+
+
 def decide(db, campaign_id: str, decision: str, reason: str, alert: dict | None = None) -> dict:
     db.execute("BEGIN IMMEDIATE")
     row = db.execute("SELECT status FROM campaigns WHERE id=?", (campaign_id,)).fetchone()

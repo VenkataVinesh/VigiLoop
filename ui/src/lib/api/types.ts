@@ -170,6 +170,30 @@ export interface ReportResponse {
 
 // ---------- GET /api/v1/campaigns ----------
 
+export type PersonaAction = "ignore" | "check" | "engage" | "comply";
+
+/** Imagined reactions of synthetic personas: an aid to the analyst's judgement, not a measurement. */
+export interface Rehearsal {
+  answered: number;
+  counts: Record<PersonaAction, number>;
+  age_bands: { band: string; answered: number; at_risk: number }[];
+  at_risk: number;
+  still_at_risk: number;
+  priority: "high" | "medium" | "low";
+  warning: { title: string; advice: string; source: "analyst" | "apertus" | "template" | "rewritten" } | null;
+  address_findings: string[];
+  published_overlap: string[];
+  personas: {
+    id: string;
+    age_band: string;
+    profile: string;
+    action: PersonaAction;
+    reason: string;
+    after_warning: PersonaAction | null;
+  }[];
+  steps: { id: string; status: "done" | "skipped" | "failed"; count?: number; answered?: number; remaining?: number }[];
+}
+
 export type CampaignStatus = "candidate" | "held" | "approved" | "rejected";
 
 export interface Campaign {

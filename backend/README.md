@@ -76,6 +76,11 @@ your key). Architecture, results and limits: [MASTER.md](../MASTER.md#evaluation
 - `verdict`: `suspicious`, `uncertain`, `no_indicators_detected`. Never show a "safe" state.
 - Errors: `{"error": {"code", "message"}}`. CORS allows any `localhost` port.
 
+## Analyst rehearsal
+
+`POST /api/v1/campaigns/{id}/rehearsal` (analyst token) with `{"sample": "", "allow_domain_lookup": false,
+"warning": null}`. Several model calls, about a minute. Returns imagined persona reactions; stores nothing.
+
 ## Limitations
 
 - Keyword rules: English, with partial German, French and Italian. Easy to evade by rewording.
