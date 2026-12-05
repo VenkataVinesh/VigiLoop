@@ -491,3 +491,11 @@ def test_delivery_fee_through_an_unofficial_link(client, text):
 def test_delivery_fee_rule_leaves_official_and_linkless_notices_alone():
     for text in ("Pay the parcel fee at https://www.post.ch/pay", "Your delivery fee is due, pay it at the counter."):
         assert "delivery_fee_link" not in normalize("sms", text).signals
+
+
+def test_refund_policy_footer_is_not_a_reward_lure(client):
+    receipt = ("Your trial will end on 4 Mar 2027. You will be charged the subscription cost unless cancelled. "
+               "View the Google Play Refund Policy and the Terms of Service.")
+    assert analyse(client, receipt, channel="email")["verdict"] != "suspicious"
+    lure = "You are owed a refund of CHF 120. Claim it today: https://refund-ch.example/claim"
+    assert analyse(client, lure)["verdict"] == "suspicious"

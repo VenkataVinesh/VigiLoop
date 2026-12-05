@@ -102,7 +102,8 @@ Separate from the trend watch above, which lists individual announcements for a 
 view counts patterns across many feeds and prepares warnings that are matched against member checks.
 
 Public feeds from 14 Swiss, Austrian, French, Italian, EU, UK and US agencies (`backend/intel/sources.json`)
-are fetched daily. Only those addresses are ever fetched; no link inside them is opened. Each item keeps its
+are fetched when an analyst presses Refresh, or on a schedule if
+`INTEL_REFRESH_HOURS` is above 0. Only those addresses are ever fetched; no link inside them is opened. Each item keeps its
 title, link and date and gets tags from a fixed list (scam type, channel, technique, target, country, "now" or
 "outlook"): keyword rules always, Apertus for recent items when enabled. Trends are plain counts: last 30 days
 against the 90 before, number of agencies and countries, "close to Switzerland" (seen in DE, AT, FR, IT or LI

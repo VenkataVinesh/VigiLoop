@@ -5,8 +5,9 @@ import { useI18n, type MessageKey } from "@/i18n/I18nProvider";
 
 /**
  * TCS scam meter (challenge brief, "a scam meter that shows how sure we are").
- * The needle only has fixed positions, one per kind of evidence: no number is shown because the
- * engine computes no probability. "Can't judge yet" has no needle. The meter never says "safe".
+ * The score is placed on the TCS bands by the kind of evidence, and moves within its band with the
+ * number of warning signs found. It is a score, not a measured probability. "Can't judge yet" has no
+ * needle and no number. The meter never says "safe".
  */
 export type MeterLevel = "none" | "suspicious" | "known" | "unknown";
 
@@ -18,10 +19,20 @@ export function meterLevel({ verdict, matched_alert }: Pick<AnalysisResponse, "v
 }
 
 const BANDS: { level: Exclude<MeterLevel, "unknown">; from: number; to: number; color: string }[] = [
-  { level: "none", from: 0, to: 32, color: "var(--bluegrey-3)" },
-  { level: "suspicious", from: 34, to: 66, color: "var(--tcs-yellow)" },
-  { level: "known", from: 68, to: 100, color: "var(--orange)" },
+  { level: "none", from: 0, to: 29, color: "var(--bluegrey-3)" },
+  { level: "suspicious", from: 31, to: 69, color: "var(--tcs-yellow)" },
+  { level: "known", from: 71, to: 100, color: "var(--orange)" },
 ];
+
+/** No indications 10; suspicious 40–65; repeat of an approved warning 80–95. */
+export function meterScore(result: Pick<AnalysisResponse, "verdict" | "matched_alert" | "reasons">): number | null {
+  const level = meterLevel(result);
+  const signs = Math.max(1, result.reasons.filter((r) => !r.startsWith("Apertus:")).length);
+  if (level === "none") return 10;
+  if (level === "suspicious") return Math.min(65, 40 + 5 * (signs - 1));
+  if (level === "known") return Math.min(95, 80 + 5 * (signs - 1));
+  return null;
+}
 
 const CX = 120;
 const CY = 114;
@@ -43,8 +54,8 @@ function arc(from: number, to: number) {
 export function ScamMeter({ result }: { result: AnalysisResponse }) {
   const { t } = useI18n();
   const level = meterLevel(result);
-  const band = BANDS.find((b) => b.level === level);
-  const tip = band ? point((band.from + band.to) / 2, R - STROKE / 2 - 8) : null;
+  const score = meterScore(result);
+  const tip = score === null ? null : point(score, R - STROKE / 2 - 8);
 
   return (
     <figure className="flex flex-col items-center">
@@ -73,7 +84,10 @@ export function ScamMeter({ result }: { result: AnalysisResponse }) {
       </svg>
       <figcaption className="mt-1 text-center">
         <span className="sr-only">{t("meter.name")}: </span>
-        <span className="block font-slab text-2xl font-bold text-grey-900">{t(`meter.${level}` as MessageKey)}</span>
+        <span className="block font-slab text-2xl font-bold text-grey-900">
+          {score === null ? "" : `${score}% · `}
+          {t(`meter.${level}` as MessageKey)}
+        </span>
         <span className="block text-xs text-grey-600">{t("meter.note")}</span>
       </figcaption>
     </figure>

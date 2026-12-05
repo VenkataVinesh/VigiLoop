@@ -40,7 +40,7 @@ another language with a new address (shown as a *possible* match).
 
 ## Screens
 
-**Member: one screen, a meter without invented percentages, and what to do now**
+**Member: one screen, a scam meter on the TCS scale, and what to do now**
 
 <p align="center"><img src="docs/screenshots/member-check.jpg" width="720" alt="Check result: warning signs found, what to do now, and what sharing would include"></p>
 
@@ -111,7 +111,8 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
 Set `ANALYST_TOKEN` in `.env`. For AI features also set the model key, base URL and model name
-([settings](backend/README.md)). Without a key the rules still work.
+([settings](backend/README.md)). No key is included in this repository. Without one the rules and the demo loop
+still work; the Apertus reading, possible matches, the rehearsal and machine translation need a key.
 
 ```powershell
 .\.venv\Scripts\python -m uvicorn backend.main:app --port 8000
@@ -131,7 +132,7 @@ Open http://localhost:3000. Without `ui/.env.local` the app runs in a clearly la
 
 1. On `/`, open **Demo examples**. Check examples 1, 2 and 3 and share each report.
 2. On `/analyst` (linked in the footer), enter your token, draft the warning, edit it and approve.
-3. Check example 4, a French variant with a new address (tick the Apertus box for the possible match), then open `/alerts`.
+3. Check example 4, a French variant with a new address (with a model key, tick the Apertus box for a possible match), then open `/alerts`.
 4. On `/analyst/trends`, prepare a warning from a trend and publish it. Use specific watch words.
 
 ### Tests
@@ -166,6 +167,13 @@ runs predate the final hardening pass. The mails are not part of this repository
 | 40 scam + 40 legitimate sealed synthetic messages, rules + Apertus | Scams: 13 suspicious, 26 uncertain, 1 with no indicators. Legitimate: 3 flagged, 22 uncertain, 15 clear |
 | 4,493 deduplicated legitimate English SMS (UCI), rules only | 0 false alarms, 1,476 uncertain |
 
+### Real official emails (one inbox, 5 December)
+
+11 genuine emails (Google security alert, Google Play receipts, GitHub receipt, PayPal, LinkedIn, the event
+organisers). Rules + Apertus: 0 suspicious, 9 uncertain, 2 no indicators. Before a fix found in this test
+(“Refund Policy” in a footer counted as a refund lure), 3 were marked suspicious. Single run, small sample,
+fix made after seeing these emails; the model's judgement can vary between runs.
+
 Reading: VigiLoop rarely clears a scam, but is often unsure. Tuning on the development set did not change the
 scam verdicts on the sealed set. False alarms on real legitimate **email** have not been measured.
 Full method, intervals and model comparison: [`MASTER.md`](MASTER.md#evaluation) ·
@@ -178,7 +186,9 @@ Full method, intervals and model comparison: [`MASTER.md`](MASTER.md#evaluation)
   not the message. Screenshots are read in the browser.
 - **Submitted content is hostile data:** no submitted link is ever opened or fetched.
 - **Human in the loop:** no warning is published without an analyst.
-- **No false certainty:** no “safe” verdict and no invented probability.
+- **No false certainty:** no “safe” verdict. The meter shows a score on the TCS bands (0–30 no indications,
+  30–70 suspicious, 70–100 very likely a scam, or “can't judge yet” with no number). The score follows the
+  kind and number of warning signs found; it is not a measured probability.
 
 ## Limits
 

@@ -75,7 +75,7 @@
   "meter.suspicious": "Warning signs found",
   "meter.known": "Matches a known scam wave",
   "meter.unknown": "Can't judge yet",
-  "meter.note": "The meter shows what we found. It is not a probability.",
+  "meter.note": "A score from the warning signs found, on the TCS scale (0–30 no indications, 30–70 suspicious, 70–100 very likely a scam). It is not a measured probability.",
 
   "result.nextAction": "What to do now",
   "result.why": "Why we say this",

@@ -71,7 +71,7 @@ CONTEXT_SIGNALS = {
                          r"\bsuspended\b|\bblocked\b|\bfinal (?:notice|warning)\b|\bexpires?\b|\bact now\b|"
                          r"\blegal action\b|\bsofort\b|\bdringend\b|\bgesperrt\b|\bimmédiatement\b|\bbloqué\b|"
                          r"\bsubito\b|\bbloccato\b|\b(?:innert|innerhalb(?: von)?) \d+ ?(?:stunden|tagen?)\b",
-    "reward_lure": r"\byou(?:'ve| have)? won\b|\bprize\b|\brefund\b|\breward\b|\bgewonnen\b|"
+    "reward_lure": r"\byou(?:'ve| have)? won\b|\bprize\b|\brefund\b(?! polic)|\breward\b|\bgewonnen\b|"
                    r"\bremboursement\b|\brimborso\b|\bfree gift\b|\bgratis-?geschenk\b|\bvöllig kostenlos\b|"
                    r"\bkostenloses? (?:set|geschenk)\b|\bcadeau (?:gratuit|offert)\b|\bregalo gratuito\b|\bin omaggio\b",
     "new_number_claim": r"\b(?:this is |here's )?my new (?:phone )?number\b|\bmeine neue (?:handy)?nummer\b|"
