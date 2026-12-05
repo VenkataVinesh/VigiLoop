@@ -4,8 +4,8 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
-from . import lookup, model
-from .campaigns import alert_title, match_alerts, published_schemes
+from . import lookup, model, staff
+from .campaigns import alert_title, describe, match_alerts, published_schemes
 from .i18n import TEXT, t, translated
 from .normalize import REQUEST_SIGNALS, Normalized, is_official, normalize
 from .schemas import AnalysisRequest, AnalysisResponse, Evidence, Indicator, MatchedAlert, Step
@@ -21,7 +21,7 @@ PRESSURE_SIGNALS = {"urgency_or_threat", "secrecy_request", "reward_lure", "new_
 def rule_verdict(n: Normalized, found: list[str], shared_indicator_alert: bool, similar_alert: bool) -> str:
     signals = set(found)
     request = bool(signals & set(REQUEST_SIGNALS))
-    if "listed_malicious_domain" in signals or shared_indicator_alert or (request and signals & (LINK_SIGNALS | PRESSURE_SIGNALS)):
+    if signals & {"listed_malicious_domain", "staff_listed"} or shared_indicator_alert or (request and signals & (LINK_SIGNALS | PRESSURE_SIGNALS)):
         return "suspicious"
     unofficial_link = any(i.startswith("domain:") for i in n.indicators)
     if similar_alert or signals or unofficial_link or len(n.tokens) < 3 or not n.language_supported:
@@ -142,6 +142,14 @@ def analyze(request: AnalysisRequest, db) -> tuple[AnalysisResponse, Normalized]
             if days is not None and days < lookup.YOUNG_DAYS:
                 finding("recently_registered_domain", domain, days=days)
         step("domain", "done" if "checked" in outcomes else "failed")
+
+    for indicator in staff.listed(db, n.indicators):
+        signals.append("staff_listed")
+        add("staff_listed", "checked", "staff_listed", "approved_alerts",
+            ["Added by an analyst from member reports; not proof about this sender"], now,
+            what=describe(indicator, language))
+        english[evidence[-1].id] = t("en", "desc.staff_listed", what=describe(indicator, "en"))
+        listed.append(evidence[-1].description)
 
     matches = match_alerts(db, n.indicators, n.tokens, n.signals, language)
     for match in matches:

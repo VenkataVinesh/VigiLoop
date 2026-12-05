@@ -106,6 +106,24 @@ class RehearsalRequest(Strict):
     warning: AlertText | None = None  # the analyst's current draft, tested as written
 
 
+class ListDecision(Strict):
+    indicator: str = Field(min_length=3, max_length=300)
+    action: Literal["add", "remove"]
+    reason: str = Field(default="", max_length=500)
+
+
+class TrendInput(Strict):
+    source: str = Field(min_length=2, max_length=80)
+    title: str = Field(min_length=5, max_length=200)
+    url: str = Field(max_length=500, pattern=r"^https?://\S+$")
+    summary: str = Field(default="", max_length=4000)
+
+
+class TrendDecision(Strict):
+    decision: Literal["publish", "dismiss"]
+    alert: "AlertText | None" = None
+
+
 class DecisionRequest(Strict):
     decision: Literal["approve", "reject", "hold"]
     reason: str = Field(default="", max_length=500)

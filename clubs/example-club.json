@@ -1,0 +1,17 @@
+{
+  "name": "Example Automobile Club",
+  "official_domains": {
+    "exampleclub": [
+      "example-club.example"
+    ]
+  },
+  "brand_patterns": {
+    "exampleclub": "example automobile club"
+  },
+  "feeds": [
+    {
+      "name": "UK National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml"
+    }
+  ]
+}

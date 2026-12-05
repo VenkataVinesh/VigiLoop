@@ -81,6 +81,18 @@ your key). Architecture, results and limits: [MASTER.md](../MASTER.md#evaluation
 `POST /api/v1/campaigns/{id}/rehearsal` (analyst token) with `{"sample": "", "allow_domain_lookup": false,
 "warning": null}`. Several model calls, about a minute. Returns imagined persona reactions; stores nothing.
 
+## Staff queue, scam list and trend watch (analyst token)
+
+- `GET /api/v1/campaigns` is ordered: open work first, then `priority.score` = number of reports plus up to 10
+  points for the share of synthetic members at risk in the latest rehearsal (unvalidated weighting).
+- `GET /api/v1/key-info`, `POST /api/v1/key-info/decisions` `{indicator, action: add|remove}`: a later check
+  containing a listed entry is `suspicious`.
+- `GET /api/v1/trends`, `POST /api/v1/trends` (typed in by staff), `POST /api/v1/trends/refresh` (reads the
+  club profile's RSS feeds), `POST /api/v1/trends/{id}/draft`, `POST /api/v1/trends/{id}/decisions`
+  `{decision: publish|dismiss, alert}`. Published advisories carry their source and never affect a verdict.
+
+Other clubs: [clubs/README.md](../clubs/README.md).
+
 ## Limitations
 
 - Keyword rules: English, with partial German, French and Italian. Easy to evade by rewording.

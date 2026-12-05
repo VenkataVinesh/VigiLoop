@@ -12,6 +12,8 @@ from email import policy
 from email.parser import Parser
 from urllib.parse import urlsplit
 
+from . import club
+
 OFFICIAL_DOMAINS = {
     "post": {"post.ch"}, "tcs": {"tcs.ch"}, "ubs": {"ubs.com"}, "postfinance": {"postfinance.ch"},
     "dhl": {"dhl.com", "dhl.ch"}, "swisscom": {"swisscom.ch"}, "sbb": {"sbb.ch"}, "twint": {"twint.ch"},
@@ -21,6 +23,10 @@ BRAND_PATTERNS = {
     "ubs": r"\bubs\b", "postfinance": r"postfinance", "dhl": r"\bdhl\b",
     "swisscom": r"swisscom", "sbb": r"\bsbb\b", "twint": r"\btwint\b",
 }
+# Another club adds its own official domains and brand wording through its profile.
+for _brand, _domains in club.profile().get("official_domains", {}).items():
+    OFFICIAL_DOMAINS[_brand] = OFFICIAL_DOMAINS.get(_brand, set()) | set(_domains)
+BRAND_PATTERNS.update(club.profile().get("brand_patterns", {}))
 # Names that scammers imitate. Short names are left to the exact-label check to avoid false alarms.
 LOOKALIKE_BRANDS = ("postfinance", "swisscom", "swisspost", "raiffeisen", "touringclub")
 DIGIT_LOOKALIKES = str.maketrans("0135", "oles")

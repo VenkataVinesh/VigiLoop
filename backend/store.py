@@ -12,6 +12,11 @@ CREATE TABLE IF NOT EXISTS campaigns(id TEXT PRIMARY KEY, status TEXT NOT NULL, 
   created_at TEXT NOT NULL, last_seen TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS decisions(campaign_id TEXT NOT NULL, decision TEXT NOT NULL, reason TEXT NOT NULL,
   decided_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS rehearsals(campaign_id TEXT PRIMARY KEY, at_risk INTEGER NOT NULL,
+  still_at_risk INTEGER NOT NULL, answered INTEGER NOT NULL, run_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS trends(id TEXT PRIMARY KEY, source TEXT NOT NULL, title TEXT NOT NULL, url TEXT NOT NULL,
+  summary TEXT NOT NULL, published TEXT NOT NULL, status TEXT NOT NULL, added_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS scam_list(indicator TEXT PRIMARY KEY, reason TEXT NOT NULL, added_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS alerts(id TEXT PRIMARY KEY, campaign_id TEXT UNIQUE NOT NULL, title TEXT NOT NULL,
   advice TEXT NOT NULL, indicators TEXT NOT NULL, patterns TEXT NOT NULL, approved_at TEXT NOT NULL,
   translations TEXT NOT NULL DEFAULT '{}', checks_warned INTEGER NOT NULL DEFAULT 0);

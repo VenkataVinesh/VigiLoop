@@ -30,7 +30,7 @@ def rehearse(client, campaign_id, **body):
     return client.post(f"/api/v1/campaigns/{campaign_id}/rehearsal", json=body, headers=AUTH)
 
 
-def test_rehearsal_rewrites_the_warning_and_stores_nothing(client, monkeypatch):
+def test_rehearsal_rewrites_the_warning_and_changes_no_decision(client, monkeypatch):
     campaign_id = candidate(client)
     sent = []
 

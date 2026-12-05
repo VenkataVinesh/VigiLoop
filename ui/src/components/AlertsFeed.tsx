@@ -83,10 +83,19 @@ export function AlertsFeed() {
 
                   <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-grey-600">
                     <span>{t("alerts.approvedOn", { date: formatDateTime(a.approved_at, lang) })}</span>
-                    <span className="inline-flex items-center gap-1">
-                      <Users aria-hidden className="size-4" />
-                      {t("alerts.reports", { count: a.report_count })}
-                    </span>
+                    {a.source ? (
+                      <span>
+                        {t("alerts.fromAgency", { name: a.source.name })}{" "}
+                        <a href={a.source.url} target="_blank" rel="noreferrer noopener" className="font-bold text-dark-blue underline">
+                          {t("alerts.readSource")}
+                        </a>
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1">
+                        <Users aria-hidden className="size-4" />
+                        {t("alerts.reports", { count: a.report_count })}
+                      </span>
+                    )}
                     <span>{t("alerts.approvedBy", { who: a.approved_by })}</span>
                     {!!a.checks_warned && (
                       <span className="inline-flex items-center gap-1">

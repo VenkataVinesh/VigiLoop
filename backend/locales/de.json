@@ -124,5 +124,7 @@
   "reason.model_unconfirmed": "Apertus sieht hier Warnsignale, aber keine feste Prüfung bestätigt sie. Handeln Sie nicht, bis Sie geprüft haben.",
   "limit.more_domains": "Nur die ersten {count} Webadressen wurden geprüft",
   "label.delivery_fee_link": "Liefergebühr über einen Link",
-  "desc.delivery_fee_link": "Eine Gebühr für ein Paket oder eine Lieferung soll über einen Link bezahlt werden, der keine offizielle Adresse ist. Das ist ein sehr häufiger Betrug."
+  "desc.delivery_fee_link": "Eine Gebühr für ein Paket oder eine Lieferung soll über einen Link bezahlt werden, der keine offizielle Adresse ist. Das ist ein sehr häufiger Betrug.",
+  "label.staff_listed": "Betrugsliste der Fachstelle",
+  "desc.staff_listed": "Eine Fachperson hat dies nach Meldungen von Mitgliedern auf die Betrugsliste gesetzt: {what}."
 }

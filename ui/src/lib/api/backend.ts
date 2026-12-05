@@ -11,11 +11,13 @@ import type {
   CampaignListResponse,
   EvidenceItem,
   Indicator,
+  KeyInfoList,
   LanguageCode,
   Rehearsal,
   ReportRequest,
   ReportResponse,
   ReportStatus,
+  Trend,
   Step,
   Verdict,
   WarningDraft,
@@ -166,6 +168,26 @@ export const rehearse = (
 ) =>
   // Several model calls, one after another.
   http<Rehearsal>(`/api/v1/campaigns/${encodeURIComponent(campaignId)}/rehearsal`, req, { analyst: true, timeout: 200_000 });
+
+export const keyInfo = () => http<KeyInfoList>("/api/v1/key-info", undefined, { analyst: true });
+
+export const decideKeyInfo = (indicator: string, action: "add" | "remove") =>
+  http<unknown>("/api/v1/key-info/decisions", { indicator, action }, { analyst: true });
+
+export const trends = () =>
+  http<{ club: string; feeds: string[]; items: Trend[] }>("/api/v1/trends", undefined, { analyst: true });
+
+export const addTrend = (item: { source: string; title: string; url: string; summary: string }) =>
+  http<{ id: string | null }>("/api/v1/trends", item, { analyst: true });
+
+export const refreshTrends = () =>
+  http<{ added: number; failed: string[] }>("/api/v1/trends/refresh", {}, { analyst: true, timeout: SLOW_TIMEOUT_MS });
+
+export const draftAdvisory = (id: string) =>
+  http<WarningDraft>(`/api/v1/trends/${encodeURIComponent(id)}/draft`, {}, { analyst: true, timeout: SLOW_TIMEOUT_MS });
+
+export const decideTrend = (id: string, decision: "publish" | "dismiss", alert?: { title: string; advice: string }) =>
+  http<unknown>(`/api/v1/trends/${encodeURIComponent(id)}/decisions`, { decision, alert }, { analyst: true, timeout: SLOW_TIMEOUT_MS });
 
 export const decide = (campaignId: string, req: CampaignDecisionRequest) =>
   http<unknown>(

@@ -12,6 +12,7 @@ SIMILARITY = 0.5  # proposed threshold, not validated on real data
 MIN_TOKENS = 6
 CHANNEL_NAMES = {"sms": "SMS", "email": "email", "whatsapp_paste": "WhatsApp", "url": "shared link",
                  "call_description": "phone call", "screenshot": "screenshot"}
+EXPOSURE_POINTS = 10  # proposed weighting of the rehearsal against report count, not validated
 ADVICE = "Do not click links, pay or share codes. Check with the organisation through a channel you look up yourself."
 
 
@@ -126,6 +127,20 @@ def _template(indicators: list[str]) -> dict:
     return {"title": title[:120], "advice": ADVICE}
 
 
+def save_rehearsal(db, campaign_id: str, result: dict) -> None:
+    """Only the counts of the latest rehearsal are kept, for ordering the staff queue."""
+    db.execute("INSERT OR REPLACE INTO rehearsals VALUES(?,?,?,?,?)",
+               (campaign_id, result["at_risk"], result["still_at_risk"], result["answered"], _now()))
+
+
+def priority(db, campaign_id: str, report_count: int) -> dict:
+    """One point per report, plus up to ten for the share of synthetic members at risk in the rehearsal."""
+    row = db.execute("SELECT * FROM rehearsals WHERE campaign_id=?", (campaign_id,)).fetchone()
+    points = round(EXPOSURE_POINTS * row["at_risk"] / row["answered"]) if row and row["answered"] else 0
+    return {"score": report_count + points, "report_points": report_count, "rehearsal_points": points,
+            "at_risk": row["at_risk"] if row else None, "answered": row["answered"] if row else None}
+
+
 def list_campaigns(db, status: str | None = None) -> list[dict]:
     rows = db.execute("SELECT * FROM campaigns WHERE ?1 IS NULL OR status=?1 ORDER BY last_seen DESC",
                       (status,)).fetchall()
@@ -142,7 +157,9 @@ def list_campaigns(db, status: str | None = None) -> list[dict]:
                        "channels": sorted({m["channel"] for m in members}),
                        "draft_alert": _template(common),
                        "created_at": row["created_at"], "first_seen": min(m["created_at"] for m in members),
-                       "last_seen": row["last_seen"]})
+                       "last_seen": row["last_seen"], "priority": priority(db, row["id"], len(members))})
+    # Open work first, highest score on top; equal scores keep the most recently seen first.
+    result.sort(key=lambda c: (c["status"] not in ("candidate", "held"), -c["priority"]["score"]))
     return result
 
 
@@ -204,6 +221,11 @@ def _localised(row, language: str) -> dict:
             "language": language if found else "en", "machine_translated": bool(found)}
 
 
+def _source(db, origin: str) -> dict | None:
+    row = db.execute("SELECT source, url FROM trends WHERE id=?", (origin,)).fetchone()
+    return {"name": row["source"], "url": row["url"]} if row else None
+
+
 def list_alerts(db, language: str = "en") -> list[dict]:
     result = []
     for row in db.execute("SELECT * FROM alerts ORDER BY approved_at DESC").fetchall():
@@ -212,7 +234,7 @@ def list_alerts(db, language: str = "en") -> list[dict]:
                        "indicators": [_label(i) for i in indicators],
                        "shared_indicators": [public_indicator(i) for i in indicators],
                        "report_count": len(_members(db, row["campaign_id"])),
-                       "checks_warned": row["checks_warned"],
+                       "checks_warned": row["checks_warned"], "source": _source(db, row["campaign_id"]),
                        "approved_by": "demo analyst", "approved_at": row["approved_at"]})
     return result
 
@@ -237,7 +259,8 @@ def match_alerts(db, indicators: list[str], tokens: list[str], signals: list[str
 def published_schemes(db, limit: int = 10) -> list[dict]:
     """Newest approved warnings with the facts the model needs to recognise a repeat of the scheme."""
     result = []
-    for row in db.execute("SELECT * FROM alerts ORDER BY approved_at DESC LIMIT ?", (limit,)).fetchall():
+    for row in db.execute("SELECT * FROM alerts WHERE campaign_id NOT LIKE 'trd-%' ORDER BY approved_at DESC LIMIT ?",
+                          (limit,)).fetchall():
         members = _members(db, row["campaign_id"])
         result.append({"id": row["id"], "title": row["title"], "advice": row["advice"],
                        "kinds_of_request": sorted({r.replace("_", " ") for m in members for r in m["requests"]}),

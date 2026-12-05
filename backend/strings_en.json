@@ -124,5 +124,7 @@
   "reason.model_unconfirmed": "Apertus sees warning signs here, but no fixed check confirms them. Do not act until you have checked.",
   "limit.more_domains": "Only the first {count} web addresses were checked",
   "label.delivery_fee_link": "Delivery fee through a link",
-  "desc.delivery_fee_link": "A fee for a parcel or delivery is to be paid through a link that is not an official address. This is a very common scam."
+  "desc.delivery_fee_link": "A fee for a parcel or delivery is to be paid through a link that is not an official address. This is a very common scam.",
+  "label.staff_listed": "Staff scam list",
+  "desc.staff_listed": "A staff analyst put this on the scam list after member reports: {what}."
 }

@@ -22,7 +22,9 @@ export function LatestWarning() {
         <span className="block font-bold text-grey-900">{newest.title}</span>
         {/* Observed counts only: what members shared, and later checks the warning actually matched. */}
         <span className="block text-sm text-grey-700">
-          {t("alerts.reports", { count: newest.report_count })}
+          {newest.source
+            ? t("alerts.fromAgency", { name: newest.source.name })
+            : t("alerts.reports", { count: newest.report_count })}
           {!!newest.checks_warned && ` · ${t("alerts.checksWarned", { count: newest.checks_warned })}`}
         </span>
       </span>

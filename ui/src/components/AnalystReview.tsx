@@ -23,6 +23,8 @@ import { formatDateTime, useApiData } from "@/lib/useApiData";
 import { useI18n, type MessageKey } from "@/i18n/I18nProvider";
 import { useErrorText } from "@/i18n/errorText";
 import { Rehearsal } from "./Rehearsal";
+import { StaffList } from "./StaffList";
+import { TrendWatch } from "./TrendWatch";
 import { Badge, Button, Card, IconCircle, Notice, type Tone } from "./ui";
 
 const STATUS_TONE: Record<CampaignStatus, Tone> = { candidate: "orange", held: "blue", approved: "green", rejected: "neutral" };
@@ -96,6 +98,20 @@ function CampaignCard({ c }: { c: Campaign }) {
           <Badge tone={STATUS_TONE[c.status]}>{t(`analyst.status.${c.status}` as MessageKey)}</Badge>
         </div>
       </div>
+
+      {c.priority && (
+        <p className="text-sm">
+          <span className="font-bold">{t("priority.score", { score: c.priority.score })} </span>
+          {c.priority.at_risk === null
+            ? t("priority.unrehearsed", { reports: c.priority.report_points })
+            : t("priority.rehearsed", {
+                reports: c.priority.report_points,
+                points: c.priority.rehearsal_points,
+                risk: c.priority.at_risk,
+                total: c.priority.answered ?? 0,
+              })}
+        </p>
+      )}
 
       <div>
         <h3 className="font-sans text-base font-bold">{t("analyst.why")}</h3>
@@ -263,6 +279,8 @@ export function AnalystReview() {
               {state.data.unclustered_reports > 0 && (
                 <p className="text-sm text-grey-600">{t("analyst.unclustered", { count: state.data.unclustered_reports })}</p>
               )}
+              {apiMode === "backend" && <StaffList />}
+              {apiMode === "backend" && <TrendWatch />}
             </>
           )}
         </div>
