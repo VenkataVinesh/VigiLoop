@@ -40,7 +40,7 @@ another language with a new address (shown as a *possible* match).
 
 ## Screens
 
-**Member: one screen, a scam meter on the TCS scale, and what to do now**
+**Member: one screen, a meter without invented percentages, and what to do now**
 
 <p align="center"><img src="docs/screenshots/member-check.jpg" width="720" alt="Check result: warning signs found, what to do now, and what sharing would include"></p>
 
@@ -186,9 +186,9 @@ Full method, intervals and model comparison: [`MASTER.md`](MASTER.md#evaluation)
   not the message. Screenshots are read in the browser.
 - **Submitted content is hostile data:** no submitted link is ever opened or fetched.
 - **Human in the loop:** no warning is published without an analyst.
-- **No false certainty:** no “safe” verdict. The meter shows a score on the TCS bands (0–30 no indications,
-  30–70 suspicious, 70–100 very likely a scam, or “can't judge yet” with no number). The score follows the
-  kind and number of warning signs found; it is not a measured probability.
+- **No false certainty:** no “safe” verdict and no invented probability. The meter places the needle in the
+  TCS band that matches the kind of evidence found, without a number, because nothing we built measures a
+  probability.
 
 ## Limits
 
