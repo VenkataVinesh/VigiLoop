@@ -124,5 +124,7 @@
   "reason.model_unconfirmed": "Apertus voit des signes d'alerte ici, mais aucun contrôle fixe ne les confirme. N'agissez pas avant d'avoir vérifié.",
   "limit.more_domains": "Seules les {count} premières adresses web ont été vérifiées",
   "label.delivery_fee_link": "Frais de livraison par un lien",
-  "desc.delivery_fee_link": "Des frais pour un colis ou une livraison doivent être payés par un lien qui n'est pas une adresse officielle. C'est une arnaque très courante."
+  "desc.delivery_fee_link": "Des frais pour un colis ou une livraison doivent être payés par un lien qui n'est pas une adresse officielle. C'est une arnaque très courante.",
+  "label.staff_listed": "Liste d'arnaques de l'équipe",
+  "desc.staff_listed": "Un analyste l'a ajouté à la liste des arnaques après des signalements de membres : {what}."
 }

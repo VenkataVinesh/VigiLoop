@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { Check, TriangleAlert, Users } from "lucide-react";
-import { rehearse } from "@/lib/api/client";
+import { dataChanged, rehearse } from "@/lib/api/client";
 import type { PersonaAction, Rehearsal as Result } from "@/lib/api/types";
 import { useI18n, type MessageKey } from "@/i18n/I18nProvider";
 import { useErrorText } from "@/i18n/errorText";
@@ -37,6 +37,7 @@ export function Rehearsal({
     setError(null);
     try {
       setResult(await rehearse(campaignId, { sample, allow_domain_lookup: lookup, warning: draft }));
+      dataChanged(); // the queue order depends on the latest rehearsal
     } catch (e) {
       setError(e);
     } finally {

@@ -9,11 +9,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
-from . import campaigns, config, model, panel, store
+from . import campaigns, club, config, model, panel, staff, store, trends
 from .i18n import t
 from .normalize import normalize
-from .schemas import (MAX_EMAIL, MAX_TEXT, AnalysisRequest, AnalysisResponse, DecisionRequest, RehearsalRequest,
-                      ReportRequest)
+from .schemas import (MAX_EMAIL, MAX_TEXT, AnalysisRequest, AnalysisResponse, DecisionRequest, ListDecision,
+                      RehearsalRequest, ReportRequest,
+                      TrendDecision, TrendInput)
 from .verdict import analyze
 
 TTL_SECONDS = 30 * 60
@@ -152,6 +153,8 @@ def post_rehearsal(campaign_id: str, body: RehearsalRequest):
                             body.allow_domain_lookup, published)
     if not result:
         raise ApiError(502, "REHEARSAL_FAILED", "The AI model did not answer. Try again shortly.")
+    with store.connect() as db:
+        campaigns.save_rehearsal(db, campaign_id, result)
     return result
 
 
@@ -180,6 +183,69 @@ def post_decision(campaign_id: str, body: DecisionRequest):
     # Only the approved public wording is sent for translation, after the decision is stored.
     result["translated_to"] = _translate(alert) if alert else []
     return result
+
+
+@app.get("/api/v1/key-info", dependencies=[Depends(analyst)])
+def get_key_info():
+    with store.connect() as db:
+        return staff.key_info(db)
+
+
+@app.post("/api/v1/key-info/decisions", dependencies=[Depends(analyst)])
+def post_key_decision(body: ListDecision):
+    try:
+        with store.connect() as db:
+            return staff.decide(db, body.indicator, body.action, body.reason)
+    except KeyError:
+        raise ApiError(404, "INDICATOR_NOT_FOUND", "Not among the reported or listed entries")
+
+
+@app.get("/api/v1/trends", dependencies=[Depends(analyst)])
+def get_trends():
+    with store.connect() as db:
+        return {"club": club.name(), "feeds": [f["name"] for f in club.feeds()], "items": trends.listing(db)}
+
+
+@app.post("/api/v1/trends", dependencies=[Depends(analyst)])
+def post_trend(body: TrendInput):
+    with store.connect() as db:
+        return {"id": trends.add(db, body.source, body.title, body.url, body.summary)}
+
+
+@app.post("/api/v1/trends/refresh", dependencies=[Depends(analyst)])
+def refresh_trends():
+    entries, failed = trends.fetch_feeds()
+    with store.connect() as db:
+        added = sum(bool(trends.add(db, source, **entry)) for source, entry in entries)
+    return {"added": added, "failed": failed}
+
+
+@app.post("/api/v1/trends/{trend_id}/draft", dependencies=[Depends(analyst)])
+def draft_trend(trend_id: str):
+    try:
+        with store.connect() as db:
+            item = trends.get(db, trend_id)
+    except KeyError:
+        raise ApiError(404, "TREND_NOT_FOUND", "Unknown item")
+    draft = model.draft_advisory({k: item[k] for k in ("source", "title", "summary")})
+    fallback = {"title": item["title"][:120],
+                "advice": f"{item['source']} reports this scam. Be careful with unexpected messages like it."[:500]}
+    return {**(draft or fallback), "source": "apertus" if draft else "template"}
+
+
+@app.post("/api/v1/trends/{trend_id}/decisions", dependencies=[Depends(analyst)])
+def decide_trend(trend_id: str, body: TrendDecision):
+    if body.decision == "publish" and not body.alert:
+        raise ApiError(422, "INVALID_INPUT", "Publishing needs a title and advice.")
+    try:
+        with store.connect() as db:
+            alert_id = trends.decide(db, trend_id, body.decision, body.alert.model_dump() if body.alert else None)
+    except KeyError:
+        raise ApiError(404, "TREND_NOT_FOUND", "Unknown item")
+    except trends.Closed as closed:
+        raise ApiError(409, "INVALID_TRANSITION", str(closed))
+    translated = _translate({"id": alert_id, **body.alert.model_dump()}) if alert_id else []
+    return {"id": trend_id, "alert_id": alert_id, "translated_to": translated}
 
 
 @app.get("/api/v1/alerts")

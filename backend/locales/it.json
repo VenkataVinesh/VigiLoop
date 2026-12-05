@@ -124,5 +124,7 @@
   "reason.model_unconfirmed": "Apertus vede qui segnali di allarme, ma nessun controllo fisso li conferma. Non agisca prima di aver verificato.",
   "limit.more_domains": "Sono stati controllati solo i primi {count} indirizzi web",
   "label.delivery_fee_link": "Spese di consegna tramite un link",
-  "desc.delivery_fee_link": "Una tassa per un pacco o una consegna va pagata tramite un link che non è un indirizzo ufficiale. È una truffa molto comune."
+  "desc.delivery_fee_link": "Una tassa per un pacco o una consegna va pagata tramite un link che non è un indirizzo ufficiale. È una truffa molto comune.",
+  "label.staff_listed": "Elenco truffe del personale",
+  "desc.staff_listed": "Un analista l'ha aggiunto all'elenco delle truffe dopo le segnalazioni dei soci: {what}."
 }

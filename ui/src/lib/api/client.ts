@@ -24,7 +24,7 @@ export const apiMode: "mock" | "backend" = process.env.NEXT_PUBLIC_API_BASE_URL 
 
 export { ApiError } from "./errors";
 /** Backend-only features: the screens hide them in demo mode. */
-export { draftWarning, getAnalystToken, rehearse, reportStatus, setAnalystToken } from "./backend";
+export { addTrend, decideKeyInfo, decideTrend, draftAdvisory, refreshTrends, trends, draftWarning, getAnalystToken, keyInfo, rehearse, reportStatus, setAnalystToken } from "./backend";
 
 export const api = {
   analyze(req: AnalysisRequest): Promise<AnalysisResponse> {

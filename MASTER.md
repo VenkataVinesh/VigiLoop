@@ -76,6 +76,19 @@ These are model-imagined reactions, **not** measurements of people, and the prio
 In single test runs on a synthetic parcel scam, 12 to 13 of 30 personas were at risk, a warning reduced that
 only to between 9 and 12, and the rewrite did not beat the first wording. A run took about 35 to 50 seconds.
 
+### Staff queue, scam list, trend watch, other clubs
+- **Queue order:** open campaigns first, scored as reports plus up to 10 points for the share of synthetic
+  members at risk in the latest rehearsal. The weighting is a proposal, not validated.
+- **Scam list:** every unverified address, number or account that members shared, most reported first (numbers
+  and accounts only as fingerprints). An analyst can list an entry; later checks containing it are
+  `suspicious`. Official addresses and shared hosts cannot be listed. The idea of a staff list comes from
+  William's staff portal work.
+- **Trend watch:** scam-related items from RSS feeds (UK National Cyber Security Centre, Europol, the UK consumer group Which?) or typed in by
+  staff. Apertus drafts a heads-up; only an analyst publishes it, with its source. It never affects a verdict.
+  No Swiss feed is connected yet.
+- **Other clubs:** one JSON profile adds official domains, brand wording and feeds; one deployment per club.
+  Sharing between clubs and club branding are not built.
+
 ### Community loop
 
 ```mermaid

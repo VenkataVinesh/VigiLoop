@@ -90,6 +90,10 @@ All demo messages are synthetic.
 The analyst can also **rehearse** a candidate: Apertus imagines how 30 synthetic members would react, tests the
 warning on those at risk and rewrites it once. It is advisory, not a measurement ([details](MASTER.md)).
 
+The analyst page also ranks the queue by reports and rehearsal exposure, keeps a staff scam list of reported
+addresses, and watches other agencies' scam announcements, from which an analyst can publish a heads-up.
+Another motoring club plugs in with [one profile file](clubs/README.md).
+
 ### Tests
 
 ```powershell

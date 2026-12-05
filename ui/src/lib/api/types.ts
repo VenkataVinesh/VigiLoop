@@ -191,9 +191,37 @@ export interface Rehearsal {
   steps: { id: string; status: "done" | "skipped" | "failed"; count?: number; answered?: number; remaining?: number }[];
 }
 
+/** One address, number or account that members reported, for the staff list. */
+export interface KeyInfoItem {
+  indicator: string;
+  type: "domain" | "phone" | "iban";
+  value: string;
+  report_count: number;
+  first_seen: string;
+  last_seen: string;
+  listed: boolean;
+}
+
+export interface KeyInfoList {
+  items: KeyInfoItem[];
+  official_domains: string[];
+}
+
+export interface Trend {
+  id: string;
+  source: string;
+  title: string;
+  url: string;
+  summary: string;
+  published: string;
+  status: "new" | "published";
+}
+
 export type CampaignStatus = "candidate" | "held" | "approved" | "rejected";
 
 export interface Campaign {
+  /** Backend only: why this campaign sits where it does in the queue. */
+  priority?: { score: number; report_points: number; rehearsal_points: number; at_risk: number | null; answered: number | null };
   campaign_id: string;
   status: CampaignStatus;
   title: string;
@@ -232,6 +260,8 @@ export interface CampaignDecisionResponse {
 // ---------- GET /api/v1/alerts ----------
 
 export interface Alert {
+  /** Set for a heads-up based on another agency's announcement. */
+  source?: { name: string; url: string } | null;
   alert_id: string;
   campaign_id: string;
   title: string;

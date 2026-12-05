@@ -2,8 +2,8 @@
 
 The agent looks at the shared facts, asks Apertus how each synthetic persona would react, tests the warning on
 those who would fall for it, rewrites it once if some still would, and keeps whichever wording did better.
-These are imagined reactions, not measurements of real people. Nothing is stored or published here, and the
-result never changes a verdict.
+These are imagined reactions, not measurements of real people. Nothing is published here and the result never
+changes a verdict; only the counts are kept, to order the analyst's queue.
 """
 import json
 import re
