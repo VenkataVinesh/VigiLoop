@@ -43,12 +43,24 @@ REQUEST_SIGNALS = {
                        r"\bbezahlen\b|\bzahlen\b|\bzahlung\b|\bgebühr\b|\büberweis|\bpayer\b|\bpaiement\b|\bfrais\b|"
                        r"\bpagare\b|\bpagamento\b|\bsend (?:me )?(?:some )?money\b|\bgeld (?:schicken|senden|überweisen)\b|"
                        r"\bschick(?:st)? (?:du )?mir (?:bitte )?(?:etwas )?geld\b|\benvo\w+(?:-moi| moi)? de l'argent\b|"
-                       r"\b(?:manda|invia)(?:r?mi|re)? (?:dei |i )?soldi\b",
+                       r"\b(?:manda|invia)(?:r?mi|re)? (?:dei |i )?soldi\b|"
+                       r"\bupfront (?:deposit|fee|payment)\b|\b(?:erste einzahlung|zusatzüberweisung|vorauszahlung)\b|"
+                       r"\b(?:avance|acompte) (?:est )?(?:demand[ée]|exig[ée])\w*\b|"
+                       r"\b(?:chiede|richiede|pretende)\b[^.!?;\n]{0,35}\b(?:cauzione|anticipo|denaro)\b",
     "credential_request": r"\bpassword\b|\blog ?in\b|\bsign in\b|\b(?:verify|confirm|update|validate) your\b|"
                           r"\bcard (?:details|number)\b|\b(?:send|share|give|enter|tell)\b[^.!?]{0,30}\b(?:code|otp|pin)\b|"
                           r"\bpasswort\b|\bbestätigen sie\b|\bmot de passe\b|\b(?:vérifiez|confirmez) votre\b|"
-                          r"\bverifica(?:re)? (?:il|la)\b",
-    "remote_access_request": r"\bany ?desk\b|\bteam ?viewer\b|\bremote access\b|\bfernzugriff\b",
+                          r"\bverifica(?:re)? (?:il|la)\b|"
+                          r"\b(?:asks? for|asked for|requests?|requested)\b[^.!?;\n]{0,35}\b(?:one[- ]time|verification) code\b|"
+                          r"\b(?:zugangsnummer|bestätigungscode|einmalcode)\b[^.!?;\n]{0,55}"
+                          r"\b(?:zurückmeld\w*|weitergeb\w*|durchgeb\w*|witergib\w*|mitteil\w*)\b|"
+                          r"\b(?:communiquer|transmettre|renvoyer)\b[^.!?;\n]{0,30}\b(?:code|mot de passe)\b|"
+                          r"\b(?:comunicare|inoltrare|inviare)\b[^.!?;\n]{0,30}\b(?:il codice|l['’]otp)\b",
+    "remote_access_request": r"\bany ?desk\b|\bteam ?viewer\b|\bremote access\b|\bfernzugriff\b|"
+                             r"\b(?:access(?: to)?|control) (?:my|your) (?:computer|screen|device)\b|"
+                             r"\bzugriff auf (?:meinen?|ihren?) (?:computer|rechner|bildschirm)\b|"
+                             r"\b(?:contrôler|prendre le contrôle de) (?:mon|votre) (?:ordinateur|écran) à distance\b|"
+                             r"\b(?:accedere|entrare) (?:al|nel) (?:mio|tuo|suo) (?:computer|schermo|dispositivo)\b",
     # Only counted together with a prize or gift offer (see normalize): "click here" alone is everywhere.
     "claim_request": r"\bclaim\b|\bclick (?:here|now|below)\b|\bchoose your\b|\bjetzt klicken\b|\bhier klicken\b|"
                      r"\banfordern\b|\bwählen sie\b|\bcliquez\b|\bréclamez\b|\bchoisissez\b|\bclicca\b|\bscegli\b|"
@@ -68,7 +80,13 @@ CONTEXT_SIGNALS = {
                        r"\bstay on the (?:line|phone)\b",
 }
 # Sentences that warn against sharing secrets must not count as a request for them.
-PROTECTIVE = re.compile(r"\b(?:never|will not|won't|do not|don't)\b[^.!?]{0,20}\b(?:ask|share|send|give|disclose)\b")
+PROTECTIVE = re.compile(
+    r"\b(?:never|will not|won't|do not|don't)\b[^.!?;\n]{0,20}\b(?:ask|share|send|give|disclose)\b|"
+    r"\b(?:niemals|nie|nicht)\b[^.!?;\n]{0,20}\b(?:weitergeben|durchgeben|mitteilen)\b|"
+    r"\b(?:ne\s+)?jamais (?:communiquer|transmettre|renvoyer)\b|"
+    r"\bne (?:communiquez|transmettez|renvoyez) jamais\b|"
+    r"\bnon (?:comunicare|inoltrare|inviare)\b"
+)
 
 # A fee to release a delivery, paid through a link that is not an official address.
 PARCEL_WORDS = re.compile(r"\bparcel\b|\bpackage\b|\bshipment\b|\bredelivery\b|\bdelivery\b|\bcustoms\b|"
@@ -76,8 +94,47 @@ PARCEL_WORDS = re.compile(r"\bparcel\b|\bpackage\b|\bshipment\b|\bredelivery\b|\
                           r"\bdédouanement\b|\bpacco\b|\bconsegna\b|\bspedizione\b|\bdogana\b")
 
 # A shop confirming that a fee has been settled asks for nothing.
-ALREADY_PAID = re.compile(r"already (?:been )?(?:paid|charged)|bereits (?:bezahlt|belastet|verrechnet)|"
-                          r"déjà (?:été )?(?:payée?s?|débitée?s?|réglée?s?)|già (?:stat[oa] )?(?:pagat|addebitat)")
+SETTLED_PAYMENT = re.compile(
+    r"\b(?<!not )already (?:been )?(?:paid|charged)\b|"
+    r"\bbereits (?:bezahlt|belastet|verrechnet|abgebucht)\b|"
+    r"\bdéjà (?:été )?(?:payé|débité|réglé|prélevé)e?s?\b|"
+    r"\bgià (?:stat[oa] )?(?:pagat|addebitat)[oaie]\b"
+)
+NO_PAYMENT_DUE = re.compile(
+    r"\b(?:no (?:further )?payment (?:is )?(?:due|required)|no (?:extra |additional )?fee (?:is )?due)\b|"
+    r"\bkeine (?:weitere )?(?:überweisung|zahlung) (?:nötig|erforderlich)\b|"
+    r"\baucune donnée de paiement n['’]est demandée\b|"
+    r"\bnessun(?: altro)? pagamento (?:è )?(?:richiesto|dovuto)\b"
+)
+PAYMENT_ACTION = re.compile(
+    r"\b(?:pay|send (?:me )?money|(?:please |must )?transfer funds|(?:please|must) transfer|"
+    r"bezahlen|zahlen|überweisen|payer|payez|"
+    r"régler|réglez|verser|pagare|paga|versare)\b"
+)
+SEPARATE_PAYMENT_DUE = re.compile(
+    r"\b(?:another|separate|additional|remaining|upfront)\b[^.!?;\n]{0,25}"
+    r"\b(?:fee|deposit|payment|charge|transfer)\b[^.!?;\n]{0,20}\b(?:due|required|pending|owed)\b|"
+    r"\b(?:weitere|neue|zusätzliche)\b[^.!?;\n]{0,15}\b(?:gebühr|zahlung|überweisung)\b"
+    r"[^.!?;\n]{0,20}\b(?:fällig|erforderlich|offen)\b|"
+    r"\b(?:frais|versement|paiement)\s+(?:supplémentaires?|additionnels?)\b"
+    r"[^.!?;\n]{0,20}\b(?:dus?|dû|nécessaires?|requis)\b|"
+    r"\b(?:contributo|pagamento|deposito)\s+(?:separato|aggiuntivo)\b"
+    r"[^.!?;\n]{0,20}\b(?:dovuto|richiesto)\b"
+)
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+|\n")
+PAYMENT_CLAUSES = re.compile(r"[;,]|\b(?:but|however|aber|jedoch|mais|pourtant|però|tuttavia)\b")
+
+
+def payment_requested(clauses: list[str]) -> bool:
+    for clause in clauses:
+        if not re.search(REQUEST_SIGNALS["payment_request"], clause):
+            continue
+        # A receipt can mention a fee without asking for one. Separate actions still count.
+        settled = (SETTLED_PAYMENT.search(clause) or NO_PAYMENT_DUE.search(clause)) and "?" not in clause
+        positive_text = NO_PAYMENT_DUE.sub("", clause)
+        if not settled or PAYMENT_ACTION.search(positive_text) or SEPARATE_PAYMENT_DUE.search(positive_text):
+            return True
+    return False
 
 STOPWORDS = set("a an and are as at be by for from has have in is it of on or our please that the this to "
                 "was we will with you your der die das und ist sie ihr ein eine zu mit le la les et est vous votre "
@@ -327,8 +384,13 @@ def normalize(channel: str, text: str) -> Normalized:
     redacted = re.sub(r"[ \t]+", " ", redacted).strip()
 
     prose = re.sub(r"\[[^\[\]]*\]", " ", redacted).lower()
-    asking = " ".join(s for s in re.split(r"(?<=[.!?])\s+|\n", prose) if not PROTECTIVE.search(s))
-    signals += [name for name, pattern in REQUEST_SIGNALS.items() if re.search(pattern, asking)]
+    sentences = SENTENCE_END.split(prose)
+    if payment_requested([clause for sentence in sentences for clause in PAYMENT_CLAUSES.split(sentence)
+                          if not PROTECTIVE.search(clause)]):
+        signals.append("payment_request")
+    asking = [sentence for sentence in sentences if not PROTECTIVE.search(sentence)]
+    signals += [name for name, pattern in REQUEST_SIGNALS.items()
+                if name != "payment_request" and any(re.search(pattern, sentence) for sentence in asking)]
     signals += [name for name, pattern in CONTEXT_SIGNALS.items() if re.search(pattern, prose)]
     if "reward_lure" not in signals:
         signals = [s for s in signals if s != "claim_request"]
@@ -338,7 +400,7 @@ def normalize(channel: str, text: str) -> Normalized:
         if brands and not any(url.domain in OFFICIAL_DOMAINS[b] for b in brands):
             signals.append("brand_link_mismatch")
     unofficial = any(not is_official(u.domain) and u.host not in SHARED_HOSTS for u in urls)
-    if "payment_request" in signals and unofficial and PARCEL_WORDS.search(prose) and not ALREADY_PAID.search(prose):
+    if "payment_request" in signals and unofficial and PARCEL_WORDS.search(prose):
         signals.append("delivery_fee_link")
     if any(not iban.startswith(("CH", "LI")) for iban in ibans):
         signals.append("foreign_iban")
