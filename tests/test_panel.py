@@ -48,8 +48,8 @@ def test_rehearsal_rewrites_the_warning_and_changes_no_decision(client, monkeypa
     result = response.json()
     assert result["answered"] == result["personas_total"] == 30
     assert (result["at_risk"], result["still_at_risk"], result["priority"]) == (12, 0, "high")
-    assert result["warning"]["source"] == "rewritten"
-    assert [s["id"] for s in result["steps"]] == ["facts", "published", "addresses", "reactions", "warning_test", "rewrite"]
+    assert result["warning"]["source"] == "rewritten" and result["control_at_risk"] == 12
+    assert [s["id"] for s in result["steps"]] == ["facts", "published", "addresses", "reactions", "control", "warning_test", "rewrite"]
     assert not any("123 45 67" in message for message in sent)
     assert [rows(t) for t in ("reports", "campaigns", "alerts", "decisions")] == before
 
@@ -61,6 +61,22 @@ def test_analyst_draft_is_kept_when_a_rewrite_is_no_better(client, monkeypatch):
     result = rehearse(client, campaign_id, warning=draft).json()
     assert result["warning"] == {**draft, "source": "analyst"}
     assert (result["at_risk"], result["still_at_risk"], result["priority"]) == (1, 1, "medium")
+
+
+def test_rewrite_must_also_beat_asking_again_without_a_warning(client, monkeypatch):
+    campaign_id = candidate(client)
+    asked = []
+
+    def answers(persona, warning):
+        if not warning:
+            asked.append(persona)
+            return "comply" if asked.count(persona) == 1 and persona <= "p10" else "check"
+        return "check" if warning["title"] == "Better warning" else "engage"
+
+    fake_model(monkeypatch, answers, [])
+    result = rehearse(client, campaign_id).json()
+    assert (result["at_risk"], result["control_at_risk"], result["still_at_risk"]) == (10, 0, 10)
+    assert result["warning"]["source"] != "rewritten"
 
 
 def test_rehearsal_fails_honestly(client, monkeypatch):

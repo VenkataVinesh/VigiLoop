@@ -66,27 +66,35 @@ On a candidate campaign the analyst can run a rehearsal (`backend/panel.py`). Th
 2. checks the web addresses, if the analyst ticks it;
 3. asks Apertus how 30 invented members (four age bands, mixed habits) would react: ignore, check, open or
    reply, pay or give details;
-4. tests a warning (the analyst's draft, or one Apertus drafts) on those who would fall for it;
-5. rewrites the warning once if some still would, and keeps whichever wording leaves fewer at risk;
+4. asks those who would fall for it again, once without any warning and once after a warning (the analyst's
+   draft, or one Apertus drafts);
+5. rewrites the warning once if some still would, and keeps the rewrite only if it leaves fewer at risk than
+   both;
 6. reports an exposure level and the reasons. The analyst decides; nothing is published or stored.
 
 The analyst may paste one example message; it is masked, used for that run only and not stored.
 
 These are model-imagined reactions, **not** measurements of people, and the priority thresholds are unvalidated.
-In single test runs on a synthetic parcel scam, 12 to 13 of 30 personas were at risk, a warning reduced that
-only to between 9 and 12, and the rewrite did not beat the first wording. A run took about 35 to 50 seconds.
+**The warning comparison is weak.** Asking the same people again lowers the count by itself: in two live runs
+on a synthetic parcel scam, 14 of 30 were at risk, 12 when asked again without a warning, and 12 and 10 after a
+warning. In earlier checks an unrelated warning did about as well as a relevant one. Do not present the
+after-warning number as the effect of the warning. A run took about 45 to 50 seconds. The queue uses only the
+first count.
 
-### Staff queue, scam list, trend watch, other clubs
+### Staff queue, scam list, agency trends, other clubs
 - **Queue order:** open campaigns first, scored as reports plus up to 10 points for the share of synthetic
-  members at risk in the latest rehearsal. The weighting is a proposal, not validated.
+  members at risk in the latest rehearsal. The weighting is a proposal, not validated. The analyst can instead
+  order by reports, reports in the last 24 hours, newest report, longest waiting or rehearsal exposure, show
+  open campaigns only, and rehearse all that have no rehearsal yet.
 - **Scam list:** every unverified address, number or account that members shared, most reported first (numbers
   and accounts only as fingerprints). An analyst can list an entry; later checks containing it are
   `suspicious`. Official addresses and shared hosts cannot be listed. The idea of a staff list comes from
   William's staff portal work.
-- **Trend watch:** scam-related items from RSS feeds (UK National Cyber Security Centre, Europol, the UK consumer group Which?) or typed in by
-  staff. Apertus drafts a heads-up; only an analyst publishes it, with its source. It never affects a verdict.
-  No Swiss feed is connected yet.
-- **Other clubs:** one JSON profile adds official domains, brand wording and feeds; one deployment per club.
+- **Agency trends** (`/analyst/trends`, Ebrima's work, `backend/intel/`): news from 14 official sources listed in
+  `sources.json`, shipped with a saved snapshot and fetched when the analyst presses Refresh (scheduled fetching
+  is off by default). An analyst can prepare and publish warnings with watch words; broad words also match
+  harmless messages. The older trend-watch box was removed from the screen; its API remains.
+- **Other clubs:** one JSON profile adds official domains and brand wording; one deployment per club.
   Sharing between clubs and club branding are not built.
 
 ### Community loop

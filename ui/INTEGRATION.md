@@ -32,6 +32,7 @@ demo (mock) mode still works when `NEXT_PUBLIC_API_BASE_URL` is unset.
 | `POST /api/v1/campaigns/{id}/draft` (analyst) | Apertus proposes warning wording; nothing is published. |
 | `GET /api/v1/reports/{id}` | A member follows their own report: waiting, under review, published, not published. |
 | `GET /api/v1/alerts?language=de` | Approved warnings in the member's language. |
+| `GET /api/v1/intel/overview` and other `/api/v1/intel/*` calls (analyst) | Agency trends page `/analyst/trends`: trends, 24-month horizon, prepared warnings, sources. Backend mode only. |
 
 ## Files
 

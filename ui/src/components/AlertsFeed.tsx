@@ -93,7 +93,7 @@ export function AlertsFeed() {
                     ) : (
                       <span className="inline-flex items-center gap-1">
                         <Users aria-hidden className="size-4" />
-                        {t("alerts.reports", { count: a.report_count })}
+                        {a.origin === "agency_trend" ? t("alerts.fromAgencies") : t("alerts.reports", { count: a.report_count })}
                       </span>
                     )}
                     <span>{t("alerts.approvedBy", { who: a.approved_by })}</span>

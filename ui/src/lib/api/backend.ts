@@ -7,6 +7,7 @@ import type {
   Alert,
   AnalysisRequest,
   AnalysisResponse,
+  Campaign,
   CampaignDecisionRequest,
   CampaignListResponse,
   EvidenceItem,
@@ -44,7 +45,8 @@ const CODES: Record<string, ApiErrorCode> = {
   ANALYST_NOT_CONFIGURED: "analyst_token",
 };
 
-async function http<T>(path: string, body?: unknown, { analyst = false, timeout = TIMEOUT_MS } = {}): Promise<T> {
+/** Shared by the backend-only screens (see intel.ts). */
+export async function http<T>(path: string, body?: unknown, { analyst = false, timeout = TIMEOUT_MS } = {}): Promise<T> {
   let res: Response;
   try {
     res = await fetch(`${BASE}${path}`, {
@@ -136,6 +138,8 @@ interface WireCampaign {
   status: "candidate" | "held" | "approved" | "rejected";
   title: string;
   report_count: number;
+  recent_reports: number;
+  priority: Campaign["priority"];
   first_seen: string;
   last_seen: string;
   shared_indicators: Indicator[];

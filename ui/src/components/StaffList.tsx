@@ -5,8 +5,10 @@ import { Ban, Undo2 } from "lucide-react";
 import { dataChanged, decideKeyInfo, keyInfo } from "@/lib/api/client";
 import type { KeyInfoItem } from "@/lib/api/types";
 import { useApiData } from "@/lib/useApiData";
+import { LIST_ORDERS, sortList, type ListOrder } from "@/lib/queue";
 import { useI18n, type MessageKey } from "@/i18n/I18nProvider";
 import { useErrorText } from "@/i18n/errorText";
+import { SortSelect } from "./SortSelect";
 import { Badge, Button, Card } from "./ui";
 
 /** What members reported, ranked, with the analyst's scam list. */
@@ -16,6 +18,7 @@ export function StaffList() {
   const { state } = useApiData(keyInfo);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
+  const [order, setOrder] = useState<ListOrder>("reports");
 
   async function change(item: KeyInfoItem) {
     if (!item.listed && !window.confirm(`${t("staff.confirm")}\n${item.value}`)) return;
@@ -46,8 +49,10 @@ export function StaffList() {
       {items.length === 0 ? (
         <p className="text-grey-600">{t("staff.empty")}</p>
       ) : (
+        <>
+        <SortSelect label="queue.sort" prefix="staff.by" options={LIST_ORDERS} value={order} onChange={setOrder} />
         <ul className="flex flex-col divide-y divide-grey-200">
-          {items.map((item) => (
+          {sortList(items, order).map((item) => (
             <li key={item.indicator} className="flex flex-wrap items-center justify-between gap-3 py-3">
               <div className="min-w-0">
                 <p className="break-all font-bold">{item.value}</p>
@@ -63,6 +68,7 @@ export function StaffList() {
             </li>
           ))}
         </ul>
+        </>
       )}
       <details>
         <summary className="cursor-pointer text-sm font-bold text-dark-blue">

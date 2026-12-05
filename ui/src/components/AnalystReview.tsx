@@ -22,9 +22,10 @@ import type { Campaign, CampaignStatus } from "@/lib/api/types";
 import { formatDateTime, useApiData } from "@/lib/useApiData";
 import { useI18n, type MessageKey } from "@/i18n/I18nProvider";
 import { useErrorText } from "@/i18n/errorText";
+import { AnalystTabs } from "./AnalystTabs";
+import { Queue } from "./Queue";
 import { Rehearsal } from "./Rehearsal";
 import { StaffList } from "./StaffList";
-import { TrendWatch } from "./TrendWatch";
 import { Badge, Button, Card, IconCircle, Notice, type Tone } from "./ui";
 
 const STATUS_TONE: Record<CampaignStatus, Tone> = { candidate: "orange", held: "blue", approved: "green", rejected: "neutral" };
@@ -95,6 +96,7 @@ function CampaignCard({ c }: { c: Campaign }) {
         </div>
         <div className="flex flex-wrap gap-2">
           <Badge tone="blue">{t("analyst.reports", { count: c.report_count })}</Badge>
+          {c.recent_reports !== undefined && <Badge tone="neutral">{t("queue.recent", { count: c.recent_reports })}</Badge>}
           <Badge tone={STATUS_TONE[c.status]}>{t(`analyst.status.${c.status}` as MessageKey)}</Badge>
         </div>
       </div>
@@ -225,6 +227,7 @@ export function AnalystReview() {
       </section>
 
       <div className="mx-auto flex max-w-5xl flex-col gap-5 px-5 py-8">
+        {apiMode === "backend" && <AnalystTabs active="/analyst" />}
         {apiMode === "mock" && (
           <Notice tone="warning" icon={ShieldUser}>
             {t("analyst.demoAuth")}
@@ -275,14 +278,15 @@ export function AnalystReview() {
           {state.status === "ready" && (
             <>
               {state.data.campaigns.length === 0 && <Card className="text-center text-grey-700">{t("analyst.empty")}</Card>}
-              {state.data.campaigns.map((c) => (
-                <CampaignCard key={c.campaign_id} c={c} />
-              ))}
+              {state.data.campaigns.length > 0 && (
+                <Queue campaigns={state.data.campaigns} canRehearse={apiMode === "backend"}>
+                  {(c) => <CampaignCard key={c.campaign_id} c={c} />}
+                </Queue>
+              )}
               {state.data.unclustered_reports > 0 && (
                 <p className="text-sm text-grey-600">{t("analyst.unclustered", { count: state.data.unclustered_reports })}</p>
               )}
               {apiMode === "backend" && <StaffList />}
-              {apiMode === "backend" && <TrendWatch />}
             </>
           )}
         </div>

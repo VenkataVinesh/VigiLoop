@@ -1,0 +1,60 @@
+{
+  "_note": "Calendar kept by TCS staff: known events and yearly peaks that scammers tend to use. Edit freely. Entries are planning prompts, not predictions. Either months (recurring each year), a date, or date null with window (date not known yet).",
+  "entries": [
+    {
+      "id": "online_shopping_peak",
+      "topics": ["scheme:parcel_delivery", "scheme:marketplace"],
+      "months": [11, 12],
+      "confidence": "medium",
+      "title": {"en": "Online shopping peak before Christmas", "de": "Online-Einkaufsspitze vor Weihnachten", "fr": "Pic des achats en ligne avant Noël", "it": "Picco degli acquisti online prima di Natale"},
+      "note": {"en": "Many parcels are expected, so fake delivery fees and fake shops are easy to believe.", "de": "Viele erwarten Pakete. Gefälschte Zustellgebühren und Fake-Shops wirken dann glaubwürdig.", "fr": "Beaucoup attendent des colis : les faux frais de livraison et les faux sites marchands paraissent crédibles.", "it": "Molti aspettano pacchi: false spese di consegna e falsi negozi online sembrano credibili."},
+      "links": []
+    },
+    {
+      "id": "tax_season",
+      "topics": ["scheme:fake_authority"],
+      "months": [2, 3],
+      "confidence": "low",
+      "title": {"en": "Tax return season", "de": "Zeit der Steuererklärung", "fr": "Période de la déclaration d'impôts", "it": "Periodo della dichiarazione d'imposta"},
+      "note": {"en": "Most cantons ask for tax returns in spring. Fake refund and fine messages can use this.", "de": "Die meisten Kantone verlangen die Steuererklärung im Frühling. Falsche Rückerstattungs- und Bussen-Nachrichten können das ausnutzen.", "fr": "La plupart des cantons demandent la déclaration au printemps. De faux messages de remboursement ou d'amende peuvent en profiter.", "it": "La maggior parte dei cantoni chiede la dichiarazione in primavera. Falsi messaggi di rimborso o di multa possono approfittarne."},
+      "links": []
+    },
+    {
+      "id": "summer_travel",
+      "topics": ["scheme:travel_booking"],
+      "months": [5, 6, 7],
+      "confidence": "low",
+      "title": {"en": "Summer holiday bookings", "de": "Buchung der Sommerferien", "fr": "Réservations des vacances d'été", "it": "Prenotazioni delle vacanze estive"},
+      "note": {"en": "Fake holiday rentals and booking messages asking for a deposit.", "de": "Gefälschte Ferienwohnungen und Buchungsnachrichten, die eine Anzahlung verlangen.", "fr": "Fausses locations de vacances et messages de réservation demandant un acompte.", "it": "Falsi alloggi per le vacanze e messaggi di prenotazione che chiedono una caparra."},
+      "links": []
+    },
+    {
+      "id": "year_end_giving",
+      "topics": ["scheme:charity"],
+      "months": [12],
+      "confidence": "low",
+      "title": {"en": "Year-end donations", "de": "Spenden zum Jahresende", "fr": "Dons de fin d'année", "it": "Donazioni di fine anno"},
+      "note": {"en": "Fake charity appeals, and after any large disaster.", "de": "Gefälschte Spendenaufrufe, auch nach grossen Katastrophen.", "fr": "Faux appels aux dons, aussi après une grande catastrophe.", "it": "Falsi appelli alle donazioni, anche dopo grandi catastrofi."},
+      "links": []
+    },
+    {
+      "id": "swiss_eid_launch",
+      "topics": ["scheme:fake_authority", "technique:impersonation", "scheme:account_phishing"],
+      "date": null,
+      "window": "3-12",
+      "confidence": "low",
+      "title": {"en": "Launch of the Swiss e-ID (swiyu)", "de": "Einführung der Schweizer E-ID (swiyu)", "fr": "Lancement de l'e-ID suisse (swiyu)", "it": "Introduzione dell'Id-e svizzera (swiyu)"},
+      "note": {"en": "Planned for 1 December 2026, then postponed in June 2026 with no new date. Expect messages asking people to 'activate' or 'verify' an e-ID.", "de": "Geplant für den 1. Dezember 2026, im Juni 2026 ohne neues Datum verschoben. Mit Nachrichten rechnen, die zum 'Aktivieren' oder 'Bestätigen' einer E-ID auffordern.", "fr": "Prévu pour le 1er décembre 2026, reporté en juin 2026 sans nouvelle date. S'attendre à des messages demandant d'« activer » ou de « vérifier » une e-ID.", "it": "Prevista per il 1° dicembre 2026, rinviata a giugno 2026 senza nuova data. Aspettarsi messaggi che chiedono di «attivare» o «verificare» un'Id-e."},
+      "links": ["https://www.eid.admin.ch/en/20260625-neuer-zeitplan-fuer-die-einfuehrung-der-e-id-und-der-vertrauensinfrastruktur-en"]
+    },
+    {
+      "id": "olympics_2028",
+      "topics": ["scheme:travel_booking", "scheme:prize_lottery", "scheme:marketplace"],
+      "date": "2028-07-14",
+      "confidence": "low",
+      "title": {"en": "Olympic Games Los Angeles 2028", "de": "Olympische Spiele Los Angeles 2028", "fr": "Jeux olympiques de Los Angeles 2028", "it": "Giochi olimpici di Los Angeles 2028"},
+      "note": {"en": "Large events bring fake tickets, travel offers and prize draws.", "de": "Grossanlässe bringen gefälschte Tickets, Reiseangebote und Gewinnspiele.", "fr": "Les grands événements attirent faux billets, fausses offres de voyage et faux concours.", "it": "I grandi eventi portano falsi biglietti, offerte di viaggio e concorsi."},
+      "links": ["https://la28.org/"]
+    }
+  ]
+}

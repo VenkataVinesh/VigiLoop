@@ -2,7 +2,7 @@
 import hashlib
 import json
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from .i18n import t
 from .normalize import REQUEST_SIGNALS
@@ -144,12 +144,14 @@ def priority(db, campaign_id: str, report_count: int) -> dict:
 def list_campaigns(db, status: str | None = None) -> list[dict]:
     rows = db.execute("SELECT * FROM campaigns WHERE ?1 IS NULL OR status=?1 ORDER BY last_seen DESC",
                       (status,)).fetchall()
+    day_ago = (datetime.now(timezone.utc) - timedelta(hours=24)).isoformat(timespec="seconds")
     result = []
     for row in rows:
         members = _members(db, row["id"])
         common = _common_indicators(members)
         domains = [i.split(":", 1)[1] for i in common if i.startswith("domain:")]
         result.append({"id": row["id"], "status": row["status"], "report_count": len(members),
+                       "recent_reports": sum(m["created_at"] >= day_ago for m in members),
                        "title": "Messages linking to " + ", ".join(domains) if domains else "Similar scam messages",
                        "indicators": [_label(i) for i in common],
                        "shared_indicators": [public_indicator(i) for i in common],
@@ -235,6 +237,7 @@ def list_alerts(db, language: str = "en") -> list[dict]:
                        "shared_indicators": [public_indicator(i) for i in indicators],
                        "report_count": len(_members(db, row["campaign_id"])),
                        "checks_warned": row["checks_warned"], "source": _source(db, row["campaign_id"]),
+                       "origin": "agency_trend" if row["campaign_id"].startswith("wat-") else "member_reports",
                        "approved_by": "demo analyst", "approved_at": row["approved_at"]})
     return result
 

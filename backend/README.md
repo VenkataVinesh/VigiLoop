@@ -32,6 +32,9 @@ Interactive API docs: http://localhost:8000/docs. The web UI is in `ui/` (see `u
 | `APERTUS_TIMEOUT_SECONDS` | Default 8; 12 in the event setup |
 | `ANALYST_TOKEN` | Demo analyst token |
 | `VIGILOOP_DB` | Optional database path |
+| `INTEL_REFRESH_HOURS` | Hours between automatic agency-feed refreshes; `0` (default) = only on request |
+| `INTEL_MODEL_TAGGING` | `1` = Apertus tags recent agency items (costs model calls); default off: keyword rules |
+| `INTEL_MODEL_MAX_ITEMS` | Most items Apertus tags per refresh (default 80, 8 per call) |
 
 ## Check
 
@@ -93,6 +96,46 @@ your key). Architecture, results and limits: [MASTER.md](../MASTER.md#evaluation
 
 Other clubs: [clubs/README.md](../clubs/README.md).
 
+## Agency trends (analyst)
+
+Separate from the trend watch above, which lists individual announcements for a heads-up advisory: this
+view counts patterns across many feeds and prepares warnings that are matched against member checks.
+
+Public feeds from 14 Swiss, Austrian, French, Italian, EU, UK and US agencies (`backend/intel/sources.json`)
+are fetched daily. Only those addresses are ever fetched; no link inside them is opened. Each item keeps its
+title, link and date and gets tags from a fixed list (scam type, channel, technique, target, country, "now" or
+"outlook"): keyword rules always, Apertus for recent items when enabled. Trends are plain counts: last 30 days
+against the 90 before, number of agencies and countries, "close to Switzerland" (seen in DE, AT, FR, IT or LI
+but not in CH), shared member reports. Advisories for IT staff never feed a member trend.
+
+The 24-month horizon combines trends seen next door (0–3 months), agency outlook items, yearly peaks (only
+from sources with a full year of history) and a staff calendar (`backend/intel/horizon.json`). Each entry
+states its basis and a confidence of low or medium; they are planning prompts, not predictions.
+
+An analyst can prepare a warning from a trend (Apertus drafts title, advice and watch words). Members do
+not see it. Member checks whose word fingerprints contain two watch words plus a request, pressure or unknown
+link (or three watch words) are counted, keeping only the time and channel. When matches appear, the analyst
+publishes it; it is then matched for members like any approved warning and translated.
+
+| Call | Body | Returns |
+|---|---|---|
+| `GET /api/v1/intel/overview` | header | trends, horizon, prepared warnings, source status, counts |
+| `GET /api/v1/intel/topics/{topic}` | header | agency items for one tag, e.g. `scheme:parcel_delivery` |
+| `POST /api/v1/intel/refresh` | header | per-source fetch result |
+| `POST /api/v1/intel/topics/{topic}/draft` | header | `title, advice, keywords, source` |
+| `POST /api/v1/intel/watches` | header; `topic, title, advice, keywords` | prepared warning |
+| `POST /api/v1/intel/watches/{id}/publish` | header; `title, advice` | published warning, `translated_to` |
+| `POST /api/v1/intel/watches/{id}/dismiss` | header | dismissed warning |
+
+```bash
+.venv/bin/python -m backend.intel refresh     # fetch every feed now
+.venv/bin/python -m backend.intel tag         # Apertus tagging (INTEL_MODEL_TAGGING=1)
+.venv/bin/python -m backend.intel snapshot    # save backend/intel/snapshot.json for offline demos
+```
+
+An empty database is filled from `snapshot.json` (titles, links, dates and tags captured 5 December 2026;
+no summaries), and each item from it is labelled as such.
+
 ## Limitations
 
 - Keyword rules: English, with partial German, French and Italian. Easy to evade by rewording.
@@ -106,3 +149,6 @@ Other clubs: [clubs/README.md](../clubs/README.md).
 - Demo authorisation is one shared token. No rate limiting. Pending analyses live in memory for 30 minutes,
   so run a single server process.
 - Demo messages are synthetic.
+- Agency trends count news items, not victims, and reflect what each agency chooses to publish. No usable
+  feed was found for the Swiss NCSC (BACS), ENISA, Germany's BSI, the US FTC or CSIRT Italia. Keyword tags
+  over-tag general articles. Trend and horizon thresholds are proposals, not validated.

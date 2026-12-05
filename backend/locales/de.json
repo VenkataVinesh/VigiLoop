@@ -75,6 +75,7 @@
   "match.indicator": "gleiche {what}",
   "match.scheme": "gleiche Art von Schema, beurteilt vom KI-Modell",
   "match.similar": "ähnliche Formulierungen und dieselbe Art von Anfrage",
+  "match.agency": "dieselbe Art von Betrug, vor der Sicherheitsbehörden gewarnt haben",
   "what.domain": "Webadresse {value}",
   "what.phone": "Telefonnummer",
   "what.iban": "Bankkontonummer",

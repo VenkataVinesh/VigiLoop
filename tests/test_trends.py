@@ -52,7 +52,7 @@ def test_rehearsal_raises_a_campaign_in_the_queue(client, monkeypatch):
     fake_model(monkeypatch, lambda persona, warning: "comply", [])
     assert rehearse(client, first).status_code == 200
     top = client.get("/api/v1/campaigns", headers=AUTH).json()["campaigns"][0]
-    assert top["id"] == first
+    assert top["id"] == first and top["recent_reports"] == 3
     assert top["priority"] == {"score": 13, "report_points": 3, "rehearsal_points": 10, "at_risk": 30, "answered": 30}
 
 

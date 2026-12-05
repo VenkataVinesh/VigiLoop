@@ -75,6 +75,7 @@
   "match.indicator": "même {what}",
   "match.scheme": "même type de schéma, jugé par le modèle d'IA",
   "match.similar": "même formulation et même type de demande",
+  "match.agency": "le même type d'escroquerie que celui signalé par des agences de sécurité",
   "what.domain": "adresse web {value}",
   "what.phone": "numéro de téléphone",
   "what.iban": "compte bancaire",

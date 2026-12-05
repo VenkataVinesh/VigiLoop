@@ -124,6 +124,14 @@ class TrendDecision(Strict):
     alert: "AlertText | None" = None
 
 
+class WatchRequest(Strict):
+    """A warning the analyst prepares from an agency trend. Not shown to members until published."""
+    topic: str = Field(max_length=60)
+    title: str = Field(min_length=3, max_length=120)
+    advice: str = Field(min_length=3, max_length=500)
+    keywords: list[str] = Field(min_length=2, max_length=60)
+
+
 class DecisionRequest(Strict):
     decision: Literal["approve", "reject", "hold"]
     reason: str = Field(default="", max_length=500)

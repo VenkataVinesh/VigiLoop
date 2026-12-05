@@ -1,0 +1,33 @@
+{
+  "_note": "Official public feeds only. Only these addresses are ever fetched. kind: consumer = scam warnings for the public, technical = advisories for IT staff, mixed = both. Checked by hand on 5 Dec 2026. No usable feed was found for the Swiss NCSC (BACS), ENISA, Germany's BSI consumer warnings, the US FTC or CSIRT Italia (refuses automated requests).",
+  "sources": [
+    {"id": "cybercrimepolice_ch", "name": "cybercrimepolice.ch", "org": "Kantonspolizei Zürich", "country": "CH", "language": "de", "kind": "consumer",
+     "url": "https://cybercrimepolice.ch/de/rss-feed", "home": "https://cybercrimepolice.ch/de/"},
+    {"id": "skppsc_ch", "name": "Schweizerische Kriminalprävention", "org": "SKP PSC", "country": "CH", "language": "de", "kind": "consumer",
+     "url": "https://www.skppsc.ch/de/feed/", "home": "https://www.skppsc.ch/de/"},
+    {"id": "ebas_ch", "name": "eBanking – aber sicher!", "org": "Hochschule Luzern", "country": "CH", "language": "de", "kind": "consumer",
+     "url": "https://www.ebas.ch/feed/", "home": "https://www.ebas.ch/"},
+    {"id": "watchlist_at", "name": "Watchlist Internet", "org": "Österreichisches Institut für angewandte Telekommunikation", "country": "AT", "language": "de", "kind": "consumer",
+     "url": "https://www.watchlist-internet.at/rss/", "home": "https://www.watchlist-internet.at/"},
+    {"id": "cybermalveillance_fr", "name": "Cybermalveillance.gouv.fr – alertes", "org": "GIP ACYMA", "country": "FR", "language": "fr", "kind": "consumer",
+     "url": "https://www.cybermalveillance.gouv.fr/feed/atom-flux-alertes", "home": "https://www.cybermalveillance.gouv.fr/"},
+    {"id": "cybermalveillance_news_fr", "name": "Cybermalveillance.gouv.fr – actualités", "org": "GIP ACYMA", "country": "FR", "language": "fr", "kind": "mixed",
+     "url": "https://www.cybermalveillance.gouv.fr/feed/atom-flux-actualites", "home": "https://www.cybermalveillance.gouv.fr/"},
+    {"id": "poliziapostale_it", "name": "Polizia Postale – alert", "org": "Polizia di Stato", "country": "IT", "language": "it", "kind": "consumer",
+     "url": "https://www.commissariatodips.it/rss-alert.xml", "home": "https://www.commissariatodips.it/"},
+    {"id": "europol_eu", "name": "Europol newsroom", "org": "Europol", "country": "EU", "language": "en", "kind": "mixed",
+     "url": "https://www.europol.europa.eu/rss.xml", "home": "https://www.europol.europa.eu/"},
+    {"id": "certeu_eu", "name": "CERT-EU security advisories", "org": "CERT-EU", "country": "EU", "language": "en", "kind": "technical",
+     "url": "https://cert.europa.eu/publications/security-advisories-rss", "home": "https://cert.europa.eu/"},
+    {"id": "certfr_fr", "name": "CERT-FR", "org": "ANSSI", "country": "FR", "language": "fr", "kind": "technical",
+     "url": "https://www.cert.ssi.gouv.fr/feed/", "home": "https://www.cert.ssi.gouv.fr/"},
+    {"id": "ncsc_uk", "name": "NCSC UK", "org": "National Cyber Security Centre", "country": "GB", "language": "en", "kind": "mixed",
+     "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml", "home": "https://www.ncsc.gov.uk/"},
+    {"id": "ic3_us", "name": "IC3 public service announcements", "org": "FBI", "country": "US", "language": "en", "kind": "consumer",
+     "url": "https://www.ic3.gov/PSA/RSS", "home": "https://www.ic3.gov/"},
+    {"id": "cisa_us", "name": "CISA advisories", "org": "CISA", "country": "US", "language": "en", "kind": "technical",
+     "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml", "home": "https://www.cisa.gov/"},
+    {"id": "nsa_us", "name": "NSA news", "org": "National Security Agency", "country": "US", "language": "en", "kind": "technical",
+     "url": "https://www.nsa.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=920&max=10", "home": "https://www.nsa.gov/"}
+  ]
+}
