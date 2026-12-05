@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from . import lookup, model, staff
 from .campaigns import alert_title, describe, match_alerts, published_schemes
 from .i18n import TEXT, t, translated
+from .intel import watches as intel_watches
 from .normalize import REQUEST_SIGNALS, Normalized, is_official, normalize
 from .schemas import AnalysisRequest, AnalysisResponse, Evidence, Indicator, MatchedAlert, Step
 
@@ -152,6 +153,8 @@ def analyze(request: AnalysisRequest, db) -> tuple[AnalysisResponse, Normalized]
         listed.append(evidence[-1].description)
 
     matches = match_alerts(db, n.indicators, n.tokens, n.signals, language)
+    # Warnings published from agency trends are matched by their watch words.
+    matches += intel_watches.alert_matches(db, n, language, {m["alert_id"] for m in matches})
     for match in matches:
         add("approved_alert_match", "checked", "alert_match", "approved_alerts",
             ["A match is not proof that this is the same sender"], now, title=match["title"], reason=match["reason"])

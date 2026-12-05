@@ -75,6 +75,7 @@
   "match.indicator": "same {what}",
   "match.scheme": "same kind of scheme, judged by the AI model",
   "match.similar": "similar wording and the same kind of request",
+  "match.agency": "the same kind of scheme that security agencies warned about",
   "what.domain": "web address {value}",
   "what.phone": "phone number",
   "what.iban": "bank account",

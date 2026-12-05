@@ -22,6 +22,7 @@ import type { Campaign, CampaignStatus } from "@/lib/api/types";
 import { formatDateTime, useApiData } from "@/lib/useApiData";
 import { useI18n, type MessageKey } from "@/i18n/I18nProvider";
 import { useErrorText } from "@/i18n/errorText";
+import { AnalystTabs } from "./AnalystTabs";
 import { Rehearsal } from "./Rehearsal";
 import { StaffList } from "./StaffList";
 import { TrendWatch } from "./TrendWatch";
@@ -225,6 +226,7 @@ export function AnalystReview() {
       </section>
 
       <div className="mx-auto flex max-w-5xl flex-col gap-5 px-5 py-8">
+        {apiMode === "backend" && <AnalystTabs active="/analyst" />}
         {apiMode === "mock" && (
           <Notice tone="warning" icon={ShieldUser}>
             {t("analyst.demoAuth")}

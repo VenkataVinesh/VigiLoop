@@ -6,6 +6,8 @@ import pytest
 # Set before the app loads .env so tests never use a real key.
 os.environ["PUBLICAI_API_KEY"] = ""
 os.environ["ANALYST_TOKEN"] = "test-analyst-token"
+os.environ["INTEL_REFRESH_HOURS"] = "0"  # never start the daily feed refresh in tests
+os.environ["INTEL_MODEL_TAGGING"] = "0"
 
 from fastapi.testclient import TestClient  # noqa: E402
 

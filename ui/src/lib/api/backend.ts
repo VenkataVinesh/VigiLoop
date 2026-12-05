@@ -44,7 +44,8 @@ const CODES: Record<string, ApiErrorCode> = {
   ANALYST_NOT_CONFIGURED: "analyst_token",
 };
 
-async function http<T>(path: string, body?: unknown, { analyst = false, timeout = TIMEOUT_MS } = {}): Promise<T> {
+/** Shared by the backend-only screens (see intel.ts). */
+export async function http<T>(path: string, body?: unknown, { analyst = false, timeout = TIMEOUT_MS } = {}): Promise<T> {
   let res: Response;
   try {
     res = await fetch(`${BASE}${path}`, {

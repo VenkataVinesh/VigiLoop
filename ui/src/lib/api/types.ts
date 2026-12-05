@@ -273,6 +273,8 @@ export interface Alert {
   report_count: number;
   machine_translated?: boolean;
   checks_warned?: number;
+  /** "agency_trend": prepared from security-agency news before reports arrived, then published by an analyst. */
+  origin?: "agency_trend" | "member_reports";
 }
 
 // ---------- GET /health ----------

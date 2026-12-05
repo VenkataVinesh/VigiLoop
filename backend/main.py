@@ -1,6 +1,8 @@
 import hmac
 import threading
 import time
+from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 from typing import Literal
 
 from fastapi import Depends, FastAPI, Header, Request
@@ -11,18 +13,27 @@ from starlette.exceptions import HTTPException
 
 from . import campaigns, club, config, model, panel, staff, store, trends
 from .i18n import t
+from .intel import service as intel_service
+from .intel import taxonomy, watches
+from .intel import trends as intel_trends  # backend.trends is the separate trend watch
 from .normalize import normalize
-from .schemas import (MAX_EMAIL, MAX_TEXT, AnalysisRequest, AnalysisResponse, DecisionRequest, ListDecision,
-                      RehearsalRequest, ReportRequest,
-                      TrendDecision, TrendInput)
+from .schemas import (MAX_EMAIL, MAX_TEXT, AlertText, AnalysisRequest, AnalysisResponse, DecisionRequest, ListDecision,
+                      RehearsalRequest, ReportRequest, TrendDecision, TrendInput, WatchRequest)
 from .verdict import analyze
 
 TTL_SECONDS = 30 * 60
 MAX_PENDING = 1000
-pending: dict[str, tuple[float, list, list, list, str, str]] = {}  # analysis_id -> minimised data, memory only
+pending: dict[str, tuple[float, list, list, list, str, str, list]] = {}  # analysis_id -> minimised data, memory only
 pending_lock = threading.Lock()
 
-app = FastAPI(title="VigiLoop API", version="0.1.0")
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    intel_service.start_scheduler()  # daily agency-feed refresh, only when INTEL_REFRESH_HOURS is set
+    yield
+
+
+app = FastAPI(title="VigiLoop API", version="0.1.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
                    allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-Analyst-Token"])
 
@@ -78,6 +89,11 @@ def create_analysis(body: AnalysisRequest):
         response, n = analyze(body, db)
         if not body.repeat:
             campaigns.count_warned(db, response.matched_approved_alert_ids)
+            watches.record(db, n, body.channel)  # time and channel only, as for published warnings
+    # Scam types named by the keyword rules; counted only if the member later shares a report.
+    tags = taxonomy.rule_tags(n.redacted, "CH", "consumer")
+    topics = [topic for topic in taxonomy.topics(tags)
+              if topic.split(":", 1)[1] not in ("malware", "vulnerability", "data_breach")]
     if response.report_eligible:
         with pending_lock:
             now = time.monotonic()
@@ -86,7 +102,7 @@ def create_analysis(body: AnalysisRequest):
             while len(pending) >= MAX_PENDING:
                 del pending[next(iter(pending))]
             pending[response.analysis_id] = (now + TTL_SECONDS, n.indicators, n.tokens, n.signals, body.channel,
-                                             response.display_language)
+                                             response.display_language, topics)
     return response
 
 
@@ -98,10 +114,13 @@ def create_report(body: ReportRequest):
         entry = pending.get(body.analysis_id)
     if not entry or entry[0] < time.monotonic():
         raise ApiError(404, "ANALYSIS_NOT_FOUND", "This analysis is unknown or expired. Please submit it again.")
-    indicators, tokens, signals, channel, language = entry[1:]
+    indicators, tokens, signals, channel, language, topics = entry[1:]
     with store.connect() as db:
         report_id, status, campaign_id = campaigns.add_report(db, indicators, tokens, signals, channel,
                                                               body.consent_text_version)
+        if status == "accepted":
+            seen = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            db.executemany("INSERT INTO intel_local VALUES(?,?)", [(topic, seen) for topic in topics])
         related = campaigns.report_status(db, report_id)["related_report_count"]
     return {"report_id": report_id, "status": status, "community_message": t(language, f"report.{status}"),
             "related_report_count": related, "candidate_campaign_ids": [campaign_id] if campaign_id else []}
@@ -252,3 +271,78 @@ def decide_trend(trend_id: str, body: TrendDecision):
 def get_alerts(language: Literal["en", "de", "fr", "it"] = "en"):
     with store.connect() as db:
         return {"alerts": campaigns.list_alerts(db, language)}
+
+
+# --- Agency trends (analyst only) -------------------------------------------------------------------------------
+
+def _topic(topic: str) -> str:
+    if not watches.valid_topic(topic):
+        raise ApiError(404, "TOPIC_NOT_FOUND", "Unknown scam type or technique")
+    return topic
+
+
+@app.get("/api/v1/intel/overview", dependencies=[Depends(analyst)])
+def intel_overview():
+    """Trends, the 24-month horizon, prepared warnings and the state of every source, in one call."""
+    with store.connect() as db:
+        loaded = intel_service.load_snapshot_if_empty(db)
+        trend_list = intel_trends.compute(db)
+        return {"trends": trend_list, "horizon": intel_trends.horizon(db, trend_list), "watches": watches.list_all(db),
+                "sources": intel_service.sources_status(db), "items": intel_service.item_counts(db),
+                "last_refresh": intel_service.last_refresh(db), "snapshot": intel_service.snapshot_info(),
+                "snapshot_loaded_now": loaded, "tagging": intel_service.tagging_status(),
+                "refresh_hours": intel_service.refresh_hours()}
+
+
+@app.get("/api/v1/intel/topics/{topic}", dependencies=[Depends(analyst)])
+def intel_topic(topic: str):
+    with store.connect() as db:
+        return {"topic": _topic(topic), "items": intel_trends.topic_items(db, topic)}
+
+
+@app.post("/api/v1/intel/refresh", dependencies=[Depends(analyst)])
+def intel_refresh():
+    """Fetches the listed feeds now. Apertus tagging, if enabled, continues in the background."""
+    return {**intel_service.refresh_and_tag(), "tagging": intel_service.tagging_status()}
+
+
+@app.post("/api/v1/intel/topics/{topic}/draft", dependencies=[Depends(analyst)])
+def intel_draft(topic: str):
+    """Apertus proposes a warning and watch words from the agency items. Nothing is stored or published."""
+    with store.connect() as db:
+        items = intel_trends.topic_items(db, _topic(topic), limit=8)
+    return watches.draft(topic, items)
+
+
+@app.post("/api/v1/intel/watches", dependencies=[Depends(analyst)])
+def intel_prepare(body: WatchRequest):
+    _topic(body.topic)
+    try:
+        with store.connect() as db:
+            return watches.create(db, body.topic, body.title, body.advice, body.keywords)
+    except ValueError as error:
+        raise ApiError(422, "INVALID_INPUT", str(error))
+
+
+def _watch_action(watch_id: str, action):
+    try:
+        with store.connect() as db:
+            return action(db)
+    except KeyError:
+        raise ApiError(404, "WATCH_NOT_FOUND", "Unknown prepared warning")
+    except watches.Conflict as conflict:
+        raise ApiError(409, "INVALID_TRANSITION", str(conflict))
+
+
+@app.post("/api/v1/intel/watches/{watch_id}/publish", dependencies=[Depends(analyst)])
+def intel_publish(watch_id: str, body: AlertText):
+    """The analyst publishes a prepared warning. It is then matched for members and translated."""
+    alert = _watch_action(watch_id, lambda db: watches.publish(db, watch_id, body.title, body.advice))
+    translated = _translate(alert)
+    with store.connect() as db:
+        return {**watches.get(db, watch_id), "translated_to": translated}
+
+
+@app.post("/api/v1/intel/watches/{watch_id}/dismiss", dependencies=[Depends(analyst)])
+def intel_dismiss(watch_id: str):
+    return _watch_action(watch_id, lambda db: watches.dismiss(db, watch_id))

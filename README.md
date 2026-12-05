@@ -35,6 +35,9 @@ flowchart LR
 | Screenshots read on the member's own device | Nothing is published without approval |
 | Separate consents: AI reading, web address check, report sharing; a one-tap deeper check | Approved warnings translated into DE, FR, IT |
 | "Your reports": what your report led to | Count of later checks each warning matched |
+| | **Agency trends**: daily news from 14 security agencies, grouped by scam type; "close to Switzerland" signals |
+| | A 24-month horizon (trends next door, agency outlooks, yearly peaks, a staff calendar), each with its basis |
+| | Warnings prepared before a scam arrives; an alert when member checks start to match |
 
 **How Apertus is used:** it reads masked text and explains it in the member's language, recognises a
 published scheme in a new language, drafts warnings and translates them. It can only make a verdict more
@@ -84,6 +87,8 @@ Open http://localhost:3000. Without `ui/.env.local` the UI runs in a clearly lab
 1. On `/`, open the demo examples. Check examples 1, 2 and 3 and share each report. Tick the Apertus box for the AI reading.
 2. On `/analyst` (linked in the page footer), enter your analyst token, draft the warning, edit it and approve.
 3. Check example 4 (a French variant with a new address), then open `/alerts`.
+4. On `/analyst/trends`, prepare a warning from a trend (for example parcels), check example 1 on `/`, and
+   see "Arrived in Switzerland" on the trends page. Publish it to warn members.
 
 All demo messages are synthetic.
 

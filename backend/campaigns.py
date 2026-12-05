@@ -235,6 +235,7 @@ def list_alerts(db, language: str = "en") -> list[dict]:
                        "shared_indicators": [public_indicator(i) for i in indicators],
                        "report_count": len(_members(db, row["campaign_id"])),
                        "checks_warned": row["checks_warned"], "source": _source(db, row["campaign_id"]),
+                       "origin": "agency_trend" if row["campaign_id"].startswith("wat-") else "member_reports",
                        "approved_by": "demo analyst", "approved_at": row["approved_at"]})
     return result
 
