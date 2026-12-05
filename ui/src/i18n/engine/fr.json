@@ -81,7 +81,7 @@
         "apertus": "English",
         "fixed": "anglais",
         "reason": "Apertus left the language name in English",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "lang.de",
@@ -89,7 +89,7 @@
         "apertus": "German",
         "fixed": "allemand",
         "reason": "Apertus left the language name in English",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "lang.fr",
@@ -97,7 +97,7 @@
         "apertus": "French",
         "fixed": "français",
         "reason": "Apertus left the language name in English",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "lang.it",
@@ -105,7 +105,7 @@
         "apertus": "Italian",
         "fixed": "italien",
         "reason": "Apertus left the language name in English",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.keyword.label",
@@ -113,7 +113,7 @@
         "apertus": "Mentions {category}",
         "fixed": "Mentionne {category}",
         "reason": "'Mentions' is a noun in French",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "share.pattern",
@@ -121,7 +121,7 @@
         "apertus": "Mentions {categories}",
         "fixed": "Mentionne {categories}",
         "reason": "same as ev.keyword.label",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.links.found",
@@ -129,7 +129,7 @@
         "apertus": "Trouvé {count} lien : {domains}",
         "fixed": "Liens trouvés : {count} ({domains})",
         "reason": "'Trouvé {count} lien' is wrong for more than one link",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "risk.shortener",
@@ -137,7 +137,7 @@
         "apertus": "est un raccourci qui masque la destination réelle",
         "fixed": "est un raccourcisseur de liens qui masque la destination réelle",
         "reason": "'un raccourci' means a shortcut",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.alerts.noMatch",
@@ -145,7 +145,7 @@
         "apertus": "Avertissements approuvés comparés : {count}. Aucun match.",
         "fixed": "Avertissements approuvés comparés : {count}. Aucune correspondance.",
         "reason": "'match' is an anglicism",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "next.suspicious",
@@ -153,7 +153,7 @@
         "apertus": "Ne cliquez pas sur le lien, n'appelez pas et ne payez rien. Vous pouvez supprimer le message.",
         "fixed": "Ne cliquez pas sur le lien, ne rappelez pas et ne payez rien. Vous pouvez supprimer le message.",
         "reason": "English says 'call back' ('rappeler'), not 'call'",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "translation.demo",
@@ -161,7 +161,7 @@
         "apertus": "Mode démo : ces phrases ont été traduites à l'avance par Apertus. Votre message lui-même n'a pas été envoyé à Apertus.",
         "fixed": "Mode démo : ces phrases ont été traduites à l'avance par Apertus, avec quelques corrections. Votre message lui-même n'a pas été envoyé à Apertus.",
         "reason": "English source changed to mention corrections",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "next.uncertain",
@@ -169,7 +169,7 @@
         "apertus": "Ne réagissez pas à ce message pour l'instant. Contactez l'expéditeur via un canal que vous connaissez déjà, comme leur application officielle ou un numéro de téléphone de confiance.",
         "fixed": "Ne réagissez pas à ce message pour l'instant. Contactez l'expéditeur via un canal que vous connaissez déjà, comme son application officielle ou un numéro de téléphone de confiance.",
         "reason": "'leur' did not agree with singular 'l'expéditeur'",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       }
     ]
   },

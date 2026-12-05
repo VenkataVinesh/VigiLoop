@@ -379,7 +379,7 @@
         "apertus": "Premier signalé {first} · dernier signalé {last}",
         "fixed": "Premier signalement {first} · dernier signalement {last}",
         "reason": "'Premier signalé' is ungrammatical",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "apiError.alreadyDecided",
@@ -387,7 +387,7 @@
         "apertus": "Cette campagne a déjà été décidée.",
         "fixed": "Une décision a déjà été prise pour cette campagne.",
         "reason": "'une campagne décidée' is awkward",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "check.title",
@@ -435,7 +435,7 @@
         "apertus": "Faux autorités (police, douanes, impôts)",
         "fixed": "Fausses autorités (police, douane, impôts)",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "intel.horizon.nearby",
@@ -443,7 +443,7 @@
         "apertus": "{count} éléments de l'agence dans les 30 jours en provenance de {countries}, aucun encore en provenance de Suisse.",
         "fixed": "{count} articles d'agences en 30 jours en provenance de {countries}, aucun encore de Suisse.",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "intel.audience.technical",
@@ -451,7 +451,7 @@
         "apertus": "Actualités informatiques, pas une arnaque de membre",
         "fixed": "Actualité informatique, pas une arnaque visant les membres",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "intel.source.stored",
@@ -459,7 +459,7 @@
         "apertus": "Éléments enregistrés : {count}",
         "fixed": "Articles enregistrés : {count}",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "intel.horizon.outlook",
@@ -467,7 +467,7 @@
         "apertus": "Éléments de prévision de l'agence qui en parlent : {count} ({sources}).",
         "fixed": "Articles de prospective d'agences qui en parlent : {count} ({sources}).",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "analyst.tabs.trends",
@@ -475,7 +475,7 @@
         "apertus": "Tendances de l'agence",
         "fixed": "Tendances des agences",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "intel.watches.subtitle",
@@ -483,7 +483,7 @@
         "apertus": "Les membres ne voient pas ceux-ci tant que vous ne les publiez pas. Les contrôles des membres contenant les mots-clés de surveillance sont comptabilisés ; seules l'heure et le canal sont conservés.",
         "fixed": "Les membres ne voient ces avertissements qu'après leur publication. Les vérifications de membres contenant les mots de veille sont comptées ; seuls l'heure et le canal sont conservés.",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "alerts.fromAgencies",
@@ -491,7 +491,7 @@
         "apertus": "Préparés à partir des avertissements des agences de sécurité",
         "fixed": "Préparé à partir d'avertissements d'agences de sécurité",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       }
     ]
   },

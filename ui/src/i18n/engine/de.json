@@ -81,7 +81,7 @@
         "apertus": "English",
         "fixed": "Englisch",
         "reason": "Apertus left the language name in English",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "lang.de",
@@ -89,7 +89,7 @@
         "apertus": "German",
         "fixed": "Deutsch",
         "reason": "Apertus left the language name in English",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "lang.fr",
@@ -97,7 +97,7 @@
         "apertus": "French",
         "fixed": "Französisch",
         "reason": "Apertus left the language name in English",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "lang.it",
@@ -105,7 +105,7 @@
         "apertus": "Italian",
         "fixed": "Italienisch",
         "reason": "Apertus left the language name in English",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.keyword.label",
@@ -113,7 +113,7 @@
         "apertus": "Erwähnungen {category}",
         "fixed": "Erwähnt {category}",
         "reason": "'Erwähnungen' is a noun ('mentions'), not 'it mentions'",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "share.pattern",
@@ -121,7 +121,7 @@
         "apertus": "Erwähnungen {categories}",
         "fixed": "Erwähnt {categories}",
         "reason": "same as ev.keyword.label",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "risk.ip",
@@ -129,7 +129,7 @@
         "apertus": "verwendet eine rohe IP-Adresse statt eines Namens",
         "fixed": "verwendet eine IP-Adresse statt eines Namens",
         "reason": "'rohe IP-Adresse' is not idiomatic",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "next.uncertain",
@@ -137,7 +137,7 @@
         "apertus": "Handeln Sie noch nicht auf diese Nachricht. Kontaktieren Sie den Absender über einen Ihnen bereits bekannten Kanal, wie die offizielle App oder eine vertrauenswürdige Telefonnummer.",
         "fixed": "Reagieren Sie noch nicht auf diese Nachricht. Kontaktieren Sie den Absender über einen Ihnen bereits bekannten Kanal, zum Beispiel die offizielle App oder eine Telefonnummer, der Sie vertrauen.",
         "reason": "'Handeln Sie … auf diese Nachricht' is an anglicism",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "next.none",
@@ -145,7 +145,7 @@
         "apertus": "Wenn diese Nachricht später zur Zahlung, zum Einloggen oder zum Teilen persönlicher Daten auffordert, prüfen Sie zuerst mit dem Absender über einen Ihnen bereits bekannten Kanal.",
         "fixed": "Wenn diese Nachricht Sie später zum Bezahlen, Einloggen oder Teilen persönlicher Daten auffordert, klären Sie das zuerst mit dem Absender über einen Ihnen bereits bekannten Kanal.",
         "reason": "'prüfen Sie zuerst mit dem Absender' is unclear",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.model.label",
@@ -153,7 +153,7 @@
         "apertus": "AI-Auswertung der Nachricht (Apertus)",
         "fixed": "KI-Auswertung der Nachricht (Apertus)",
         "reason": "German uses 'KI', as elsewhere in the UI",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.privacy.label",
@@ -161,7 +161,7 @@
         "apertus": "Entfernte persönliche Daten vor Weitergabe",
         "fixed": "Persönliche Daten vor der Weitergabe entfernt",
         "reason": "word order made it read as a list of removed data",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.linkRisks.noLinks",
@@ -169,7 +169,7 @@
         "apertus": "Keine Links vorhanden zur Prüfung.",
         "fixed": "Keine Links zum Prüfen vorhanden.",
         "reason": "word order",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "translation.demo",
@@ -177,7 +177,7 @@
         "apertus": "Demo-Modus: Diese Sätze wurden im Voraus von Apertus übersetzt. Ihre Nachricht selbst wurde nicht an Apertus gesendet.",
         "fixed": "Demo-Modus: Diese Sätze wurden im Voraus von Apertus übersetzt und teilweise korrigiert. Ihre Nachricht selbst wurde nicht an Apertus gesendet.",
         "reason": "English source changed to mention corrections",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "cat.prize",
@@ -185,7 +185,7 @@
         "apertus": "ein Gewinn oder eine Investition",
         "fixed": "einen Gewinn oder eine Investition",
         "reason": "follows 'Erwähnt': needs accusative 'einen'",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.links.found",
@@ -193,7 +193,7 @@
         "apertus": "Gefunden {count}: {domains}",
         "fixed": "{count} gefunden: {domains}",
         "reason": "word order: 'Gefunden 1:' read awkwardly",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.alerts.noMatch",
@@ -201,7 +201,7 @@
         "apertus": "Verglichen wurden genehmigte Warnungen: {count}. Keine Übereinstimmung.",
         "fixed": "Verglichene genehmigte Warnungen: {count}. Keine Übereinstimmung.",
         "reason": "awkward word order; count-neutral form like the English so '1' reads correctly",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.model.detail",
@@ -209,7 +209,7 @@
         "apertus": "Demo-Modus: kein KI-Modell wurde aufgerufen, um Ihre Nachricht zu lesen.",
         "fixed": "Demo-Modus: Es wurde kein KI-Modell aufgerufen, um Ihre Nachricht zu lesen.",
         "reason": "capitalisation after colon and word order",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.ocr.read",
@@ -217,7 +217,7 @@
         "apertus": "Lesen Sie auf Ihrem Gerät; das Bild wurde nicht gesendet. Erkennungsgenauigkeit: etwa {confidence}%.",
         "fixed": "Auf Ihrem Gerät gelesen; das Bild wurde nicht gesendet. Zuverlässigkeit der Erkennung: etwa {confidence}%.",
         "reason": "'Lesen Sie' is an instruction, not 'read (done)'; 'Genauigkeit' means accuracy, not confidence; avoids 'Sicherheit'",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.ocr.readEdited",
@@ -225,7 +225,7 @@
         "apertus": "Lesen Sie auf Ihrem Gerät; das Bild wurde nicht gesendet. Erkennungsgenauigkeit: etwa {confidence}%. Sie haben den Text vor der Prüfung korrigiert.",
         "fixed": "Auf Ihrem Gerät gelesen; das Bild wurde nicht gesendet. Zuverlässigkeit der Erkennung: etwa {confidence}%. Sie haben den Text vor der Prüfung korrigiert.",
         "reason": "same as ev.ocr.read",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.ocr.noText",
@@ -233,7 +233,7 @@
         "apertus": "Im Bild wurde kein Text gefunden. Nur der von Ihnen getippte Text wurde geprüft.",
         "fixed": "Im Bild wurde kein Text gefunden. Nur der von Ihnen eingegebene Text wurde geprüft.",
         "reason": "'eingegeben', as in ev.ocr.detail",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.ocr.failed",
@@ -241,7 +241,7 @@
         "apertus": "Das Lesen des Bildes funktionierte nicht. Nur der von Ihnen getippte Text wurde geprüft.",
         "fixed": "Das Bild konnte nicht gelesen werden. Nur der von Ihnen eingegebene Text wurde geprüft.",
         "reason": "more natural wording; 'eingegeben', as in ev.ocr.detail",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       }
     ]
   },

@@ -11,7 +11,7 @@ npm run dev          # http://localhost:3000
 ```
 
 With no backend configured the UI runs in **demo mode**: a clearly labelled in-browser mock
-(`src/lib/mock/`) with synthetic examples. To use Venkat's backend:
+(`src/lib/mock/`) with synthetic examples. To use the backend:
 
 ```bash
 cp .env.example .env.local   # then set NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
@@ -27,6 +27,7 @@ it never silently falls back to the mock.
 | `/` | Member | Choose type (SMS, email, WhatsApp, link, screenshot, phone call) → verdict, one next action, what was / was not checked → optional consented report. Screenshots: choose, paste (Ctrl/⌘+V) or drag in an image; its text is read on the device |
 | `/alerts` | Member | Approved warnings only |
 | `/analyst` | Analyst (demo, no login) | Candidate campaigns with *why they are grouped* → approve (publishes warning) or reject |
+| `/analyst/trends` | Analyst (backend mode) | Scam trends from official agency sources; prepare and publish warnings |
 
 ## Demo story (demo mode)
 
