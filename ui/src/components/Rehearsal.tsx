@@ -87,9 +87,13 @@ export function Rehearsal({
             <Badge tone={PRIORITY_TONE[result.priority]}>{t(`rehearsal.priority.${result.priority}` as MessageKey)}</Badge>
             <p className="text-lg font-bold">
               {t("rehearsal.headline", { risk: result.at_risk, total: result.answered })}
-              {result.warning && ` ${t("rehearsal.after", { left: result.still_at_risk })}`}
             </p>
           </div>
+          {result.warning && result.control_at_risk !== null && (
+            <p className="text-sm">
+              {t("rehearsal.after", { left: result.still_at_risk, control: result.control_at_risk })}
+            </p>
+          )}
           <p className="text-sm text-grey-600">{t("rehearsal.rule")}</p>
 
           <ul className="flex flex-wrap gap-2">

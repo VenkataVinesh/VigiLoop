@@ -176,6 +176,8 @@ export interface Rehearsal {
   age_bands: { band: string; answered: number; at_risk: number }[];
   at_risk: number;
   still_at_risk: number;
+  /** The same exposed group asked again without any warning; null when not run. */
+  control_at_risk: number | null;
   priority: "high" | "medium" | "low";
   warning: { title: string; advice: string; source: "analyst" | "apertus" | "template" | "rewritten" } | null;
   address_findings: string[];
@@ -220,6 +222,8 @@ export interface Trend {
 export type CampaignStatus = "candidate" | "held" | "approved" | "rejected";
 
 export interface Campaign {
+  /** Backend only: reports received in the last 24 hours. */
+  recent_reports?: number;
   /** Backend only: why this campaign sits where it does in the queue. */
   priority?: { score: number; report_points: number; rehearsal_points: number; at_risk: number | null; answered: number | null };
   campaign_id: string;

@@ -7,6 +7,7 @@ import type {
   Alert,
   AnalysisRequest,
   AnalysisResponse,
+  Campaign,
   CampaignDecisionRequest,
   CampaignListResponse,
   EvidenceItem,
@@ -137,6 +138,8 @@ interface WireCampaign {
   status: "candidate" | "held" | "approved" | "rejected";
   title: string;
   report_count: number;
+  recent_reports: number;
+  priority: Campaign["priority"];
   first_seen: string;
   last_seen: string;
   shared_indicators: Indicator[];

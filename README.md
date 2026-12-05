@@ -92,11 +92,12 @@ Open http://localhost:3000. Without `ui/.env.local` the UI runs in a clearly lab
 
 All demo messages are synthetic.
 
-The analyst can also **rehearse** a candidate: Apertus imagines how 30 synthetic members would react, tests the
-warning on those at risk and rewrites it once. It is advisory, not a measurement ([details](MASTER.md)).
+The analyst can also **rehearse** a candidate: Apertus imagines how 30 synthetic members would react, asks those
+at risk again with and without a warning, and may rewrite it once. It is advisory, not a measurement, and the
+warning comparison is weak ([details](MASTER.md)).
 
 The analyst page also ranks the queue by reports and rehearsal exposure, keeps a staff scam list of reported
-addresses, and watches other agencies' scam announcements, from which an analyst can publish a heads-up.
+addresses, and has an Agency trends page from which an analyst can publish a prepared warning.
 Another motoring club plugs in with [one profile file](clubs/README.md).
 
 ### Tests

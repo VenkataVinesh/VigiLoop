@@ -1,7 +1,8 @@
 """A rehearsal for the analyst: invented members react to a candidate campaign, then to the warning.
 
-The agent looks at the shared facts, asks Apertus how each synthetic persona would react, tests the warning on
-those who would fall for it, rewrites it once if some still would, and keeps whichever wording did better.
+The agent looks at the shared facts, asks Apertus how each synthetic persona would react, asks those who would
+fall for it again with and without a warning, rewrites the warning once if some still would, and keeps the rewrite
+only if it did better than both. Asking again changes some answers on its own, hence the run without a warning.
 These are imagined reactions, not measurements of real people. Nothing is published here and the result never
 changes a verdict; only the counts are kept, to order the analyst's queue.
 """
@@ -154,12 +155,15 @@ def rehearse(facts: dict, fallback: dict, sample: str, warning: dict | None, all
         return None
     exposed = [p for p in PERSONAS if first.get(p["id"], {}).get("action") in AT_RISK]
 
-    chosen, after, remaining = None, {}, len(exposed)
+    chosen, after, remaining, control = None, {}, len(exposed), None
     if exposed:
         source = "analyst" if warning else "apertus"
         warning = warning or model.draft_warning(facts)
         if not warning:
             warning, source = fallback, "template"
+        unwarned = _ask_all(scenario, exposed)
+        control = _still_at_risk(unwarned, exposed) if unwarned else None
+        step("control", "done" if unwarned else "failed", remaining=len(exposed) if control is None else control)
         after = _ask_all(scenario, exposed, warning)
         chosen = {**warning, "source": source}
         remaining = _still_at_risk(after, exposed)
@@ -170,7 +174,7 @@ def rehearse(facts: dict, fallback: dict, sample: str, warning: dict | None, all
             better = model._warning(REWRITE_SYSTEM, {"current": warning, "facts": facts, "reasons": reasons[:12]})
             retest = _ask_all(scenario, exposed, better) if better else {}
             score = _still_at_risk(retest, exposed) if retest else remaining
-            if score < remaining:
+            if score < min(remaining, remaining if control is None else control):
                 chosen, after, remaining = {**better, "source": "rewritten"}, retest, score
                 step("rewrite", remaining=score)
             else:
@@ -193,6 +197,7 @@ def rehearse(facts: dict, fallback: dict, sample: str, warning: dict | None, all
                       for band in dict.fromkeys(p["age_band"] for p in PERSONAS)],
         "at_risk": len(exposed),
         "still_at_risk": remaining,
+        "control_at_risk": control,
         "priority": priority,
         "warning": chosen,
         "address_findings": findings,
