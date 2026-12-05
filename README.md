@@ -22,6 +22,10 @@ Scam checks that turn one member's doubt into protection for everyone.
 
 ---
 
+## Film
+
+▶ **[Watch the VigiLoop film](docs/media/vigiloop-film.mp4)** (1:27, English, subtitles included): Margrit checks a fake booking message, one tap shares it, and a TCS analyst decides on a warning in four languages. The end credits say what is illustrated or imagined.
+
 ## The problem
 
 Scams change faster than warnings spread. A member who gets a suspicious message has to guess, and what one person
