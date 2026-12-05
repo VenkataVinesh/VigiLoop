@@ -9,9 +9,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
-from . import campaigns, config, model, store
+from . import campaigns, config, model, panel, store
 from .i18n import t
-from .schemas import MAX_EMAIL, MAX_TEXT, AnalysisRequest, AnalysisResponse, DecisionRequest, ReportRequest
+from .normalize import normalize
+from .schemas import (MAX_EMAIL, MAX_TEXT, AnalysisRequest, AnalysisResponse, DecisionRequest, RehearsalRequest,
+                      ReportRequest)
 from .verdict import analyze
 
 TTL_SECONDS = 30 * 60
@@ -130,6 +132,27 @@ def post_draft(campaign_id: str):
         raise ApiError(404, "CAMPAIGN_NOT_FOUND", "Unknown campaign")
     draft = model.draft_warning(facts)
     return {**(draft or fallback), "source": "apertus" if draft else "template"}
+
+
+@app.post("/api/v1/campaigns/{campaign_id}/rehearsal", dependencies=[Depends(analyst)])
+def post_rehearsal(campaign_id: str, body: RehearsalRequest):
+    """Synthetic personas react to the campaign and its warning. Nothing is stored or published."""
+    if not model.configured():
+        raise ApiError(503, "MODEL_NOT_CONFIGURED", "The rehearsal needs the AI model.")
+    try:
+        with store.connect() as db:
+            facts, fallback = campaigns.draft_facts(db, campaign_id)
+            published = campaigns.published_overlap(db, campaign_id)
+    except KeyError:
+        raise ApiError(404, "CAMPAIGN_NOT_FOUND", "Unknown campaign")
+    sample = ""
+    if body.sample.strip():
+        sample = normalize("email" if "email" in facts["channels"] else "sms", body.sample).redacted
+    result = panel.rehearse(facts, fallback, sample, body.warning.model_dump() if body.warning else None,
+                            body.allow_domain_lookup, published)
+    if not result:
+        raise ApiError(502, "REHEARSAL_FAILED", "The AI model did not answer. Try again shortly.")
+    return result
 
 
 def _translate(alert: dict) -> list[str]:

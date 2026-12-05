@@ -55,9 +55,26 @@ flowchart TB
 |---|---|---|
 | Read a message and explain it in EN, DE, FR, IT | redacted text and evidence, with consent | may only add caution |
 | Recognise a published scheme in a new language or with a new address | redacted text and published warnings, with consent | shown as "possible", never as proof |
+| Rehearse a campaign on 30 synthetic members | shared facts, optional masked example, analyst only | imagined, advisory, stores nothing |
 | Draft a community warning | shared web addresses, request types, channels | an analyst edits and approves |
 | Translate an approved warning into DE, FR, IT | the public wording | labelled machine translated |
 | Translate interface and backend strings (build time) | our own strings | not native-reviewed |
+
+### Persona rehearsal: the investigating agent
+On a candidate campaign the analyst can run a rehearsal (`backend/panel.py`). The agent:
+1. gathers the shared facts and checks for approved warnings with the same address or number;
+2. checks the web addresses, if the analyst ticks it;
+3. asks Apertus how 30 invented members (four age bands, mixed habits) would react: ignore, check, open or
+   reply, pay or give details;
+4. tests a warning (the analyst's draft, or one Apertus drafts) on those who would fall for it;
+5. rewrites the warning once if some still would, and keeps whichever wording leaves fewer at risk;
+6. reports an exposure level and the reasons. The analyst decides; nothing is published or stored.
+
+The analyst may paste one example message; it is masked, used for that run only and not stored.
+
+These are model-imagined reactions, **not** measurements of people, and the priority thresholds are unvalidated.
+In single test runs on a synthetic parcel scam, 12 to 13 of 30 personas were at risk, a warning reduced that
+only to between 9 and 12, and the rewrite did not beat the first wording. A run took about 35 to 50 seconds.
 
 ### Community loop
 
@@ -87,6 +104,7 @@ UI: Next.js 16, React 19, Tailwind 4, tesseract.js for on-device screenshot read
 | `backend/verdict.py` | Evidence, rule verdict, how the model may change it, investigation steps |
 | `backend/model.py` | Prompts, model calls, output validation, honest failure states |
 | `backend/lookup.py` | Optional RDAP registration date and Cloudflare malware/phishing DNS block list |
+| `backend/panel.py` | Persona rehearsal agent for the analyst |
 | `backend/campaigns.py` | Dedupe, grouping, decisions, warnings, matching, report status |
 | `backend/store.py` | SQLite schema |
 | `backend/i18n.py`, `strings_en.json`, `locales/` | Backend wording in four languages |

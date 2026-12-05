@@ -12,6 +12,7 @@ import type {
   EvidenceItem,
   Indicator,
   LanguageCode,
+  Rehearsal,
   ReportRequest,
   ReportResponse,
   ReportStatus,
@@ -158,6 +159,13 @@ export async function campaigns(): Promise<CampaignListResponse> {
 
 export const draftWarning = (campaignId: string) =>
   http<WarningDraft>(`/api/v1/campaigns/${encodeURIComponent(campaignId)}/draft`, {}, { analyst: true, timeout: SLOW_TIMEOUT_MS });
+
+export const rehearse = (
+  campaignId: string,
+  req: { sample: string; allow_domain_lookup: boolean; warning: { title: string; advice: string } | null },
+) =>
+  // Several model calls, one after another.
+  http<Rehearsal>(`/api/v1/campaigns/${encodeURIComponent(campaignId)}/rehearsal`, req, { analyst: true, timeout: 200_000 });
 
 export const decide = (campaignId: string, req: CampaignDecisionRequest) =>
   http<unknown>(
