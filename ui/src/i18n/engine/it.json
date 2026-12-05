@@ -81,7 +81,7 @@
         "apertus": "English",
         "fixed": "inglese",
         "reason": "Apertus left the language name in English",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "lang.de",
@@ -89,7 +89,7 @@
         "apertus": "German",
         "fixed": "tedesco",
         "reason": "Apertus left the language name in English",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "lang.fr",
@@ -97,7 +97,7 @@
         "apertus": "French",
         "fixed": "francese",
         "reason": "Apertus left the language name in English",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "lang.it",
@@ -105,7 +105,7 @@
         "apertus": "Italian",
         "fixed": "italiano",
         "reason": "Apertus left the language name in English",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "risk.shortener",
@@ -113,7 +113,7 @@
         "apertus": "è un abbreviaitore di link che nasconde la destinazione reale",
         "fixed": "è un servizio di abbreviazione dei link che nasconde la destinazione reale",
         "reason": "typo 'abbreviaitore'",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "reason.urgency",
@@ -121,7 +121,7 @@
         "apertus": "Premia ad agire in fretta.",
         "fixed": "La spinge ad agire in fretta.",
         "reason": "'Premia' means 'rewards' — wrong meaning",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "next.credentials",
@@ -129,7 +129,7 @@
         "apertus": "Non inserire alcuna password o codice. Se lo hai già fatto, chiama la tua banca o il fornitore usando un numero che conosci già.",
         "fixed": "Non inserisca alcuna password o codice. Se l'ha già fatto, chiami la Sua banca o il fornitore usando un numero che conosce già.",
         "reason": "informal 'tu' in safety advice; rest uses 'Lei'",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "next.suspicious",
@@ -137,7 +137,7 @@
         "apertus": "Non cliccare sul link, non rispondere e non pagare nulla. Puoi eliminare il messaggio.",
         "fixed": "Non clicchi sul link, non richiami e non paghi nulla. Può eliminare il messaggio.",
         "reason": "informal 'tu'; 'non rispondere' does not mean 'do not call back'",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "next.uncertain",
@@ -145,7 +145,7 @@
         "apertus": "Non agire ancora su questo messaggio. Contatta il mittente tramite un canale che conosci già, come la loro app ufficiale o un numero di telefono di fiducia.",
         "fixed": "Per ora non dia seguito a questo messaggio. Contatti il mittente tramite un canale che conosce già, come la sua app ufficiale o un numero di telefono di cui si fida.",
         "reason": "informal 'tu' in safety advice",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.linkRisks.clean",
@@ -153,7 +153,7 @@
         "apertus": "Nessun abbreviazione, indirizzi IP, caratteri simili o link non crittografati trovati.",
         "fixed": "Nessun servizio di abbreviazione, indirizzo IP, carattere ingannevole o link non crittografato trovato.",
         "reason": "grammar ('Nessun abbreviazione')",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.ocr.detail",
@@ -161,7 +161,7 @@
         "apertus": "La lettura del testo dalle immagini non è disponibile. È stato analizzato solo il testo che ha incollato.",
         "fixed": "La lettura del testo dalle immagini non è disponibile. È stato analizzato solo il testo che ha inserito.",
         "reason": "'incollato' (pasted) — the member typed it",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.alerts.noMatch",
@@ -169,7 +169,7 @@
         "apertus": "Confrontati {count} avvisi approvati: nessun match.",
         "fixed": "Avvisi approvati confrontati: {count}. Nessuna corrispondenza.",
         "reason": "'Confrontati 1 avvisi' did not agree in number; count-neutral form like the English",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.model.label",
@@ -177,7 +177,7 @@
         "apertus": "Lettura del messaggio da parte dell'AI (Apertus)",
         "fixed": "Lettura del messaggio da parte dell'IA (Apertus)",
         "reason": "Italian uses 'IA', as elsewhere in the UI",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.model.detail",
@@ -185,7 +185,7 @@
         "apertus": "Modalità demo: nessun modello AI è stato chiamato per leggere il Suo messaggio.",
         "fixed": "Modalità demo: nessun modello di IA è stato chiamato per leggere il Suo messaggio.",
         "reason": "'modello AI' → 'modello di IA'",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.privacy.removed",
@@ -193,7 +193,7 @@
         "apertus": "Rimosso: indirizzi email {emails}, numeri lunghi come telefono, tracciamento o account {numbers}, IBAN {ibans}.",
         "fixed": "Rimossi: indirizzi email {emails}, numeri lunghi come numeri di telefono, di tracciamento o di conto {numbers}, IBAN {ibans}.",
         "reason": "'account' → 'conto'",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "translation.demo",
@@ -201,7 +201,7 @@
         "apertus": "Modalità demo: queste frasi sono state tradotte in anticipo da Apertus. Il Suo messaggio non è stato inviato ad Apertus.",
         "fixed": "Modalità demo: queste frasi sono state tradotte in anticipo da Apertus, con alcune correzioni. Il Suo messaggio non è stato inviato ad Apertus.",
         "reason": "English source changed to mention corrections",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "next.none",
@@ -209,7 +209,7 @@
         "apertus": "Se questo messaggio in seguito le chiede di pagare, accedere o condividere dati personali, verifichi prima con il mittente tramite un canale che conosce già.",
         "fixed": "Se questo messaggio in seguito Le chiede di pagare, accedere o condividere dati personali, verifichi prima con il mittente tramite un canale che conosce già.",
         "reason": "courtesy form: capital 'Le' like 'Sua' elsewhere",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.links.found",
@@ -217,7 +217,7 @@
         "apertus": "Trovati {count}: {domains}",
         "fixed": "Link trovati: {count} ({domains})",
         "reason": "'Trovati 1' did not agree in number",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "reason.payment",
@@ -225,7 +225,7 @@
         "apertus": "Chiede di pagare denaro.",
         "fixed": "Le chiede di pagare del denaro.",
         "reason": "courtesy form, like 'La spinge' in reason.urgency",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.ocr.read",
@@ -233,7 +233,7 @@
         "apertus": "Leggi sul tuo dispositivo; l'immagine non è stata inviata. La precisione del riconoscimento: circa {confidence}%.",
         "fixed": "Letto sul Suo dispositivo; l'immagine non è stata inviata. Affidabilità del riconoscimento: circa {confidence}%.",
         "reason": "used informal 'tu' (Leggi, tuo) and read as an instruction; courtesy form 'Lei'",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.ocr.readEdited",
@@ -241,7 +241,7 @@
         "apertus": "Leggi sul tuo dispositivo; l'immagine non è stata inviata. La precisione del riconoscimento: circa {confidence}%. Hai corretto il testo prima del controllo.",
         "fixed": "Letto sul Suo dispositivo; l'immagine non è stata inviata. Affidabilità del riconoscimento: circa {confidence}%. Ha corretto il testo prima del controllo.",
         "reason": "used informal 'tu' (hai corretto); courtesy form 'Lei'",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.ocr.noText",
@@ -249,7 +249,7 @@
         "apertus": "Non è stato trovato alcun testo nell'immagine. È stato controllato solo il testo che hai digitato.",
         "fixed": "Nell'immagine non è stato trovato alcun testo. È stato controllato solo il testo che ha inserito.",
         "reason": "used informal 'tu' (hai digitato); courtesy form 'Lei'",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "ev.ocr.failed",
@@ -257,7 +257,7 @@
         "apertus": "La lettura dell'immagine non ha funzionato. È stato controllato solo il testo che hai digitato.",
         "fixed": "La lettura dell'immagine non ha funzionato. È stato controllato solo il testo che ha inserito.",
         "reason": "used informal 'tu' (hai digitato); courtesy form 'Lei'",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       }
     ]
   },

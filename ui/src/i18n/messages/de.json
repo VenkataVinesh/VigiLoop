@@ -379,7 +379,7 @@
         "apertus": "Erfasst",
         "fixed": "Gefunden",
         "reason": "'Erfasst' means 'recorded', not 'found'",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "report.title",
@@ -387,7 +387,7 @@
         "apertus": "Helfen Sie anderen Mitgliedern",
         "fixed": "Helfen Sie mit, andere Mitglieder zu warnen",
         "reason": "Apertus dropped 'warn'",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "report.related",
@@ -395,7 +395,7 @@
         "apertus": "{count} ähnliche Berichte, inklusive Ihrem, warten nun auf eine Prüfung durch einen TCS-Analysten.",
         "fixed": "{count} ähnliche Berichte, einschliesslich Ihres, warten nun auf die Prüfung durch einen TCS-Analysten.",
         "reason": "grammar ('inklusive Ihrem')",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "apiError.timeout",
@@ -403,7 +403,7 @@
         "apertus": "Der Dienst hat zu lange geantwortet. Bitte versuchen Sie es erneut.",
         "fixed": "Der Dienst hat zu lange für eine Antwort gebraucht. Bitte versuchen Sie es erneut.",
         "reason": "'hat zu lange geantwortet' means it kept answering too long, not that it was slow to answer",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "check.waitForScreenshot",
@@ -411,7 +411,7 @@
         "apertus": "Lesen des Screenshots…",
         "fixed": "Screenshot wird gelesen…",
         "reason": "nominal style read stiffly",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "check.subtitle",
@@ -469,7 +469,7 @@
         "apertus": "Künstliche Stimmenklonung",
         "fixed": "Stimmen-Klonen mit KI",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "intel.horizon.nearby",
@@ -477,7 +477,7 @@
         "apertus": "{count} Agentur-Meldungen in den letzten 30 Tagen aus {countries}, bisher keine aus der Schweiz.",
         "fixed": "{count} Behördenmeldungen in 30 Tagen aus {countries}, noch keine aus der Schweiz.",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "intel.watch.arrived",
@@ -485,7 +485,7 @@
         "apertus": "Angereist in der Schweiz. Übereinstimmende Mitgliederprüfungen in den letzten 48 Stunden: {count}",
         "fixed": "In der Schweiz angekommen. Passende Prüfungen von Mitgliedern in den letzten 48 Stunden: {count}",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "intel.trend.thisWeek",
@@ -493,7 +493,7 @@
         "apertus": "Woche 12 von 12 (dieser Woche): {count}",
         "fixed": "Woche 12 von 12 (diese Woche): {count}",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "intel.source.stored",
@@ -501,7 +501,7 @@
         "apertus": "Gespeicherte Elemente: {count}",
         "fixed": "Gespeicherte Meldungen: {count}",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "intel.horizon.outlook",
@@ -509,7 +509,7 @@
         "apertus": "Agentur-Ausblickselemente, die es erwähnen: {count} ({sources}).",
         "fixed": "Ausblicksberichte von Behörden, die es erwähnen: {count} ({sources}).",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "analyst.tabs.trends",
@@ -517,7 +517,7 @@
         "apertus": "Trends der Agentur",
         "fixed": "Trends der Behörden",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "intel.watches.subtitle",
@@ -525,7 +525,7 @@
         "apertus": "Mitglieder sehen diese erst, wenn Sie sie veröffentlichen. Mitgliederkontrollen, die die Schlagwörter enthalten, werden gezählt; nur Zeit und Kanal werden gespeichert.",
         "fixed": "Mitglieder sehen diese Warnungen erst, wenn Sie sie veröffentlichen. Prüfungen von Mitgliedern, die die Warnwörter enthalten, werden gezählt; gespeichert werden nur Zeit und Kanal.",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       }
     ]
   },

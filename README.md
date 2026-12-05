@@ -1,155 +1,218 @@
-# VigiLoop
+<div align="center">
 
-> **One report. A safer community.**
+# 🛡️ VigiLoop
 
-A submission for the **TCS "Building Switzerland's Collective Digital Defense" challenge**, Swiss {ai} Weeks
-Lausanne Hackathon, 4–5 December 2026. An independent hackathon prototype, not an official TCS service.
+### One report. A safer community.
 
-A member checks a suspicious email, SMS, link, screenshot or phone call and gets a cautious verdict, the
-evidence behind it and what to do next. If the member agrees, a reduced report is shared. Related reports
-form a candidate campaign, a human analyst approves a warning, and the next person is warned, even when the
-scam returns in another language with a new address.
+Scam checks that turn one member's doubt into protection for everyone.
 
-## The loop
+[![CI](https://github.com/VenkataVinesh/VigiLoop/actions/workflows/ci.yml/badge.svg)](https://github.com/VenkataVinesh/VigiLoop/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)
+![Apertus 1.5 70B](https://img.shields.io/badge/Apertus-1.5%2070B-FF0000)
+![Languages](https://img.shields.io/badge/languages-EN%20·%20DE%20·%20FR%20·%20IT-FFEB00)
+
+**TCS challenge “Building Switzerland's Collective Digital Defense” · Swiss {ai} Weeks Lausanne · 4–5 December 2026**
+<br>An independent hackathon prototype, not an official TCS service.
+
+[How it works](#how-it-works) · [Screens](#screens) · [Quick start](#quick-start) · [Results](#measured-results) · [Trust](#built-to-be-trusted) · [Limits](#limits)
+
+</div>
+
+---
+
+## The problem
+
+Scams change faster than warnings spread. A member who gets a suspicious message has to guess, and what one person
+works out rarely protects the next.
+
+## What VigiLoop does
+
+A member checks an email, SMS, WhatsApp message, link, screenshot or phone call and gets a cautious verdict, the
+evidence behind it and one next step. If the member agrees, a reduced report is shared. Related reports form a
+campaign, a human analyst approves a warning, and the next person is warned, including when the scam returns in
+another language with a new address (shown as a *possible* match).
+
+| 🔎 Check | 🤝 Share | ✅ Approve | 📣 Warn | 🔭 Anticipate |
+|---|---|---|---|---|
+| A verdict with evidence, never “safe” | With consent, reduced data only | A person approves every warning | Warnings in four languages | News from 14 official sources |
+
+## Screens
+
+**Member: one screen, a meter without invented percentages, and what to do now**
+
+<p align="center"><img src="docs/screenshots/member-check.jpg" width="720" alt="Check result: warning signs found, what to do now, and what sharing would include"></p>
+
+| Analyst queue | Agency trends |
+|---|---|
+| <img src="docs/screenshots/analyst-queue.jpg" alt="Analyst queue with ordering, grouped reports and the reason for grouping"> | <img src="docs/screenshots/agency-trends.jpg" alt="Agency trends with rising scam types, sources and latest items"> |
+
+*All messages and addresses in the screenshots of reports are synthetic.*
+
+## How it works
 
 ```mermaid
 flowchart LR
-  M[Member submits] --> N[Mask personal data] --> E[Rules and published warnings]
-  E --> A[Apertus reads masked text, with consent]
-  A --> V[Verdict, evidence, next step]
-  V -->|member consents| R[Reduced report]
-  R --> C[3 related reports: candidate campaign]
-  C --> H[Analyst approves; Apertus drafts]
-  H --> W[Warning in EN, DE, FR, IT] --> E
+  subgraph Member
+    A[Message or screenshot] --> B[Mask personal data]
+    B --> C[Rules and approved warnings]
+    C --> D[Verdict, evidence, next step]
+  end
+  C -. consent .-> L[Address check]
+  C -. consent .-> M[Apertus reads masked text]
+  D -- consent --> R[Reduced report]
+  subgraph Analyst
+    R --> K[3 related reports: campaign]
+    K --> P[Optional rehearsal]
+    P --> H{Analyst decides}
+    T[Agency trends] --> H
+  end
+  H -- approve --> W[Warning in EN, DE, FR, IT]
+  W --> C
 ```
 
-## What it does
+### Where Apertus works
+
+| Job | Limit on its power |
+|---|---|
+| Reads the masked message and explains it in the member's language | Can only make a verdict more cautious, under fixed conditions |
+| Recognises a published scheme in a new language or with a new address | Shown as “possible”, never as proof |
+| Drafts a campaign warning and translates the approved wording | An analyst edits and approves; translations are labelled |
+| Imagines how 30 invented members would react to a campaign | Analyst only, advisory, not a measurement |
+
+If the model is unavailable, the rules still answer and the screen says so.
+
+## Features
 
 | For members | For analysts |
 |---|---|
-| One screen: paste a message or add a screenshot; a scam meter and one next step | Candidate campaigns with the reason they are grouped |
-| Verdict `suspicious`, `uncertain` or `no_indicators_detected`, never "safe"; no invented percentage | Approve, hold for more reports, or reject |
-| Warning signs marked in their own message; what could not be checked; the steps that ran | Warning wording drafted by Apertus, edited by a human |
-| Read the result aloud, or send it (not the message) to someone they trust | Reports grouped only on evidence they share |
-| "Already clicked or paid?" steps, and the latest approved warning on the start page | Count of reports behind each warning |
-| Screenshots read on the member's own device | Nothing is published without approval |
-| Separate consents: AI reading, web address check, report sharing; a one-tap deeper check | Approved warnings translated into DE, FR, IT |
-| "Your reports": what your report led to | Count of later checks each warning matched |
-| | **Agency trends**: daily news from 14 security agencies, grouped by scam type; "close to Switzerland" signals |
-| | A 24-month horizon (trends next door, agency outlooks, yearly peaks, a staff calendar), each with its basis |
-| | Warnings prepared before a scam arrives; an alert when member checks start to match |
+| Paste text or add a screenshot, read on the device | Campaigns with the reason their reports are grouped |
+| `suspicious`, `uncertain` or `no_indicators_detected` | Approve, hold for more reports, or reject |
+| Warning signs marked in the message, and what could not be checked | Order the queue by priority, reports, last 24 hours, age or rehearsal exposure |
+| Read the result aloud, or ask someone you trust | Rehearsal with 30 invented members, so a risky scam with fewer reports can move up |
+| “Already clicked or paid?” steps and the latest approved warning | Staff list of reported addresses, numbers and accounts |
+| “Your reports”: what your report led to | Agency trends: scam types from official sources, warnings prepared in advance |
 
-**How Apertus is used:** it reads masked text and explains it in the member's language, recognises a
-published scheme in a new language, drafts warnings and translates them. It can only make a verdict more
-cautious, under fixed conditions, and the app still answers if it is unavailable.
+**Other motoring clubs** can run their own copy with [one profile file](clubs/README.md) and their own database.
+Sharing indicators between clubs is a possible next step and is **not built**.
 
 ## Quick start
 
-Needs Python 3.12 and Node 22 or newer.
+Needs **Python 3.12** and **Node 22** or newer. Commands are for Windows PowerShell, from the project root; on
+macOS or Linux use `.venv/bin/python`.
 
-### API (Windows PowerShell, from the project root)
+**1. API**
 
 ```powershell
 python -m venv .venv
-```
-```powershell
 .\.venv\Scripts\python -m pip install -r requirements.txt
-```
-```powershell
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Set `ANALYST_TOKEN` in `.env`. For the AI features also set the model key, base URL and model name
-(settings in [`backend/README.md`](backend/README.md)). Without a key the rules still work.
+Set `ANALYST_TOKEN` in `.env`. For AI features also set the model key, base URL and model name
+([settings](backend/README.md)). Without a key the rules still work.
 
 ```powershell
 .\.venv\Scripts\python -m uvicorn backend.main:app --port 8000
 ```
 
-On macOS or Linux use `.venv/bin/python`.
-
-### Web UI (second terminal)
+**2. Web app** (second terminal)
 
 ```powershell
 Set-Content -Encoding ascii ui\.env.local "NEXT_PUBLIC_API_BASE_URL=http://localhost:8000"
-```
-```powershell
 npm --prefix ui ci
-```
-```powershell
 npm --prefix ui run dev
 ```
 
-Open http://localhost:3000. Without `ui/.env.local` the UI runs in a clearly labelled demo mode.
+Open http://localhost:3000. Without `ui/.env.local` the app runs in a clearly labelled demo mode.
 
-### Try the loop
+### Try the loop in two minutes
 
-1. On `/`, open the demo examples. Check examples 1, 2 and 3 and share each report. Tick the Apertus box for the AI reading.
-2. On `/analyst` (linked in the page footer), enter your analyst token, draft the warning, edit it and approve.
-3. Check example 4 (a French variant with a new address), then open `/alerts`.
-4. On `/analyst/trends`, prepare a warning from a trend (for example parcels), check example 1 on `/`, and
-   see "Arrived in Switzerland" on the trends page. Publish it to warn members.
-
-All demo messages are synthetic.
-
-The analyst can also **rehearse** a candidate: Apertus imagines how 30 synthetic members would react, asks those
-at risk again with and without a warning, and may rewrite it once. It is advisory, not a measurement, and the
-warning comparison is weak ([details](MASTER.md)).
-
-The analyst page also ranks the queue by reports and rehearsal exposure, keeps a staff scam list of reported
-addresses, and has an Agency trends page from which an analyst can publish a prepared warning.
-Another motoring club plugs in with [one profile file](clubs/README.md).
+1. On `/`, open **Demo examples**. Check examples 1, 2 and 3 and share each report.
+2. On `/analyst` (linked in the footer), enter your token, draft the warning, edit it and approve.
+3. Check example 4, a French variant with a new address (tick the Apertus box for the possible match), then open `/alerts`.
+4. On `/analyst/trends`, prepare a warning from a trend and publish it. Use specific watch words.
 
 ### Tests
 
 ```powershell
 .\.venv\Scripts\python -m pytest -q
-```
-```powershell
 npm --prefix ui run build
 ```
 
-## Offline hardening evaluation (5 December 2026)
+117 backend tests; CI runs the tests, the UI build and lint on every pull request.
 
-| Set | Rules before → after |
+## Measured results
+
+Single runs on 4–5 December 2026. **No model was trained**: we use Apertus as it is, with our own rules around it.
+
+### 50 real phishing mails provided by TCS
+
+| Setup | Suspicious | Uncertain | No indicators |
+|---|---:|---:|---:|
+| Rules only | 12 | 35 | 3 |
+| **Rules + Apertus 1.5 70B** | **38** | **11** | **1** |
+| Rules + Gemma 4 31B | 35 | 13 | 2 |
+| Rules + Mistral Small 4 | 35 | 14 | 1 |
+
+Rules were adjusted after seeing these mails, they are all scams (so false alarms cannot be measured), and these
+runs predate the final hardening pass. The mails are not part of this repository.
+
+### Harder, unseen and legitimate data
+
+| Set | Result |
 |---|---|
-| 80 development cases | Scam cases with no indicators 19 → 7 of 40. Legitimate uncertain 15 → 10 of 40. Zero false alarms in both runs. |
-| 80 sealed synthetic cases | 5 of 40 scams marked suspicious and 10 of 40 with no indicators in both runs. Legitimate uncertain 15 → 13 of 40. The same refund confirmation was falsely flagged in both runs. |
-| UCI legitimate SMS, 4,493 deduplicated English texts | 0 false alarms in both runs. 95% Wilson interval 0–0.085%. This measures old English SMS and does not cover real legitimate email. |
+| 40 scam + 40 legitimate sealed synthetic messages, rules + Apertus | Scams: 13 suspicious, 26 uncertain, 1 with no indicators. Legitimate: 3 flagged, 22 uncertain, 15 clear |
+| 4,493 deduplicated legitimate English SMS (UCI), rules only | 0 false alarms, 1,476 uncertain |
 
-With Apertus on the same sealed set (single run), scams were 13 suspicious, 26 uncertain and 1 with no indicators
-both with and without the hardening; legitimate messages were 3/21/16 without it and 3/22/15 with it. The
-hardening is not a detection gain when the model is on.
+Reading: VigiLoop rarely clears a scam, but is often unsure. Tuning on the development set did not change the
+scam verdicts on the sealed set. False alarms on real legitimate **email** have not been measured.
+Full method, intervals and model comparison: [`MASTER.md`](MASTER.md#evaluation) ·
+[holdout report](eval/holdout/RESULTS.md).
 
-The French demo variant still returns `suspicious` on local evidence. With a scripted model resemblance it shows one possible warning match in both versions. A resemblance without independent evidence now stays at `uncertain`. The full report gives counts, intervals, limitations and live-model replay commands. [Evaluation report](eval/holdout/RESULTS.md)
+## Built to be trusted
 
-## Earlier measured results (single runs, 4–5 December 2026)
-
-| Test | Result |
-|---|---|
-| 50 real phishing mails provided by TCS (rules were adjusted after seeing them) | Rules alone: 12 `suspicious`. Rules + Apertus: 38 `suspicious`, 11 `uncertain`, 1 with no indicators |
-| 24 scam + 24 legitimate synthetic messages, with Apertus | Scams: 15 `suspicious`, 9 `uncertain`, 0 with no indicators; 0 false alarms |
-| 30 hard legitimate synthetic messages | 1 false alarm, 1 wrong warning match |
-
-False alarms on real legitimate mail have **not** been measured. Method, comparison with other models, and
-what was changed after seeing results: [`MASTER.md`](MASTER.md#evaluation).
+- **Three separate consents**, all off: AI reading, web address check, report sharing.
+- **Data minimisation:** personal data is masked before any model call; reports hold indicators and fingerprints,
+  not the message. Screenshots are read in the browser.
+- **Submitted content is hostile data:** no submitted link is ever opened or fetched.
+- **Human in the loop:** no warning is published without an analyst.
+- **No false certainty:** no “safe” verdict and no invented probability.
 
 ## Limits
 
-A prototype: keyword rules that are easy to evade, pattern-based masking that misses names and postal
-addresses, reputation only from one DNS block list, one shared analyst token, no rate limiting, machine translations not
-reviewed by a native speaker. No submitted link is ever opened.
+This is a prototype. Keyword rules are easy to evade; pattern-based masking misses names and postal addresses;
+address reputation relies on one DNS block list; there is one shared analyst token and no rate limiting;
+translations are machine-made and not reviewed by a native speaker, and newer analyst screens are partly English
+only. Agency news ships as a saved snapshot and is fetched on request. The rehearsal is imagined by a model, and
+its warning comparison is too weak to show that a warning works.
 
 ## Repository
 
 | Path | Content |
 |---|---|
-| `backend/` | FastAPI service ([details](backend/README.md)) |
-| `ui/` | Next.js web app ([details](ui/README.md), [integration notes](ui/INTEGRATION.md)) |
-| `tests/`, `eval/`, `scripts/` | Tests, evaluation harnesses and count-only results, demo tools |
-| `MASTER.md` | Architecture, policy, evaluation, limits |
+| [`backend/`](backend/README.md) | FastAPI service: masking, rules, verdicts, campaigns, rehearsal |
+| `backend/intel/` | Agency sources, trends and prepared warnings |
+| [`ui/`](ui/README.md) | Next.js app for members and analysts ([integration notes](ui/INTEGRATION.md)) |
+| `tests/` | Automated backend tests |
+| `eval/` | Benchmarks, sealed test set, count-only results |
+| `scripts/` | Demo messages and helper tools |
+| [`clubs/`](clubs/README.md) | Profile file for another club |
+| [`MASTER.md`](MASTER.md) | Architecture, policy, evaluation and limits |
 
 ## Team
 
-Venkata Vinesh Kumar Reddy Atluri (backend, AI, integration), Ebrima Tunkara (UI and member experience),
-William Dan.
+| | |
+|---|---|
+| **Venkata Vinesh Kumar Reddy Atluri** | Backend, AI and integration |
+| **Ebrima Tunkara** | UI, member experience and agency trends |
+| **William Dan** | Staff portal ideas and interface work |
+
+---
+
+<div align="center">
+
+**One report. A safer community.**
+
+</div>

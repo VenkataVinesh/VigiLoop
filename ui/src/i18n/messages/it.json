@@ -379,7 +379,7 @@
         "apertus": "Riprova",
         "fixed": "Riprovi",
         "reason": "informal 'tu' form",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "verdict.no_indicators_detected.summary",
@@ -387,7 +387,7 @@
         "apertus": "Non abbiamo trovato nessuno dei segnali di allarme che cerchiamo. Questo non è una garanzia.",
         "fixed": "Non abbiamo trovato nessuno dei segnali di allarme che cerchiamo. Questa non è una garanzia.",
         "reason": "agreement: 'Questo non è una garanzia' → 'Questa'",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "footer.disclaimer",
@@ -395,7 +395,7 @@
         "apertus": "Prototipo per il hackathon del TCS al Swiss {ai} Weeks Lausanne 2026. Non è un servizio ufficiale del TCS.",
         "fixed": "Prototipo realizzato per la sfida TCS all'hackathon Swiss {ai} Weeks Lausanne 2026. Non è un servizio ufficiale del TCS.",
         "reason": "'per il hackathon del TCS' is ungrammatical and implies TCS runs the hackathon",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "apiError.alreadyDecided",
@@ -403,7 +403,7 @@
         "apertus": "Questa campagna è già stata decisa.",
         "fixed": "Per questa campagna è già stata presa una decisione.",
         "reason": "'una campagna decisa' is awkward",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "apiError.unexpected",
@@ -411,7 +411,7 @@
         "apertus": "Qualcosa è andato storto inaspettatamente. La preghiamo di riprovare.",
         "fixed": "Si è verificato un errore imprevisto. La preghiamo di riprovare.",
         "reason": "'andato storto inaspettatamente' is awkward",
-        "by": "Claude review in Ebrima's session (not a native-speaker review)"
+        "by": "AI-assisted review (not a native-speaker review)"
       },
       {
         "key": "check.title",
@@ -509,7 +509,7 @@
         "apertus": "Finti uffici (polizia, dogana, fiscale)",
         "fixed": "False autorità (polizia, dogana, fisco)",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "intel.horizon.nearby",
@@ -517,7 +517,7 @@
         "apertus": "{count} elementi dell'agenzia negli ultimi 30 giorni dai {countries}, nessuno ancora dalla Svizzera.",
         "fixed": "{count} notizie di agenzie in 30 giorni da {countries}, nessuna ancora dalla Svizzera.",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "intel.audience.technical",
@@ -525,7 +525,7 @@
         "apertus": "Notizia IT, non uno scam ai membri",
         "fixed": "Notizia informatica, non una truffa per i soci",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "intel.watch.arrived",
@@ -533,7 +533,7 @@
         "apertus": "Arrived in Switzerland. Controlli di membri corrispondenti negli ultimi 48 ore: {count}",
         "fixed": "Arrivata in Svizzera. Verifiche di soci corrispondenti nelle ultime 48 ore: {count}",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "intel.source.stored",
@@ -541,7 +541,7 @@
         "apertus": "Elementi archiviati: {count}",
         "fixed": "Notizie archiviate: {count}",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "intel.horizon.outlook",
@@ -549,7 +549,7 @@
         "apertus": "Elementi di outlook dell'agenzia che lo menzionano: {count} ({sources}).",
         "fixed": "Rapporti di previsione delle agenzie che lo menzionano: {count} ({sources}).",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "intel.watches.subtitle",
@@ -557,7 +557,7 @@
         "apertus": "I soci non li vedono finché non li pubblica. Le verifiche dei soci che contengono le parole chiave di allerta vengono conteggiate; vengono conservati solo l'orario e il canale.",
         "fixed": "I soci non vedono questi avvisi finché non li pubblica. Le verifiche dei soci che contengono le parole da sorvegliare vengono contate; si conservano solo l'ora e il canale.",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       },
       {
         "key": "alerts.fromAgencies",
@@ -565,7 +565,7 @@
         "apertus": "Preparate a partire dagli avvisi delle agenzie di sicurezza",
         "fixed": "Preparato a partire da avvisi di agenzie di sicurezza",
         "reason": "grammar or wording",
-        "by": "Ebrima (with Claude Code)"
+        "by": "Ebrima (AI-assisted)"
       }
     ]
   },
