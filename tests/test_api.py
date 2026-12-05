@@ -301,10 +301,13 @@ def test_stored_words_are_fingerprints(client):
     assert "parcel" not in rows("reports")[0]["tokens"]
 
 
-@pytest.mark.parametrize("answer,verdict,count", [('{"matching_warning_id":"w1"}', "suspicious", 1),
-                                                  ('{"matching_warning_id":null}', "uncertain", 0),
-                                                  ('{"matching_warning_id":"w9"}', "uncertain", 0)])
-def test_scheme_match_across_languages_needs_consent(client, monkeypatch, answer, verdict, count):
+@pytest.mark.parametrize("answer,extra,verdict,count", [
+    ('{"matching_warning_id":"w1"}', "", "uncertain", 1),
+    ('{"matching_warning_id":null}', "", "uncertain", 0),
+    ('{"matching_warning_id":"w9"}', "", "uncertain", 0),
+    ('{"matching_warning_id":"w1"}', " Traitez cette demande immédiatement.", "suspicious", 1),
+])
+def test_scheme_match_across_languages_needs_consent(client, monkeypatch, answer, extra, verdict, count):
     campaign = [report(client, text) for text in REPORTS][-1]["candidate_campaign_ids"][0]
     client.post(f"/api/v1/campaigns/{campaign}/decisions", headers=AUTH, json={"decision": "approve"})
     monkeypatch.setenv("PUBLICAI_API_KEY", "test-key")
@@ -318,7 +321,10 @@ def test_scheme_match_across_languages_needs_consent(client, monkeypatch, answer
 
     monkeypatch.setattr(model, "complete", fake)
     french = "Vignette : des frais sont en attente pour votre véhicule. Payer ici : https://vignette-neuf.example/regler"
-    assert analyse(client, french)["matched_alerts"] == [] and asked == []
+    french += extra
+    offline = analyse(client, french)
+    assert offline["verdict"] == verdict
+    assert offline["matched_alerts"] == [] and asked == []
     result = analyse(client, french, allow_external_model=True)
     assert result["verdict"] == verdict and len(result["matched_alerts"]) == count and asked
     assert all(m["possible"] for m in result["matched_alerts"])

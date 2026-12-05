@@ -155,7 +155,7 @@
   "analyst.title": "Candidate campaigns",
   "analyst.subtitle": "Shared reports grouped because they look related. Similar reports do not prove a campaign, so review them before you approve a warning.",
   "analyst.demoAuth": "Demo access, no login. In a real service only authorised TCS staff would see this page.",
-  "analyst.empty": "No candidate campaigns yet. A group appears once at least two shared reports look related.",
+  "analyst.empty": "No candidate campaigns yet.",
   "analyst.unclustered": "{count} shared reports are not grouped with any other report.",
   "analyst.reports": "{count} reports",
   "analyst.why": "Why these reports are grouped",

@@ -158,9 +158,10 @@ The model can move `no_indicators_detected` to `uncertain`. It can move `uncerta
 cites a rule signal (including a non-existent or newly registered address) **and** the message has an unverified address, phone number or account, a disguised link,
 pressure or a remote-access request. It can never lower a verdict.
 
-After that, if nothing matched by address or wording, the message asks for something and carries an
-unverified indicator, Apertus is asked whether it repeats a published scheme. A yes is shown as a
-**possible** match and raises the verdict.
+After that, with model consent, if nothing matched by address or wording and the message asks for
+something and carries an unverified indicator, Apertus can judge whether it repeats a published scheme.
+A yes is shown as a **possible** match and can add uncertainty. A suspicious verdict still requires
+independent rule evidence or an assessment that passes the existing evidence gate.
 
 ### Model contract
 - OpenAI-compatible `/chat/completions`, temperature 0, timeout from `APERTUS_TIMEOUT_SECONDS`.
@@ -198,7 +199,32 @@ API and UI.
 
 ## <a id="evaluation"></a>7. Evaluation
 
-Single runs on 4 and 5 December 2026. Precision and recall count only `suspicious`.
+### Offline hardening, 5 December 2026
+
+| Cohort | Before → after |
+|---|---|
+| 80 development synthetic cases | Scam verdicts 2/19/19 → 2/31/7. Legitimate verdicts 0/15/25 → 0/10/30. |
+| 80 sealed synthetic cases | Scam verdicts 5/25/10 in both runs. Legitimate verdicts 1/15/24 → 1/13/26. The same French refund confirmation was falsely flagged. |
+| 4,493 deduplicated UCI legitimate English SMS | 0 false alarms and 1,476 uncertain in both runs. Wilson 95% interval for false alarms 0–0.085%. |
+
+Counts are suspicious / uncertain / no indicators. The results in this table are rules-only. The 350-row
+UCI subset and the advisory-derived synthetic set are reported separately. The unchanged French demo example is suspicious on
+local evidence, with an optional possible warning match in the scripted replay. [Evaluation report](eval/holdout/RESULTS.md)
+
+| Rules plus Apertus, single run | Scams | Legitimate |
+|---|---|---|
+| 80 sealed cases, without the hardening | 13/26/1 | 3/21/16 |
+| 80 sealed cases, with the hardening | 13/26/1 | 3/22/15 |
+| 80 development cases, with the hardening (used for tuning) | 9/31/0 | 0/16/24 |
+
+With Apertus the hardening changed no scam verdict and no false alarm on the sealed set; one more legitimate
+message was `uncertain`. The same three legitimate cases were flagged in both builds. In each 80-case run, 4 to
+8 model answers failed or were invalid and the rules verdict stood. Rehearsal variance is still not measured.
+
+### Earlier runs
+
+The results below were measured on 4 and 5 December 2026 before this hardening pass. Precision and recall
+count only `suspicious`.
 
 ### Synthetic set: 24 scam and 24 legitimate messages, EN, DE, FR, IT
 Written by the team, frozen before the first model run. Small and easy: read it as a comparison, not as

@@ -184,7 +184,7 @@ def analyze(request: AnalysisRequest, db) -> tuple[AnalysisResponse, Normalized]
         add("model_interpretation", "not_checked", key, "apertus")
         step("model", "skipped")
 
-    # A scheme can return in another language with a new address, where no indicator or wording repeats.
+    # A scheme can return in another language with a new address. A model-only resemblance is advisory.
     requested = set(signals) & set(REQUEST_SIGNALS)
     if request.allow_external_model and model.configured() and not matches and requested and n.indicators:
         schemes = published_schemes(db)
@@ -196,7 +196,8 @@ def analyze(request: AnalysisRequest, db) -> tuple[AnalysisResponse, Normalized]
                     ["A resemblance judged by the model, not a shared address or proof"], now, title=title)
                 matches = [{"alert_id": found, "title": title, "reason": t(language, "match.scheme"),
                             "possible": True}]
-                verdict = "suspicious" if verdict != "no_indicators_detected" else "uncertain"
+                if verdict == "no_indicators_detected":
+                    verdict = "uncertain"
             step("scheme")
 
     ocr = request.screenshot_ocr

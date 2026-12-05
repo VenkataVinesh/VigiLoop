@@ -103,7 +103,21 @@ Another motoring club plugs in with [one profile file](clubs/README.md).
 npm --prefix ui run build
 ```
 
-## Measured results (single runs, 4–5 December 2026)
+## Offline hardening evaluation (5 December 2026)
+
+| Set | Rules before → after |
+|---|---|
+| 80 development cases | Scam cases with no indicators 19 → 7 of 40. Legitimate uncertain 15 → 10 of 40. Zero false alarms in both runs. |
+| 80 sealed synthetic cases | 5 of 40 scams marked suspicious and 10 of 40 with no indicators in both runs. Legitimate uncertain 15 → 13 of 40. The same refund confirmation was falsely flagged in both runs. |
+| UCI legitimate SMS, 4,493 deduplicated English texts | 0 false alarms in both runs. 95% Wilson interval 0–0.085%. This measures old English SMS and does not cover real legitimate email. |
+
+With Apertus on the same sealed set (single run), scams were 13 suspicious, 26 uncertain and 1 with no indicators
+both with and without the hardening; legitimate messages were 3/21/16 without it and 3/22/15 with it. The
+hardening is not a detection gain when the model is on.
+
+The French demo variant still returns `suspicious` on local evidence. With a scripted model resemblance it shows one possible warning match in both versions. A resemblance without independent evidence now stays at `uncertain`. The full report gives counts, intervals, limitations and live-model replay commands. [Evaluation report](eval/holdout/RESULTS.md)
+
+## Earlier measured results (single runs, 4–5 December 2026)
 
 | Test | Result |
 |---|---|

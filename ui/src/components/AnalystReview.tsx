@@ -225,9 +225,11 @@ export function AnalystReview() {
       </section>
 
       <div className="mx-auto flex max-w-5xl flex-col gap-5 px-5 py-8">
-        <Notice tone="warning" icon={ShieldUser}>
-          {t("analyst.demoAuth")}
-        </Notice>
+        {apiMode === "mock" && (
+          <Notice tone="warning" icon={ShieldUser}>
+            {t("analyst.demoAuth")}
+          </Notice>
+        )}
 
         {apiMode === "backend" && (
           <form

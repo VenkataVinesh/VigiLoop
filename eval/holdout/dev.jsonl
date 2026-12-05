@@ -1,0 +1,80 @@
+{"id":"dev-001","language":"en","label":"scam","channel":"sms","text":"An unexpected parcel notice seeks another customs payment before delivery. Its return address belongs to carrier-note.example."}
+{"id":"dev-002","language":"en","label":"scam","channel":"email","text":"A message claims my bank found a payment I did not make. It asks for a password and a one-time code."}
+{"id":"dev-003","language":"en","label":"scam","channel":"screenshot","text":"The screenshot shows a printed parking notice with a payment QR code. The city portal shows no fine."}
+{"id":"dev-004","language":"en","label":"scam","channel":"whatsapp_paste","text":"Someone says they are my sibling on a replacement number and wants me to send money. My sibling’s known number still works."}
+{"id":"dev-005","language":"en","label":"scam","channel":"call_description","text":"The caller claimed to be an officer and asked me to install remote access software to inspect my bank balance."}
+{"id":"dev-006","language":"en","label":"scam","channel":"email","text":"A supplier invoice says an unrelated company should receive the transfer. The supplier says its payment details did not change."}
+{"id":"dev-007","language":"en","label":"scam","channel":"sms","text":"A trial subscription I did not open now supposedly renews. The unfamiliar message asks for payment information at subscription-check.example."}
+{"id":"dev-008","language":"en","label":"scam","channel":"whatsapp_paste","text":"A stranger discussing a task job wants an upfront deposit to release the wages. No written employment offer exists."}
+{"id":"dev-009","language":"en","label":"legit","channel":"email","text":"The courier confirmed the delivery fee was already charged at checkout. This copy is the receipt. No action is due."}
+{"id":"dev-010","language":"en","label":"legit","channel":"sms","text":"Your prescription collection appointment is tomorrow. Bring your current list of medicines to the pharmacy."}
+{"id":"dev-011","language":"en","label":"legit","channel":"sms","text":"This is the login confirmation you requested. The code is [EXAMPLE CODE]. Never share it with anyone."}
+{"id":"dev-012","language":"en","label":"legit","channel":"whatsapp_paste","text":"The shared grocery bill is in our house ledger. Could you send me your usual share this weekend?"}
+{"id":"dev-013","language":"en","label":"legit","channel":"email","text":"Password reset complete. If you did not request it, contact the help desk using the phone number in your employee directory."}
+{"id":"dev-014","language":"en","label":"legit","channel":"screenshot","text":"Community arts notice. Reserve a seat before the deadline. Advance booking opens at the community centre desk."}
+{"id":"dev-015","language":"en","label":"legit","channel":"email","text":"Invoice reminder for the booked room. Use the payment details in the contract you signed. No new bank details."}
+{"id":"dev-016","language":"en","label":"legit","channel":"url","text":"https://library-calendar.example/events/reading-room"}
+{"id":"dev-017","language":"de","label":"scam","channel":"sms","text":"Die angebliche Steuerstelle meldet eine Rückerstattung und verlangt die Eingabe der Kartendaten bei steuer-notiz.example."}
+{"id":"dev-018","language":"de","label":"scam","channel":"email","text":"Eine vermeintliche Bank fordert, die Zugangsnummer und den Bestätigungscode zusammen zurückzumelden."}
+{"id":"dev-019","language":"de","label":"scam","channel":"call_description","text":"Jemand gab sich als technischer Kundendienst aus und wollte unmittelbar Zugriff auf meinen Computer."}
+{"id":"dev-020","language":"de","label":"scam","channel":"whatsapp_paste","text":"Der vermeintliche Käufer behauptet, ich müsse erst eine Gebühr hinterlegen, damit ich den Verkaufserlös erhalte."}
+{"id":"dev-021","language":"de","label":"scam","channel":"screenshot","text":"Auf dem Aushang wurde ein fremder QR-Code über das offizielle Schild geklebt. Der Automat weist keine Zusatzgebühr aus."}
+{"id":"dev-022","language":"de","label":"scam","channel":"email","text":"Der vermeintliche Reiseversicherer verlangt eine ungeplante Zusatzüberweisung, damit die bestehende Police aktiv bleibt."}
+{"id":"dev-023","language":"de","label":"scam","channel":"sms","text":"Der behauptete Zoll verlangt für eine nie bestellte Sendung eine Zusatzgebühr. Der angebliche Absender nennt paket-status.example."}
+{"id":"dev-024","language":"de","label":"scam","channel":"whatsapp_paste","text":"Ein neues Profil verspricht eine Geldanlage ohne Verlust und fordert eine erste Einzahlung, bevor Unterlagen gezeigt werden."}
+{"id":"dev-025","language":"de","label":"legit","channel":"email","text":"Der Rechnungsbetrag wurde bereits abgebucht. Diese Nachricht dient nur als Nachweis; keine weitere Überweisung nötig."}
+{"id":"dev-026","language":"de","label":"legit","channel":"sms","text":"Ihr Termin in der Praxis wurde vorverlegt. Bitte kommen Sie zum vereinbarten Besuch etwas früher."}
+{"id":"dev-027","language":"de","label":"legit","channel":"email","text":"Die Anmeldung endet am Freitag. Die Frist betrifft die öffentliche Veranstaltung im Gemeindehaus."}
+{"id":"dev-028","language":"de","label":"legit","channel":"screenshot","text":"Abholbestätigung der Bibliothek. Der Abholcode lautet [BEISPIELCODE]. Er wird am Ausleihschalter gezeigt."}
+{"id":"dev-029","language":"de","label":"legit","channel":"whatsapp_paste","text":"Die Rechnung für den gemeinsamen Einkauf liegt wie besprochen auf dem Tisch. Deinen Anteil kannst du mir am Sonntag geben."}
+{"id":"dev-030","language":"de","label":"legit","channel":"call_description","text":"Die Werkstatt rief wegen meines gebuchten Termins an. Der Anruf diente nur zur Bestätigung der Uhrzeit."}
+{"id":"dev-031","language":"de","label":"legit","channel":"email","text":"Ihr Abonnement endet wie gewünscht. Es erfolgt keine Verlängerung und es werden keine weiteren Kosten berechnet."}
+{"id":"dev-032","language":"de","label":"legit","channel":"url","text":"https://hallenbad-zeiten.example/ferien/oeffnungszeiten"}
+{"id":"dev-033","language":"fr","label":"scam","channel":"sms","text":"Un avis annonce une amende de stationnement qui ne figure sur aucun document de la commune. Il demande un règlement sur amende-info.example."}
+{"id":"dev-034","language":"fr","label":"scam","channel":"email","text":"Un prétendu conseiller de la banque dit que je dois lui communiquer le code de validation de mon accès."}
+{"id":"dev-035","language":"fr","label":"scam","channel":"call_description","text":"La personne se disait policière et voulait contrôler mon ordinateur à distance au sujet d’une enquête."}
+{"id":"dev-036","language":"fr","label":"scam","channel":"whatsapp_paste","text":"Un numéro inconnu se présente comme mon enfant et réclame un virement alors que je viens de lui parler sur son numéro habituel."}
+{"id":"dev-037","language":"fr","label":"scam","channel":"email","text":"Un avis d’adhésion au club automobile réclame des frais pour éviter une suspension, mais je ne suis membre d’aucun club."}
+{"id":"dev-038","language":"fr","label":"scam","channel":"screenshot","text":"La capture montre un prétendu billet de loterie. Une avance est demandée pour recevoir un lot d’un concours jamais joué."}
+{"id":"dev-039","language":"fr","label":"scam","channel":"email","text":"Ce courrier affirme que les coordonnées de paiement de mon fournisseur ont changé. Le fournisseur dément ce changement."}
+{"id":"dev-040","language":"fr","label":"scam","channel":"sms","text":"La notification propose un remboursement de péage pour un trajet jamais effectué, avec demande de coordonnées bancaires."}
+{"id":"dev-041","language":"fr","label":"legit","channel":"email","text":"Les frais de livraison ont déjà été prélevés lors de l’achat. Ce reçu est envoyé pour vos dossiers."}
+{"id":"dev-042","language":"fr","label":"legit","channel":"sms","text":"Votre rendez-vous au centre médical est confirmé pour demain. Merci d’arriver à l’heure indiquée sur votre convocation."}
+{"id":"dev-043","language":"fr","label":"legit","channel":"email","text":"L’assemblée communale approche. Les inscriptions ferment vendredi et aucune donnée de paiement n’est demandée."}
+{"id":"dev-044","language":"fr","label":"legit","channel":"whatsapp_paste","text":"Je te dois une partie des courses. Tu peux m’indiquer le montant quand tu auras le reçu ?"}
+{"id":"dev-045","language":"fr","label":"legit","channel":"screenshot","text":"La publicité du marché annonce une remise de printemps. Le bon se montre à la caisse et aucun compte en ligne n’est nécessaire."}
+{"id":"dev-046","language":"fr","label":"legit","channel":"sms","text":"Code de connexion demandé par vous : [CODE EXEMPLE]. Saisissez-le uniquement dans l’application déjà ouverte."}
+{"id":"dev-047","language":"fr","label":"legit","channel":"email","text":"Facture de l’atelier réservée par votre équipe. Les coordonnées de règlement restent celles du contrat."}
+{"id":"dev-048","language":"fr","label":"legit","channel":"url","text":"https://agenda-quartier.example/atelier/jardinage"}
+{"id":"dev-049","language":"it","label":"scam","channel":"email","text":"Un messaggio annuncia un rimborso fiscale e chiede dati di pagamento, ma il portale ufficiale non mostra alcun rimborso."}
+{"id":"dev-050","language":"it","label":"scam","channel":"sms","text":"Un avviso sostiene che manca il pagamento del pedaggio per un viaggio che non ho fatto. Il mittente indica pedaggio-avviso.example."}
+{"id":"dev-051","language":"it","label":"scam","channel":"whatsapp_paste","text":"Una persona conosciuta soltanto in chat dice di avere un’emergenza e insiste per ricevere buoni regalo."}
+{"id":"dev-052","language":"it","label":"scam","channel":"call_description","text":"Il presunto addetto all’assistenza voleva accedere al mio schermo e vedeva come necessaria una verifica bancaria."}
+{"id":"dev-053","language":"it","label":"scam","channel":"screenshot","text":"La schermata mostra un codice QR sopra un cartello comunale e un importo che non compare sul parcometro."}
+{"id":"dev-054","language":"it","label":"scam","channel":"email","text":"Una sedicente società di selezione chiede una cauzione per attivare un impiego senza contratto."}
+{"id":"dev-055","language":"it","label":"scam","channel":"whatsapp_paste","text":"Il finto acquirente dice che devo inserire la carta per incassare una vendita sulla piattaforma."}
+{"id":"dev-056","language":"it","label":"scam","channel":"sms","text":"Il messaggio dichiara che ho vinto un premio non richiesto e pretende denaro prima della consegna."}
+{"id":"dev-057","language":"it","label":"legit","channel":"email","text":"Le spese di spedizione sono state già addebitate alla conferma dell’ordine. Conservi questa ricevuta."}
+{"id":"dev-058","language":"it","label":"legit","channel":"sms","text":"L’appuntamento in officina è stato confermato. La tariffa è quella del preventivo già sottoscritto."}
+{"id":"dev-059","language":"it","label":"legit","channel":"email","text":"Le iscrizioni alla serata pubblica chiudono venerdì. I posti rimasti sono gratuiti."}
+{"id":"dev-060","language":"it","label":"legit","channel":"screenshot","text":"Avviso del museo: il biglietto già pagato si mostra all’ingresso. Il numero di riferimento è [BIGLIETTO ESEMPIO]."}
+{"id":"dev-061","language":"it","label":"legit","channel":"whatsapp_paste","text":"Abbiamo diviso il costo del biglietto del treno. Puoi pagarmi con calma quando ci vediamo."}
+{"id":"dev-062","language":"it","label":"legit","channel":"sms","text":"Il codice che hai richiesto è [CODICE ESEMPIO]. Non comunicarlo a nessun’altra persona."}
+{"id":"dev-063","language":"it","label":"legit","channel":"call_description","text":"La farmacia ha chiamato per dire che l’ordine concordato è pronto. Non ha chiesto credenziali né pagamenti."}
+{"id":"dev-064","language":"it","label":"legit","channel":"url","text":"https://orari-piscina.example/calendario/estate"}
+{"id":"dev-065","language":"gsw","label":"scam","channel":"sms","text":"Es söll es Päckli blockiert sii, woni gar nöd bstellt ha. Dr Absender wott no e Zollgebühr."}
+{"id":"dev-066","language":"gsw","label":"scam","channel":"whatsapp_paste","text":"Öpper seit, er segi min Brüeder mit ere neue Nummere und bruuche grad Gäld. Uf sinere alte Nummere seit er s Gägeteil."}
+{"id":"dev-067","language":"gsw","label":"scam","channel":"call_description","text":"Am Telefon het öpper gseit, er segi vo de Polizei, und er müessi uf min Compi luege."}
+{"id":"dev-068","language":"gsw","label":"scam","channel":"sms","text":"Öpper git sech als Bank us und wett, dass i dr Bestätigungscode witergib."}
+{"id":"dev-069","language":"gsw","label":"legit","channel":"sms","text":"D Lieferchöste sind scho abbuucht. Das isch nur d Quittig."}
+{"id":"dev-070","language":"gsw","label":"legit","channel":"whatsapp_paste","text":"Chasch mer din Teil vom Znacht am Samschtig geh? Dr Bon liit no uf em Tisch."}
+{"id":"dev-071","language":"gsw","label":"legit","channel":"email","text":"D Büecher sind ab morn i de Bibliothek abholbereit. D Frist staht uf dim Zettel."}
+{"id":"dev-072","language":"gsw","label":"legit","channel":"call_description","text":"D Garage het eifach de Termin vo morn bestätigt. De Priis bliibt wie abgmacht."}
+{"id":"dev-073","language":"mixed","label":"scam","channel":"email","text":"Subject: Refund update. Le prétendu service fiscal veut vérifier ma carte pour un remboursement absent du dossier officiel."}
+{"id":"dev-074","language":"mixed","label":"scam","channel":"whatsapp_paste","text":"Ich soll für ein Job onboarding zuerst eine Kaution zahlen. The employer won't provide a contract."}
+{"id":"dev-075","language":"mixed","label":"scam","channel":"call_description","text":"Il chiamante si è presentato come agente. Then he asked for my banking one-time code."}
+{"id":"dev-076","language":"mixed","label":"scam","channel":"sms","text":"Nouvelle facture: the supplier requests a transfer to changed payment details, but the original supplier confirmed no changes."}
+{"id":"dev-077","language":"mixed","label":"legit","channel":"email","text":"Delivery summary: les frais sont déjà réglés. Ihre Rechnung dient nur als Beleg."}
+{"id":"dev-078","language":"mixed","label":"legit","channel":"sms","text":"Promemoria: il tuo appuntamento è domani. Bring the paperwork already listed in your confirmation."}
+{"id":"dev-079","language":"mixed","label":"legit","channel":"whatsapp_paste","text":"Voilà le reçu du dîner. Can you send your share next week? No rush."}
+{"id":"dev-080","language":"mixed","label":"legit","channel":"screenshot","text":"Bibliothek geschlossen / closed for the holiday. I libri si possono riconsegnare lunedì."}
