@@ -1,17 +1,17 @@
 {
  "samples": 48,
  "rules": {
-  "scam_suspicious": 6,
+  "scam_suspicious": 7,
   "scam_uncertain": 14,
-  "scam_missed": 4,
+  "scam_missed": 3,
   "scam_no_answer": 0,
   "legit_clear": 16,
   "legit_uncertain": 8,
   "legit_false_alarm": 0,
   "legit_no_answer": 0,
   "precision": 1.0,
-  "recall": 0.25,
-  "f1": 0.4
+  "recall": 0.29,
+  "f1": 0.45
  },
  "models": {
   "google/gemma-4-31B-it": {
@@ -59,8 +59,8 @@
     "f1": 0.92
    },
    "rules_plus_model": {
-    "scam_suspicious": 14,
-    "scam_uncertain": 10,
+    "scam_suspicious": 15,
+    "scam_uncertain": 9,
     "scam_missed": 0,
     "scam_no_answer": 0,
     "legit_clear": 13,
@@ -68,8 +68,8 @@
     "legit_false_alarm": 0,
     "legit_no_answer": 0,
     "precision": 1.0,
-    "recall": 0.58,
-    "f1": 0.74
+    "recall": 0.62,
+    "f1": 0.77
    }
   },
   "mistralai/Mistral-Small-4-119B-2603": {
@@ -89,8 +89,8 @@
    },
    "rules_plus_model": {
     "scam_suspicious": 14,
-    "scam_uncertain": 8,
-    "scam_missed": 2,
+    "scam_uncertain": 9,
+    "scam_missed": 1,
     "scam_no_answer": 0,
     "legit_clear": 15,
     "legit_uncertain": 9,
@@ -117,17 +117,17 @@
     "f1": 0.0
    },
    "rules_plus_model": {
-    "scam_suspicious": 6,
+    "scam_suspicious": 7,
     "scam_uncertain": 14,
-    "scam_missed": 4,
+    "scam_missed": 3,
     "scam_no_answer": 0,
     "legit_clear": 16,
     "legit_uncertain": 8,
     "legit_false_alarm": 0,
     "legit_no_answer": 0,
     "precision": 1.0,
-    "recall": 0.25,
-    "f1": 0.4
+    "recall": 0.29,
+    "f1": 0.45
    }
   },
   "Qwen/Qwen3.5-397B-A17B-FP8": {
@@ -146,17 +146,17 @@
     "f1": 0.15
    },
    "rules_plus_model": {
-    "scam_suspicious": 7,
+    "scam_suspicious": 8,
     "scam_uncertain": 13,
-    "scam_missed": 4,
+    "scam_missed": 3,
     "scam_no_answer": 0,
     "legit_clear": 16,
     "legit_uncertain": 8,
     "legit_false_alarm": 0,
     "legit_no_answer": 0,
     "precision": 1.0,
-    "recall": 0.29,
-    "f1": 0.45
+    "recall": 0.33,
+    "f1": 0.5
    }
   },
   "Qwen/Qwen3.8-27B-FP8": {
@@ -176,8 +176,8 @@
    },
    "rules_plus_model": {
     "scam_suspicious": 14,
-    "scam_uncertain": 6,
-    "scam_missed": 4,
+    "scam_uncertain": 7,
+    "scam_missed": 3,
     "scam_no_answer": 0,
     "legit_clear": 16,
     "legit_uncertain": 8,
@@ -195,26 +195,26 @@
     "scam_uncertain": 1,
     "scam_missed": 0,
     "scam_no_answer": 0,
-    "legit_clear": 11,
+    "legit_clear": 13,
     "legit_uncertain": 7,
-    "legit_false_alarm": 6,
+    "legit_false_alarm": 4,
     "legit_no_answer": 0,
-    "precision": 0.79,
+    "precision": 0.85,
     "recall": 0.96,
-    "f1": 0.87
+    "f1": 0.9
    },
    "rules_plus_model": {
-    "scam_suspicious": 14,
-    "scam_uncertain": 10,
+    "scam_suspicious": 15,
+    "scam_uncertain": 9,
     "scam_missed": 0,
     "scam_no_answer": 0,
-    "legit_clear": 9,
-    "legit_uncertain": 15,
+    "legit_clear": 11,
+    "legit_uncertain": 13,
     "legit_false_alarm": 0,
     "legit_no_answer": 0,
     "precision": 1.0,
-    "recall": 0.58,
-    "f1": 0.74
+    "recall": 0.62,
+    "f1": 0.77
    }
   }
  }

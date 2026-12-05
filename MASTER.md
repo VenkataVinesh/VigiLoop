@@ -29,8 +29,8 @@ Verdicts are `suspicious`, `uncertain` or `no_indicators_detected`. There is no 
 9. **The next person is warned,** even if the scam returns in another language with a new address (shown as a
    possible match). The first reporters see that their report led to a warning.
 
-**What it is not:** it does not prove a message is genuine, does not check links against a reputation
-service, and is a prototype with one shared analyst password and no rate limiting.
+**What it is not:** it does not prove a message is genuine, never opens a link, checks web addresses (only if
+you allow it) against one registration directory and one DNS block list, and is a prototype with one shared analyst password and no rate limiting.
 
 ## 2. Architecture
 
@@ -110,7 +110,7 @@ UI: Next.js 16, React 19, Tailwind 4, tesseract.js for on-device screenshot read
 |---|---|
 | Requests | payment, credentials or code, remote access |
 | Pressure | urgency or threat, reward lure, secrecy |
-| Link, sender, account | IP address link, `user@` in link, punycode, non-ASCII host, unusual port, shortened link, brand name in unofficial domain, imitation of a brand name (swapped characters, one typo), brand and link mismatch, reply-to mismatch, recently registered domain, non-Swiss IBAN |
+| Link, sender, account | delivery fee asked through an unofficial link, "new number, send money", address that does not exist, address on the DNS block list, IP address link, `user@` in link, punycode, non-ASCII host, unusual port, shortened link, brand name in unofficial domain, imitation of a brand name (swapped characters, one typo), brand and link mismatch, reply-to mismatch, recently registered domain, non-Swiss IBAN |
 
 Sentences such as "we will never ask for your password" do not count as requests.
 
@@ -118,12 +118,13 @@ Sentences such as "we will never ask for your password" do not count as requests
 | Condition | Verdict |
 |---|---|
 | Shares an indicator with an approved warning | `suspicious` |
+| Address on the DNS malware and phishing block list (with consent) | `suspicious` |
 | A request together with a link signal or pressure | `suspicious` |
 | Similar to a warning, any signal, unlisted link, fewer than 3 words, or unsupported language | `uncertain` |
 | Otherwise | `no_indicators_detected` |
 
 The model can move `no_indicators_detected` to `uncertain`. It can move `uncertain` to `suspicious` only if it
-cites a rule signal **and** the message has an unverified address, phone number or account, a disguised link,
+cites a rule signal (including a non-existent or newly registered address) **and** the message has an unverified address, phone number or account, a disguised link,
 pressure or a remote-access request. It can never lower a verdict.
 
 After that, if nothing matched by address or wording, the message asks for something and carries an
@@ -158,7 +159,7 @@ API and UI.
 
 ## 6. Security and privacy
 - Submitted content is hostile data: parsed as text, never executed, opened or fetched.
-- Three separate consents, all off: hosted model (redacted text), web address check (at most two domain names, to RDAP and Cloudflare's security DNS),
+- Three separate consents, all off: hosted model (redacted text), web address check (at most four domain names, to RDAP and Cloudflare's security DNS),
   report sharing (minimised indicators). Translation sends only approved public wording.
 - Error messages never echo submitted values.
 - Gaps: pattern redaction misses names and postal addresses; one shared analyst token; no rate limiting;
@@ -166,7 +167,7 @@ API and UI.
 
 ## <a id="evaluation"></a>7. Evaluation
 
-Single runs on 4 December 2026. Precision and recall count only `suspicious`.
+Single runs on 4 and 5 December 2026. Precision and recall count only `suspicious`.
 
 ### Synthetic set: 24 scam and 24 legitimate messages, EN, DE, FR, IT
 Written by the team, frozen before the first model run. Small and easy: read it as a comparison, not as
@@ -174,26 +175,26 @@ real-world accuracy.
 
 | Setup | Scams: suspicious / uncertain / missed | Legit: clear / uncertain / false alarm |
 |---|---|---|
-| Rules only | 6 / 14 / 4 | 16 / 8 / 0 |
-| Rules + Apertus 1.5 70B | 14 / 10 / 0 | 9 / 15 / 0 |
+| Rules only | 7 / 14 / 3 | 16 / 8 / 0 |
+| Rules + Apertus 1.5 70B | 15 / 9 / 0 | 11 / 13 / 0 |
 | Rules + Gemma 4 31B | 14 / 10 / 0 | 16 / 8 / 0 |
-| Rules + Ministral 3 14B | 14 / 10 / 0 | 13 / 11 / 0 |
-| Rules + Mistral Small 4 | 14 / 8 / 2 | 15 / 9 / 0 |
-| Rules + Qwen 3.8 27B | 14 / 6 / 4 | 16 / 8 / 0 |
+| Rules + Ministral 3 14B | 15 / 9 / 0 | 13 / 11 / 0 |
+| Rules + Mistral Small 4 | 14 / 9 / 1 | 15 / 9 / 0 |
+| Rules + Qwen 3.8 27B | 14 / 7 / 3 | 16 / 8 / 0 |
 
 | Model alone | Scams: suspicious / uncertain / missed / no verdict | Legit false alarms | F1 |
 |---|---|---|---|
-| Apertus 1.5 70B | 23 / 1 / 0 / 0 | 6 | 0.87 |
+| Apertus 1.5 70B | 23 / 1 / 0 / 0 | 4 | 0.90 |
 | Gemma 4 31B | 24 / 0 / 0 / 0 | 0 | 1.00 |
 | Ministral 3 14B | 24 / 0 / 0 / 0 | 4 | 0.92 |
 | Mistral Small 4 | 19 / 2 / 3 / 0 | 2 | 0.84 |
 | Qwen 3.8 27B | 18 / 0 / 0 / 6 | 3 | 0.80 |
 
-Apertus replies and latency are from a fresh run with the current prompt (median 1.56 s, p95 2.99 s). The
+Apertus replies and latency are from a fresh run with the current prompt (median 2.13 s, p95 4.82 s). The
 other models' saved replies were scored again with the current rules. Qwen 3.5 397B and Kimi K2.6 mostly
 timed out on the endpoint (3 and 14 usable replies of 48) and are left out.
 
-Reading: Apertus alone raises more false alarms than the best model here (Gemma 4). Inside our policy it
+Reading: Apertus alone raises more false alarms than the best model here (Gemma 4, none). Inside our policy it
 causes none on this set and no scam is rated `no_indicators_detected`, but legitimate messages move to
 `uncertain` more often. Apertus stays configured because it is the Swiss open model of the event; the model
 is one setting.
@@ -205,7 +206,7 @@ Invoices, login codes, password notices, friends asking for money, real delivery
 |---|---|---|
 | Rules only | 17 / 13 / 0 | 0 |
 | Rules + Apertus, first policy | 12 / 11 / 7 | 1 |
-| Rules + Apertus, current policy | 13 / 16 / 1 | 1 |
+| Rules + Apertus, current policy | 15 / 14 / 1 | 1 |
 
 The remaining error is a shop notice saying a delivery fee "was already charged", with a link.
 
@@ -214,19 +215,20 @@ All are scams, so only detection can be measured, not false alarms.
 
 | Setup | Suspicious | Uncertain | Missed (no indicators) |
 |---|---|---|---|
-| Rules only | 8 | 39 | 3 |
-| Rules + Apertus 1.5 70B | 34 | 15 | 1 |
-| Rules + Gemma 4 31B | 34 | 14 | 2 |
-| Rules + Mistral Small 4 | 35 | 13 | 2 |
-| Rules + Ministral 3 14B | 30 | 19 | 1 |
-| Apertus alone | 44 | 4 | 2 |
+| Rules only | 12 | 35 | 3 |
+| Rules + Apertus 1.5 70B | 38 | 11 | 1 |
+| Rules + Gemma 4 31B | 35 | 13 | 2 |
+| Rules + Mistral Small 4 | 35 | 14 | 1 |
+| Rules + Ministral 3 14B | 33 | 16 | 1 |
+| Apertus 1.5 70B alone | 44 | 4 | 2 |
 | Gemma 4 31B alone | 45 | 1 | 4 |
-| Mistral Small 4 alone | 39 | 6 | 5 |
-| Ministral 3 14B alone | 43 | 6 | 1 |
+| Mistral Small 4 alone | 42 | 4 | 4 |
+| Ministral 3 14B alone | 44 | 5 | 1 |
 
-Run again with the current rules and policy. All four models returned 50 usable replies. Latency (median / p95
-seconds): Apertus 1.75 / 2.85, Gemma 4 1.72 / 2.44, Mistral Small 4 1.85 / 3.11, Ministral 1.70 / 2.89.
-With the first escalation policy, rules + Apertus marked 37 as `suspicious`; the tighter policy gives 34.
+Run with the finished rules and policy, 4 and 5 December. All four models returned 50 usable replies. Latency (median / p95
+seconds): Apertus 1.80 / 3.31, Gemma 4 1.34 / 2.36, Mistral Small 4 1.17 / 1.58, Ministral 1.27 / 3.63.
+With the first escalation policy, rules + Apertus marked 37 as `suspicious`; the tighter policy gave 34, and the
+screenshot rules, written after seeing these samples, give 38.
 
 Grouping on the 50 mails: 46 reports accepted, 4 duplicates, no candidate campaign.
 
@@ -251,14 +253,15 @@ Grouping on the 50 mails: 46 reports accepted, 4 duplicates, no candidate campai
 | 7 false alarms with Apertus on the 30 legitimate messages | Escalation now needs something unverified or pressure; scheme prompt excludes receipts |
 
 The last change cost recall: on the synthetic set, scams rated `suspicious` with Apertus went from 17 to 14
-of 24 (none became unflagged) while false alarms went from 4 to 0. Both legitimate sets are therefore no
+of 24 at that time (none became unflagged; 15 with the later screenshot rules) while false alarms went from 4 to 0. Both legitimate sets are therefore no
 longer unseen data for this policy.
 
 ### Screenshot fix (Friday afternoon)
 A teammate's friend got "can't tell yet" on scam screenshots. Reproduced on the five TCS screenshots with the
 app's own text reader: no web address was recognised (it read "https://" as "hups://"). Added: repair of
 broken and wrapped addresses, gift-lure plus claim wording, a sender name that does not match its address,
-the DNS block list, visible consent and the deeper check.
+the DNS block list, visible consent and the deeper check. A second round made non-existent and very new
+addresses count as evidence, and added the "new number, send money" and delivery-fee rules.
 
 | Five TCS screenshots, marked `suspicious` | Before | After |
 |---|---|---|
