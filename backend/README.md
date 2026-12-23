@@ -78,6 +78,10 @@ your key). Architecture, results and limits: [MASTER.md](../MASTER.md#evaluation
 - Text limit: 20 000 characters; 2 000 000 for `email` (whole `.eml` files).
 - `verdict`: `suspicious`, `uncertain`, `no_indicators_detected`. Never show a "safe" state.
 - Errors: `{"error": {"code", "message"}}`. CORS allows any `localhost` port.
+- A report that links several `candidate` campaigns merges them into the oldest one; the other ids are removed.
+  A held, approved or rejected campaign is never merged. There is no separate review flag: the link is written
+  into the `reasons` of the undecided campaign, or of the one the report joins if none is undecided. The decided
+  campaign itself shows no note of it unless the report joins it.
 
 ## Analyst rehearsal
 
