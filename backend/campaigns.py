@@ -92,11 +92,8 @@ def _group(db, new_id: str) -> str | None:
                     queue.append(other_id)
     known = sorted({reports[i]["campaign_id"] for i in component if reports[i]["campaign_id"]})
     if known:
-        campaign_id = known[0]
+        campaign_id = _join(db, new_id, reports, known, reasons)
         members = {new_id} | {i for i in component if not reports[i]["campaign_id"]}
-        old = json.loads(db.execute("SELECT reasons FROM campaigns WHERE id=?", (campaign_id,)).fetchone()[0])
-        db.execute("UPDATE campaigns SET reasons=?, last_seen=? WHERE id=?",
-                   (json.dumps(sorted(reasons | set(old))), _now(), campaign_id))
     elif len(component) >= MIN_REPORTS:
         campaign_id, members = "cmp-" + uuid.uuid4().hex[:12], component
         db.execute("INSERT INTO campaigns VALUES(?,?,?,?,?)",
@@ -105,6 +102,64 @@ def _group(db, new_id: str) -> str | None:
         return None
     db.executemany("UPDATE reports SET campaign_id=? WHERE id=?", [(campaign_id, i) for i in members])
     return campaign_id
+
+
+def _join(db, new_id: str, reports: dict, known: list[str], reasons: set[str]) -> str:
+    """Picks the campaign a new report joins, merging the candidates it links independently first.
+
+    A campaign with an analyst decision, including a hold, is never merged; the link is noted in the reasons.
+    """
+    marks = ",".join("?" * len(known))
+    rows = {r["id"]: r for r in db.execute(f"SELECT * FROM campaigns WHERE id IN ({marks}) ORDER BY rowid", known)}
+    noted = {i: set(json.loads(r["reasons"])) for i, r in rows.items()}
+    candidates = [i for i, r in rows.items() if r["status"] == "candidate"]
+    decided = [r for r in reports.values() if r["campaign_id"] in rows and r["campaign_id"] not in candidates]
+
+    def independent(report: dict) -> bool:
+        return report["campaign_id"] in (None, *candidates) and not any(link_reason(report, d) for d in decided)
+
+    # Only a chain that stays clear of decided campaigns and their look-alikes can merge candidates.
+    chain, queue = {new_id}, [new_id]
+    while queue:
+        current = reports[queue.pop()]
+        for other_id, other in reports.items():
+            if other_id not in chain and link_reason(current, other) and independent(other):
+                chain.add(other_id)
+                queue.append(other_id)
+    merging = [c for c in candidates if any(reports[i]["campaign_id"] == c for i in chain)]
+    for absorbed in merging[1:]:
+        db.execute("UPDATE reports SET campaign_id=? WHERE campaign_id=?", (merging[0], absorbed))
+        db.execute("DELETE FROM campaigns WHERE id=?", (absorbed,))
+        db.execute("DELETE FROM rehearsals WHERE campaign_id=?", (absorbed,))
+        noted[merging[0]] |= noted[absorbed] | {f"Includes merged campaign {absorbed}"}
+        candidates.remove(absorbed)
+        del rows[absorbed]
+        for report in reports.values():
+            if report["campaign_id"] == absorbed:
+                report["campaign_id"] = merging[0]
+
+    def linked(campaign_id: str) -> list[dict]:
+        return [r for r in reports.values()
+                if r["campaign_id"] == campaign_id and link_reason(reports[new_id], r)]
+
+    def fit(campaign_id: str) -> tuple[bool, float, bool]:
+        size = sum(r["campaign_id"] == campaign_id for r in reports.values())
+        undecided = campaign_id in candidates
+        # Comes first: the link to an undecided campaign does not rest only on reports that also match a decided one.
+        own_link = undecided and any(map(independent, linked(campaign_id)))
+        return own_link, len(linked(campaign_id)) / size, undecided
+
+    target = max(rows, key=fit)
+    flagged = max(candidates, key=fit) if candidates else target
+    noted[target] |= reasons
+    noted[flagged] |= {f"Also linked to campaign {i}, kept separate because it was already {r['status']}"
+                       for i, r in rows.items() if i != flagged and r["status"] != "candidate"}
+    noted[flagged] |= {f"Also linked to campaign {i}, not merged because the link runs through a decided campaign"
+                       for i in candidates if i != flagged and linked(i)}
+    for campaign_id in {target, flagged}:
+        db.execute("UPDATE campaigns SET reasons=? WHERE id=?", (json.dumps(sorted(noted[campaign_id])), campaign_id))
+    db.execute("UPDATE campaigns SET last_seen=? WHERE id=?", (_now(), target))
+    return target
 
 
 def _members(db, campaign_id: str) -> list[dict]:
