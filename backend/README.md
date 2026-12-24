@@ -78,9 +78,9 @@ your key). Architecture, results and limits: [MASTER.md](../MASTER.md#evaluation
 - Text limit: 20 000 characters; 2 000 000 for `email` (whole `.eml` files).
 - `verdict`: `suspicious`, `uncertain`, `no_indicators_detected`. Never show a "safe" state.
 - Errors: `{"error": {"code", "message"}}`. CORS allows any `localhost` port.
-- A report that links several `candidate` campaigns merges them into the oldest one; the other ids are removed.
-  The removed campaigns' rehearsal rows stay in the database, but their results do not move to the merged
-  campaign, so run the rehearsal again if needed.
+- A report that links several `candidate` campaigns merges them into the oldest one; the other ids are removed,
+  along with their rehearsal counts, so run the rehearsal again if needed.
+  A link that runs only through reports of a decided campaign, or reports matching one, does not merge candidates.
   A held, approved or rejected campaign is never merged. The new report joins the undecided campaign if their
   link does not rest only on reports that also match a decided one. Otherwise it joins the campaign where it
   matches the largest share of reports. This routing rule is a design choice, not tested on real reports.

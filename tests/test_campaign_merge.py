@@ -47,7 +47,7 @@ def test_bridging_report_merges_undecided_campaigns():
             f"Includes merged campaign {second}"} <= set(listed[first]["reasons"])
 
 
-def test_merge_keeps_the_rehearsal_records():
+def test_merge_drops_the_rehearsal_of_the_removed_campaign():
     first, second = campaign("a.example"), campaign("b.example")
     with store.connect() as db:
         for campaign_id in (first, second):
@@ -56,8 +56,7 @@ def test_merge_keeps_the_rehearsal_records():
     bridge()
 
     with store.connect() as db:
-        kept = {r["campaign_id"] for r in db.execute("SELECT campaign_id FROM rehearsals")}
-    assert kept == {first, second}
+        assert [r["campaign_id"] for r in db.execute("SELECT campaign_id FROM rehearsals")] == [first]
 
 
 def test_bridge_joins_the_undecided_campaign_even_if_it_matches_the_decided_one_more():
@@ -112,3 +111,30 @@ def test_later_report_stays_with_the_decided_campaign_it_matches():
 
     assert add(["domain:a.example"], "later")[2] == first
     assert state()[0][second]["report_count"] == 4
+
+
+@pytest.mark.parametrize("indicators", [["domain:d.example"], ["domain:a.example", "domain:d.example"]])
+def test_earlier_bridges_to_a_decided_campaign_do_not_merge_candidates(indicators):
+    first, second, decided = campaign("a.example"), campaign("b.example"), campaign("d.example")
+    decide(decided, "approve")
+    add(["domain:a.example", "domain:d.example"], "earlier-a")
+    add(["domain:b.example", "domain:d.example"], "earlier-b")
+    assert set(state()[0]) == {first, second, decided}
+
+    add(indicators, "new")
+
+    listed = state()[0]
+    assert set(listed) == {first, second, decided}
+    assert f"Also linked to campaign {second}, not merged because the link runs through a decided campaign" \
+        in listed[first]["reasons"]
+
+
+def test_direct_link_still_merges_candidates_next_to_a_decided_campaign():
+    first, second, decided = campaign("a.example"), campaign("b.example"), campaign("d.example")
+    decide(decided, "approve")
+
+    joined = add(["domain:a.example", "domain:b.example", "domain:d.example"], "bridge")[2]
+
+    listed = state()[0]
+    assert joined == first and set(listed) == {first, decided}
+    assert listed[first]["report_count"] == 7 and listed[decided]["report_count"] == 3
