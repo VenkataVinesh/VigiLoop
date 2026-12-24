@@ -43,7 +43,33 @@ def test_bridging_report_merges_undecided_campaigns():
     listed, assigned = state()
     assert merged == first and list(listed) == [first]
     assert assigned == [first] * 7 and listed[first]["report_count"] == 7
-    assert {"Shared domain a.example", "Shared domain b.example"} <= set(listed[first]["reasons"])
+    assert {"Shared domain a.example", "Shared domain b.example",
+            f"Includes merged campaign {second}"} <= set(listed[first]["reasons"])
+
+
+def test_merge_keeps_the_rehearsal_records():
+    first, second = campaign("a.example"), campaign("b.example")
+    with store.connect() as db:
+        for campaign_id in (first, second):
+            campaigns.save_rehearsal(db, campaign_id, {"at_risk": 2, "still_at_risk": 1, "answered": 4})
+
+    bridge()
+
+    with store.connect() as db:
+        kept = {r["campaign_id"] for r in db.execute("SELECT campaign_id FROM rehearsals")}
+    assert kept == {first, second}
+
+
+def test_bridge_joins_the_undecided_campaign_even_if_it_matches_the_decided_one_more():
+    decided = campaign("a.example")
+    add(["domain:b.example"], "one")
+    add(["domain:b.example"], "two")
+    open_id = add(["domain:b.example", "domain:c.example"], "three")[2]
+    decide(decided, "approve")
+
+    # Matches all three decided reports and one of the three undecided ones.
+    assert add(["domain:a.example", "domain:c.example"], "bridge")[2] == open_id
+    assert state()[0][decided]["report_count"] == 3
 
 
 @pytest.mark.parametrize("decision,status", [("approve", "approved"), ("reject", "rejected"), ("hold", "held")])
@@ -76,6 +102,7 @@ def test_two_decided_campaigns_are_not_merged():
     assert sorted(c["report_count"] for c in listed.values()) == [3, 4]
     assert listed[first]["status"] == "approved" and listed[second]["status"] == "rejected"
     assert any(other in r for r in listed[joined]["reasons"])
+    assert add(["domain:b.example"], "later")[2] == second
 
 
 def test_later_report_stays_with_the_decided_campaign_it_matches():

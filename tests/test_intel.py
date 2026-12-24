@@ -183,7 +183,8 @@ def test_technical_news_ranks_after_member_scams(client, no_network):
 
 def test_yearly_peaks_need_a_full_year_of_history(client, no_network):
     # A feed that only started two months ago cannot show a yearly peak.
-    put([item(n, 20 + n, tags(schemes=["charity"])) for n in range(6)])
+    # Same age for all six, over a month back: one finished calendar month whatever today's date is.
+    put([item(n, 40, tags(schemes=["charity"])) for n in range(6)])
     with store.connect() as db:
         assert not any(h["kind"] == "seasonal" for h in trends.horizon(db, []))
     # With a full year from the same source, a month with many items is a peak.

@@ -79,7 +79,12 @@ your key). Architecture, results and limits: [MASTER.md](../MASTER.md#evaluation
 - `verdict`: `suspicious`, `uncertain`, `no_indicators_detected`. Never show a "safe" state.
 - Errors: `{"error": {"code", "message"}}`. CORS allows any `localhost` port.
 - A report that links several `candidate` campaigns merges them into the oldest one; the other ids are removed.
-  A held, approved or rejected campaign is never merged. There is no separate review flag: the link is written
+  The removed campaigns' rehearsal rows stay in the database, but their results do not move to the merged
+  campaign, so run the rehearsal again if needed.
+  A held, approved or rejected campaign is never merged. The new report joins the undecided campaign if their
+  link does not rest only on reports that also match a decided one. Otherwise it joins the campaign where it
+  matches the largest share of reports. This routing rule is a design choice, not tested on real reports.
+  There is no separate review flag: the link is written
   into the `reasons` of the undecided campaign, or of the one the report joins if none is undecided. The decided
   campaign itself shows no note of it unless the report joins it.
 

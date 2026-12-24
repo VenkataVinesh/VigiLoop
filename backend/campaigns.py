@@ -115,18 +115,22 @@ def _join(db, new_id: str, reports: dict, known: list[str], reasons: set[str]) -
     candidates = [i for i, r in rows.items() if r["status"] == "candidate"]
     for absorbed in candidates[1:]:
         db.execute("UPDATE reports SET campaign_id=? WHERE campaign_id=?", (candidates[0], absorbed))
-        db.execute("DELETE FROM rehearsals WHERE campaign_id=?", (absorbed,))
         db.execute("DELETE FROM campaigns WHERE id=?", (absorbed,))
-        noted[candidates[0]] |= noted[absorbed]
+        noted[candidates[0]] |= noted[absorbed] | {f"Includes merged campaign {absorbed}"}
         del rows[absorbed]
         for report in reports.values():
             if report["campaign_id"] == absorbed:
                 report["campaign_id"] = candidates[0]
 
-    def fit(campaign_id: str) -> tuple[float, bool]:
+    decided = [r for r in reports.values() if r["campaign_id"] in rows and r["campaign_id"] not in candidates]
+
+    def fit(campaign_id: str) -> tuple[bool, float, bool]:
         members = [r for r in reports.values() if r["campaign_id"] == campaign_id]
-        linked = sum(bool(link_reason(reports[new_id], m)) for m in members)
-        return linked / len(members), rows[campaign_id]["status"] == "candidate"
+        linked = [m for m in members if link_reason(reports[new_id], m)]
+        undecided = campaign_id in candidates
+        # Comes first: the link to an undecided campaign does not rest only on reports that also match a decided one.
+        own_link = undecided and any(not any(link_reason(m, d) for d in decided) for m in linked)
+        return own_link, len(linked) / len(members), undecided
 
     target = max(rows, key=fit)
     flagged = candidates[0] if candidates else target
