@@ -227,7 +227,8 @@ local evidence, with an optional possible warning match in the scripted replay. 
 
 With Apertus the hardening changed no scam verdict and no false alarm on the sealed set; one more legitimate
 message was `uncertain`. The same three legitimate cases were flagged in both builds. In each 80-case run, 4 to
-8 model answers failed or were invalid and the rules verdict stood. Rehearsal variance is still not measured.
+8 model answers failed or were invalid and the rules verdict stood. The table includes those cases, and it cannot
+be split because the result of each case was not stored. Rehearsal variance is still not measured.
 
 ### Earlier runs
 

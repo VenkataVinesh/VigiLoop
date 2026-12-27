@@ -150,6 +150,37 @@ def stress_cases():
     return cases, len(templates)
 
 
+def summarise(totals, with_rates):
+    """Case count, verdict counts and rates for one group of cases. A missing label gets no rate."""
+    rates = {}
+    if with_rates:
+        if totals["scam"]:
+            rates["scam_suspicious"] = wilson(totals["scam"]["suspicious"], totals["scam"].total())
+            rates["scam_missed"] = wilson(totals["scam"]["no_indicators_detected"], totals["scam"].total())
+        if totals["legit"]:
+            rates["legit_false_alarm"] = wilson(totals["legit"]["suspicious"], totals["legit"].total())
+            rates["legit_uncertain"] = wilson(totals["legit"]["uncertain"], totals["legit"].total())
+    return {
+        "cases": sum(count.total() for count in totals.values()),
+        "verdict_counts": {label: {v: count[v] for v in (*VERDICTS, "errors")}
+                           for label, count in sorted(totals.items()) if count},
+        "rates": rates,
+    }
+
+
+def model_report(totals, with_rates):
+    """Keep the model's own cases apart from those where it failed and the rules verdict stood."""
+    groups = {name: summarise(totals[name], with_rates) for name in ("model_answered", "rules_fallback", "all")}
+    return {
+        "groups": groups,
+        "comparison_on_model_answered": {
+            "cases": groups["model_answered"]["cases"],
+            "rules": summarise(totals["rules_on_answered"], with_rates),
+            "rules+model": groups["model_answered"],
+        },
+    }
+
+
 def assess(cases, show_dev_details, list_false_alarms, use_model):
     if (HERE.parents[1] / ".env").exists():
         raise SystemExit("Use a credential-free checkout. Backend imports auto-load a project .env.")
@@ -168,7 +199,16 @@ def assess(cases, show_dev_details, list_false_alarms, use_model):
     from backend.store import SCHEMA
     from backend.verdict import analyze
 
-    totals = defaultdict(Counter)
+    def check(case, db, allow_model):
+        language = case["language"] if case["language"] in {"en", "de", "fr", "it"} else "en"
+        request = AnalysisRequest(
+            channel=case["channel"], text=case["text"], response_language=language,
+            allow_external_model=allow_model, allow_domain_lookup=False,
+        )
+        return analyze(request, db)
+
+    totals = {name: defaultdict(Counter)
+              for name in ("all", "model_answered", "rules_fallback", "rules_on_answered")}
     errors = Counter()
     model_statuses = Counter()
     elapsed = []
@@ -182,16 +222,19 @@ def assess(cases, show_dev_details, list_false_alarms, use_model):
             case_start = time.perf_counter()
             label = case["label"]
             try:
-                language = case["language"] if case["language"] in {"en", "de", "fr", "it"} else "en"
-                request = AnalysisRequest(
-                    channel=case["channel"], text=case["text"], response_language=language,
-                    allow_external_model=use_model, allow_domain_lookup=False,
-                )
-                result, normalized = analyze(request, db)
+                try:
+                    result, normalized = check(case, db, use_model)
+                finally:
+                    elapsed.append((time.perf_counter() - case_start) * 1000)
                 if not use_model and result.model_status != "not_run":
                     raise RuntimeError("Unexpected model status in offline evaluation")
+                answered = result.model_status == "success"
+                rules = check(case, db, False)[0] if answered else result
                 model_statuses[result.model_status] += 1
-                totals[label][result.verdict] += 1
+                totals["all"][label][result.verdict] += 1
+                totals["model_answered" if answered else "rules_fallback"][label][result.verdict] += 1
+                if answered:
+                    totals["rules_on_answered"][label][rules.verdict] += 1
                 if list_false_alarms and label == "legit" and result.verdict == "suspicious":
                     false_alarms.append(case["id"])
                 if show_dev_details and ((label == "scam" and result.verdict != "suspicious")
@@ -199,18 +242,15 @@ def assess(cases, show_dev_details, list_false_alarms, use_model):
                     dev_failures.append({"id": case["id"], "label": label, "language": case["language"],
                                          "verdict": result.verdict, "signals": sorted(normalized.signals)})
             except Exception as exc:
-                totals[label]["errors"] += 1
+                totals["all"][label]["errors"] += 1
                 errors[type(exc).__name__] += 1
                 if show_dev_details:
                     dev_failures.append({"id": case["id"], "label": label, "language": case["language"],
                                          "verdict": "error", "signals": []})
-            elapsed.append((time.perf_counter() - case_start) * 1000)
     if attempted_network:
         raise SystemExit(f"Blocked {len(attempted_network)} network attempts. Results discarded.")
     return {
         "cases": len(cases),
-        "verdict_counts": {label: {v: count[v] for v in (*VERDICTS, "errors")}
-                           for label, count in sorted(totals.items())},
         "exception_types": dict(errors),
         "model_statuses": dict(model_statuses),
         "wall_seconds": round(time.perf_counter() - start, 3),
@@ -274,17 +314,11 @@ def main():
     if not cases:
         parser.error("Dataset is empty")
     result, totals = assess(cases, args.details, args.final_audit, args.model)
-    rates = {}
     # Variants are linked to dev bases. Workload trials and source spam are not phishing examples.
-    if args.split != "variants":
-        if totals["scam"]:
-            rates["scam_suspicious"] = wilson(totals["scam"]["suspicious"], totals["scam"].total())
-            rates["scam_missed"] = wilson(totals["scam"]["no_indicators_detected"], totals["scam"].total())
-        if totals["legit"]:
-            rates["legit_false_alarm"] = wilson(totals["legit"]["suspicious"], totals["legit"].total())
-            rates["legit_uncertain"] = wilson(totals["legit"]["uncertain"], totals["legit"].total())
+    with_rates = args.split != "variants"
+    report = model_report(totals, with_rates) if args.model else summarise(totals["all"], with_rates)
     print(json.dumps({"cohort": cohort, "mode": "rules+model" if args.model else "rules",
-                      **metadata, **result, "rates": rates}, indent=2))
+                      **metadata, **result, **report}, indent=2))
     return int(bool(result["exception_types"]))
 
 
