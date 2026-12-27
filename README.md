@@ -167,6 +167,9 @@ runs predate the final hardening pass. The mails are not part of this repository
 | 40 scam + 40 legitimate sealed synthetic messages, rules + Apertus | Scams: 13 suspicious, 26 uncertain, 1 with no indicators. Legitimate: 3 flagged, 22 uncertain, 15 clear |
 | 4,493 deduplicated legitimate English SMS (UCI), rules only | 0 false alarms, 1,476 uncertain |
 
+In the sealed run the model gave no usable answer on 4 of the 80 messages, so the rules verdict stood there. The
+counts above include those 4 and cannot be split, because the result of each message was not stored.
+
 ### Real official emails (one inbox, 5 December)
 
 11 genuine emails (Google security alert, Google Play receipts, GitHub receipt, PayPal, LinkedIn, the event

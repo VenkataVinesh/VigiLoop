@@ -130,6 +130,16 @@ uncertain / no indicators. "Without" is the same code minus `normalize.py` and `
 | Sealed test, with | 13 / 26 / 1 | 3 / 22 / 15 | 76 / 3 / 1 |
 | Development, with | 9 / 31 / 0 | 0 / 16 / 24 | 72 / 7 / 1 |
 
+**These verdict counts mix two kinds of case.** They cover all 80 cases in each run, including the 5, 4 and 8 cases
+(in row order) where the model gave no usable answer and the rules verdict stood. The verdict and model status of
+each case were not stored, so the counts cannot be split now, and comparing them with the rules-only table in
+section B is not a comparison on the same answered cases.
+
+`run.py --model` now reports three groups, each with its case count: `model_answered`, `rules_fallback` and `all`.
+`comparison_on_model_answered` scores the rules alone and the rules with the model on the answered cases only. The
+extra rules pass makes no model call. A case that raises an exception has no verdict and appears only in `all`, as
+an error. No live run has been made with this report yet.
+
 Legitimate cases flagged on the sealed test in both builds: `test-042`, `test-043`, `test-063`. The earlier
 statements above that live behaviour is unmeasured refer to the offline pass. Rehearsal variance and the
 unrelated-warning control remain open.
