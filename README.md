@@ -1,10 +1,6 @@
-<div align="center">
+# VigiLoop
 
-# 🛡️ VigiLoop
-
-### One report. A safer community.
-
-Scam checks that turn one member's doubt into protection for everyone.
+VigiLoop helps motoring club members check suspicious messages for warning signs and lets human analysts turn consented, reduced reports into shared warnings.
 
 [![CI](https://github.com/VenkataVinesh/VigiLoop/actions/workflows/ci.yml/badge.svg)](https://github.com/VenkataVinesh/VigiLoop/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
@@ -13,12 +9,22 @@ Scam checks that turn one member's doubt into protection for everyone.
 ![Apertus 1.5 70B](https://img.shields.io/badge/Apertus-1.5%2070B-FF0000)
 ![Languages](https://img.shields.io/badge/languages-EN%20·%20DE%20·%20FR%20·%20IT-FFEB00)
 
-**TCS challenge “Building Switzerland's Collective Digital Defense” · Swiss {ai} Weeks Lausanne · 4–5 December 2026**
-<br>An independent hackathon prototype, not an official TCS service.
+An independent hackathon prototype for the TCS challenge "Building Switzerland's Collective Digital Defense" (Swiss {ai} Weeks Lausanne, 4-5 December 2026), not an official TCS service.
 
-[How it works](#how-it-works) · [Screens](#screens) · [Quick start](#quick-start) · [Results](#measured-results) · [Trust](#built-to-be-trusted) · [Limits](#limits)
+![VigiLoop member check result showing warning signs, next steps, and reduced report fields](docs/screenshots/member-check.jpg)
 
-</div>
+*The message and `.example` address shown in the screenshot are synthetic.*
+
+```bash
+npm --prefix ui ci
+npm --prefix ui run dev
+```
+
+Starts the web app at `http://localhost:3000` in synthetic demo mode (requires Node 22+). See [Quick start](#quick-start) to run the FastAPI backend and optional Apertus model calls.
+
+For the system map, message path, invariants, and trade-offs, read [ARCHITECTURE.md](ARCHITECTURE.md).
+
+[Architecture](ARCHITECTURE.md) | [How it works](#how-it-works) | [Screens](#screens) | [Quick start](#quick-start) | [Results](#measured-results) | [Trust](#built-to-be-trusted) | [Limits](#limits)
 
 ---
 
